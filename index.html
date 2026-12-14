@@ -115,14 +115,10 @@ textarea,input[type=text],input[type=date],select{font-size:16px}
   </div>
 
   <div class="home" id="home">
-    <button class="tool" data-t="speak">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
-      <span><b>نطق إنجليزي</b><span>اسمع أي كلمة أو جملة إنجليزي بصوت واضح</span></span>
-    </button>
-    <button class="tool" data-t="tr">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9M8.5 3v2c0 4-2.5 7.5-5.5 9M6 9c1.5 3 4 5.5 7 6.5"/><path d="M12.5 21l4.5-10 4.5 10M14 17.5h6"/></svg></span>
-      <span><b>مترجم</b><span>ترجمة عربي / إنجليزي</span></span>
-    </button>
+    <a class="tool" href="materials.html" style="text-decoration:none">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+      <span><b>المواد</b><span>كل مادة في ملف واحد، تحميل مباشر</span></span>
+    </a>
     <button class="tool" data-t="files">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M13 2v7h7"/></svg></span>
       <span><b>أدوات ملفات</b><span>دمج وتحويل وضغط PDF وصور</span></span>
@@ -134,10 +130,6 @@ textarea,input[type=text],input[type=date],select{font-size:16px}
     <a class="tool" href="https://portal.lnu.edu.eg/" target="_blank" rel="noopener" style="text-decoration:none">
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span>
       <span><b>موقع ابن الهيثم</b><span>بوابة الطالب</span></span>
-    </a>
-    <a class="tool" href="materials.html" style="text-decoration:none">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-      <span><b>المواد</b><span>كل مادة في ملف واحد، تحميل مباشر</span></span>
     </a>
   </div>
 
@@ -266,7 +258,7 @@ function goHome(){
   history.replaceState(null,'',location.pathname);
   window.scrollTo(0,0);
 }
-document.querySelectorAll('#home .tool').forEach(b=>b.onclick=()=>openTool(b.dataset.t));
+document.querySelectorAll('#home .tool[data-t]').forEach(b=>b.onclick=()=>openTool(b.dataset.t));
 $('#backBtn').onclick=e=>{e.preventDefault();goHome()};
 if(location.hash&&TOOLS.includes(location.hash.slice(1)))openTool(location.hash.slice(1));
 /* splash: auto, ~1s */
