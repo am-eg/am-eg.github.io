@@ -4,95 +4,92 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AM — الامتحانات</title>
-<meta name="theme-color" content="#0d0f12">
-<meta name="description" content="عداد أقرب امتحان، وكل المواد.">
+<meta name="theme-color" content="#0b0d10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0d0f12;--l1:#161a1f;--l2:#1c2027;--fg:#eef1f6;--mut:#9099a8;
-  --acc:#93a7cf;--hair:rgba(255,255,255,.07);
-  --sh:0 18px 40px -26px rgba(0,0,0,.95),0 2px 6px -3px rgba(0,0,0,.6);
-  --in:inset 0 1px 0 rgba(255,255,255,.055);
-}
+:root{--bg:#0b0d10;--fg:#f1f3f7;--mut:#8a93a2;--line:rgba(255,255,255,.1);--acc:#9fb3da;--paper:#e9edf4;--ink:#0c0e12}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);background-image:radial-gradient(120% 60% at 50% -10%,#191d24 0%,#0d0f12 62%);background-attachment:fixed;color:var(--fg);font-family:'Cairo',system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center}
-.wrap{width:100%;max-width:430px;padding:22px 18px 30px;display:flex;flex-direction:column;min-height:100vh}
-.top{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 16px}
+body{background:var(--bg);background-image:radial-gradient(100% 46% at 50% -8%,#181c22 0%,#0b0d10 70%);background-attachment:fixed;color:var(--fg);font-family:'Cairo',system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center}
+.wrap{width:100%;max-width:430px;padding:22px 22px 28px}
+.top{display:flex;align-items:center;justify-content:space-between}
 .mark{font-size:14px;font-weight:900;letter-spacing:.1em}
 .tz{font-size:10.5px;font-weight:700;color:var(--mut)}
-h1{font-size:26px;font-weight:900;line-height:1.25;letter-spacing:-.4px;padding:0 4px}
-h1 small{display:block;font-size:11.5px;font-weight:700;color:var(--mut);letter-spacing:0;margin-top:6px}
 
-.card{margin-top:16px;border-radius:20px;background:linear-gradient(180deg,var(--l2),var(--l1));box-shadow:var(--sh),var(--in);border:1px solid var(--hair)}
-.now{padding:18px 18px 16px}
-.now .lbl{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:900;letter-spacing:.18em;color:var(--acc)}
-.now .lbl i{width:5px;height:5px;border-radius:50%;background:var(--acc);display:block;box-shadow:0 0 0 3px rgba(147,167,207,.18)}
-.now .nm{font-size:21px;font-weight:900;line-height:1.35;margin-top:11px;letter-spacing:-.2px}
-.now .wh{font-size:12px;font-weight:700;color:var(--mut);margin-top:4px}
-.cd{display:flex;gap:8px;margin-top:16px}
-.cd div{flex:1;text-align:center;padding:11px 2px 9px;border-radius:13px;background:#12151a;border:1px solid rgba(255,255,255,.055);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 18px -16px #000}
-.cd b{display:block;font-size:24px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
-.cd span{display:block;font-size:9.5px;font-weight:800;color:var(--mut);margin-top:6px}
+.kick{display:flex;align-items:center;gap:8px;margin-top:30px;font-size:10.5px;font-weight:900;letter-spacing:.16em;color:var(--acc)}
+.kick i{width:18px;height:1px;background:var(--acc);display:block}
+h1{font-size:31px;font-weight:900;line-height:1.24;letter-spacing:-.8px;margin-top:12px}
+.wh{font-size:12.5px;font-weight:700;color:var(--mut);margin-top:8px}
 
-.enter{display:flex;align-items:center;gap:13px;margin-top:12px;padding:16px 17px;border-radius:20px;text-decoration:none;color:var(--fg);
-  background:linear-gradient(180deg,#232935,#191d24);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.09)}
-.enter .ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(147,167,207,.13);border:1px solid rgba(147,167,207,.28)}
-.enter .ic svg{width:18px;height:18px;stroke:var(--acc)}
-.enter .t{display:block;font-size:15.5px;font-weight:900}
-.enter .s{display:block;font-size:11px;font-weight:600;color:var(--mut);margin-top:2px}
-.enter .ar{margin-inline-start:auto;font-size:17px;font-weight:900;color:var(--mut)}
+.cd{display:flex;align-items:flex-end;gap:14px;margin-top:26px}
+.big{display:flex;align-items:baseline;gap:7px}
+.big b{font-size:86px;font-weight:900;line-height:.82;letter-spacing:-5px;font-variant-numeric:tabular-nums}
+.big span{font-size:13px;font-weight:800;color:var(--mut)}
+.rest{display:flex;align-items:flex-end;gap:10px;padding-bottom:7px}
+.rest div{text-align:center}
+.rest b{display:block;font-size:27px;font-weight:900;line-height:1;letter-spacing:-.8px;font-variant-numeric:tabular-nums;color:#d7dde8}
+.rest span{display:block;font-size:9px;font-weight:800;color:var(--mut);margin-top:6px;letter-spacing:.06em}
+.rest .sp{width:1px;height:22px;background:var(--line);align-self:center;margin-bottom:14px}
 
-.list{margin-top:12px;padding:6px 16px 4px}
-.list .hd{font-size:9.5px;font-weight:900;letter-spacing:.18em;color:var(--mut);padding:10px 0 4px}
-.list .it{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--hair)}
-.list .it b{font-size:13px;font-weight:800;line-height:1.5}
-.list .it span{flex:none;font-size:10.5px;font-weight:700;color:var(--mut)}
+.ticks{display:flex;gap:5px;margin-top:26px}
+.ticks i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.12);display:block}
+.ticks i.past{background:rgba(255,255,255,.3)}
+.ticks i.now{background:var(--acc);height:6px;margin-top:-1px}
+.tknote{font-size:10px;font-weight:800;color:var(--mut);margin-top:9px;letter-spacing:.04em}
 
-.ports{display:flex;gap:8px;margin-top:12px}
-.ports a{flex:1;text-align:center;padding:13px 8px;border-radius:15px;font-size:12px;font-weight:800;color:var(--fg);text-decoration:none;
-  background:linear-gradient(180deg,#1a1e25,#15181d);border:1px solid var(--hair);box-shadow:0 12px 24px -22px #000,inset 0 1px 0 rgba(255,255,255,.05)}
-.foot{margin-top:28px;padding-top:24px;text-align:center;font-size:10px;font-weight:700;color:var(--mut);letter-spacing:.04em}
+.enter{display:flex;align-items:center;gap:14px;margin-top:24px;padding:18px 18px;border-radius:16px;background:var(--paper);color:var(--ink);text-decoration:none;box-shadow:0 22px 40px -26px rgba(0,0,0,.9)}
+.enter .t{display:block;font-size:16.5px;font-weight:900;letter-spacing:-.2px}
+.enter .s{display:block;font-size:11px;font-weight:700;color:#4e5766;margin-top:3px}
+.enter .ar{margin-inline-start:auto;font-size:19px;font-weight:900;color:var(--ink)}
 
-.rise{opacity:0;transform:translateY(12px);animation:rise .62s cubic-bezier(.22,.68,.24,1) forwards}
-@keyframes rise{to{opacity:1;transform:none}}
-.d1{animation-delay:.04s}.d2{animation-delay:.13s}.d3{animation-delay:.22s}.d4{animation-delay:.31s}.d5{animation-delay:.4s}
-@media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;animation:none}}
-@media(min-width:640px){.wrap{max-width:560px;padding:32px 26px 40px}h1{font-size:32px}.now .nm{font-size:26px}.cd b{font-size:32px}}
+.sec{margin-top:28px}
+.sec .hd{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:900;letter-spacing:.16em;color:var(--mut);padding-bottom:2px}
+.sec .hd i{flex:1;height:1px;background:var(--line);display:block}
+.it{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.it b{font-size:12.5px;font-weight:800;line-height:1.5;color:#dfe4ec}
+.it span{flex:none;font-size:10px;font-weight:700;color:var(--mut)}
+
+.ports{display:flex;gap:8px;margin-top:24px}
+.ports a{flex:1;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:12px;font-size:11.5px;font-weight:800;color:#c9d1de;text-decoration:none}
+.foot{margin-top:24px;font-size:9.5px;font-weight:700;color:#6b7484;letter-spacing:.06em;display:flex;justify-content:space-between}
+@media(min-width:640px){.wrap{max-width:560px;padding:34px 30px 40px}h1{font-size:40px}.big b{font-size:104px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top"><span class="mark">AM</span><span class="tz">بتوقيت القاهرة</span></div>
-  <h1>الامتحانات<small>٩ مواد · من ٢٦ ديسمبر لـ ١٦ يناير</small></h1>
 
-  <div class="card now rise d1">
-    <div class="lbl"><i></i>أقرب امتحان</div>
-    <div class="nm" id="nm">—</div>
-    <div class="wh" id="wh"></div>
-    <div class="cd" id="cd">
-      <div><b id="dD">0</b><span>يوم</span></div>
+  <div class="kick"><i></i>أقرب امتحان</div>
+  <h1 id="nm">—</h1>
+  <div class="wh" id="wh"></div>
+
+  <div class="cd">
+    <div class="big"><b id="dD">0</b><span>يوم</span></div>
+    <div class="rest">
       <div><b id="dH">00</b><span>ساعة</span></div>
+      <span class="sp"></span>
       <div><b id="dM">00</b><span>دقيقة</span></div>
+      <span class="sp"></span>
       <div><b id="dS">00</b><span>ثانية</span></div>
     </div>
   </div>
 
-  <a class="enter rise d2" href="exam-night.html">
-    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h10A2.5 2.5 0 0 1 19.5 6v12A2.5 2.5 0 0 1 17 20.5H7A2.5 2.5 0 0 1 4.5 18V6A2.5 2.5 0 0 1 7 3.5z"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4.5"/></svg></span>
+  <div class="ticks" id="tk"></div>
+  <div class="tknote" id="tkn"></div>
+
+  <a class="enter" href="exam-night.html">
     <span><span class="t">الامتحانات والمواد</span><span class="s">الجدول والعداد، وكل مادة بملفها</span></span>
     <span class="ar">&#8592;</span>
   </a>
 
-  <div class="card list rise d3" id="nx"></div>
+  <div class="sec" id="nx"></div>
 
-  <div class="ports rise d4">
+  <div class="ports">
     <a href="https://lms.lnu.luxor.edu.eg/my/courses.php" target="_blank" rel="noopener">منصة الجامعة</a>
     <a href="https://portal.lnu.edu.eg" target="_blank" rel="noopener">بوابة ابن الهيثم</a>
   </div>
-
-  <div class="foot rise d5">AM — أدوات الجامعة</div>
+  <div class="foot"><span>AM</span><span>أدوات الجامعة</span></div>
 </div>
 <script>
 (function(){
@@ -111,11 +108,19 @@ h1 small{display:block;font-size:11.5px;font-weight:700;color:var(--mut);letter-
   for(var i=0;i<E.length;i++){if(now<new Date(E[i].d).getTime()){k=i;break;}}
   var nx=document.getElementById('nx');
   if(k>=0&&E[k+1]){
-    var h='<div class="hd">بعد كده</div>';
+    var h='<div class="hd">بعد كده<i></i></div>';
     for(var j=k+1;j<Math.min(k+3,E.length);j++){h+='<div class="it"><b>'+E[j].t+'</b><span>'+E[j].w+'</span></div>';}
     nx.innerHTML=h;
   }
-  if(k<0){document.getElementById('nm').textContent='خلصت كل الامتحانات';document.getElementById('cd').style.display='none';return;}
+  var tk=document.getElementById('tk'),tkn=document.getElementById('tkn');
+  if(k>=0){
+    var s='';
+    for(var i=0;i<E.length;i++){s+='<i class="'+(i<k?'past':(i===k?'now':''))+'"></i>';}
+    tk.innerHTML=s;
+    var ad=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});};
+    tkn.textContent=(k===0?'فاضل '+ad(E.length)+' مواد':'فاضل '+ad(E.length-k)+' من '+ad(E.length)+' مواد');
+  }
+  if(k<0){document.getElementById('nm').textContent='خلصت كل الامتحانات';document.querySelector('.cd').style.display='none';return;}
   document.getElementById('nm').textContent=E[k].t;
   document.getElementById('wh').textContent=E[k].w;
   var T=new Date(E[k].d).getTime();
