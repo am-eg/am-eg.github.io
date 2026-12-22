@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ليلة الامتحان | LNU Tools</title>
+<title>الامتحانات والمواد | LNU Tools</title>
 <meta name="theme-color" content="#07080a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="ليلة الامتحان: لكل مادة امتحانها جاي، ملف المادة وملخص قصير وبنك أسئلة بإجاباته، والأقرب الأول.">
+<meta name="description" content="جدول الامتحانات وعداد تنازلي لأقرب امتحان، وتحته كل مادة بملفها الكامل وملخصها وبنك أسئلة بإجاباته — بتوقيت القاهرة.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LNU Tools">
-<meta property="og:title" content="ليلة الامتحان | LNU Tools">
-<meta property="og:description" content="ملف المادة وملخص وأسئلة بإجاباتها، لكل مادة امتحانها جاي.">
+<meta property="og:title" content="الامتحانات والمواد | LNU Tools">
+<meta property="og:description" content="الجدول والعداد التنازلي، وكل مادة بملفها وملخصها وأسئلتها.">
 <meta property="og:url" content="https://lnu-tools.github.io/exam-night.html">
 <meta property="og:image" content="https://lnu-tools.github.io/og-updated.png">
 <meta property="og:image:width" content="1200">
@@ -81,6 +81,19 @@ li b{color:#fff;font-weight:800}
 .qa .ans b{color:#eef2f8;font-weight:800}
 .tip{font-size:11.5px;color:#8b96a5;font-weight:700;margin-top:9px;line-height:1.7}
 .note{font-size:12px;color:#98a2b3;font-weight:600;margin-top:22px;line-height:1.9;text-align:center}
+/* الجدول */
+.h2r{display:flex;align-items:center;gap:8px;font-size:12px;color:#a9b3c2;font-weight:900;letter-spacing:.16em;margin:24px 0 2px}
+.h2r i{width:22px;height:1px;background:currentColor;display:block;opacity:.6}
+.ex{display:flex;gap:11px;align-items:center;padding:11px 13px;border-radius:16px;margin-top:8px;text-decoration:none;background:linear-gradient(120deg,rgba(150,165,185,.10),rgba(120,135,155,.06));border:1px solid rgba(180,195,215,.22)}
+.ex .n{flex:none;width:29px;height:29px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:900;color:#cfd8e6;background:rgba(255,255,255,.06);border:1px solid rgba(205,215,230,.24)}
+.ex .bd{flex:1;min-width:0}
+.ex b{display:block;font-size:13.5px;font-weight:800;color:#eef2f8;line-height:1.5}
+.ex .m{display:block;font-size:11.5px;color:#98a2b3;font-weight:700;margin-top:2px;line-height:1.6}
+.ex .chip{display:none;font-size:10.5px;font-weight:900;color:#0b0e12;background:linear-gradient(90deg,#e2e9f2,#9aa7b8);border-radius:999px;padding:2px 9px;margin-inline-start:5px;vertical-align:middle}
+.ex.next{border-color:rgba(215,225,240,.58);background:linear-gradient(120deg,rgba(190,205,225,.20),rgba(140,155,175,.10));box-shadow:0 0 26px rgba(150,170,200,.16)}
+.ex.next .n{background:linear-gradient(135deg,#4a5769,#d7dee8);color:#0b0e12;border-color:transparent}
+.ex.next .chip{display:inline-block}
+.ex.tbd{opacity:.62}
 @media (min-width:920px){
   .wrap{width:940px;padding:34px 24px 60px}
   h1{font-size:42px}
@@ -100,8 +113,8 @@ li b{color:#fff;font-weight:800}
 <div class="wrap">
   <a class="back" href="index.html">&#8594; رجوع</a>
   <div class="brand">LNU <i>&middot;</i> TOOLS</div>
-  <h1>ليلة الامتحان</h1>
-  <p class="sub">كل مادة امتحانها جاي في مكان واحد: ملف المادة كامل، وملخص قصير تقراه على الموبايل، وبنك أسئلة بإجاباته — والأقرب فوق.</p>
+  <h1>الامتحانات والمواد</h1>
+  <p class="sub">الجدول والعداد التنازلي فوق، وتحته على طول كل مادة في ترتيب امتحانها: ملفها الكامل، وملخص قصير تقراه على الموبايل، وبنك أسئلة بإجاباته.</p>
 
   <div class="now" id="now">
     <div class="lbl">أقرب امتحان</div>
@@ -114,15 +127,29 @@ li b{color:#fff;font-weight:800}
       <div><b id="dS">00</b><span>ثانية</span></div>
     </div>
   </div>
+  <div class="h2r"><i></i>الجدول</div>
+  <div id="sch">
+    <a class="ex" href="#catering" data-d="2026-12-26T13:00:00+02:00"><span class="n">١</span><span class="bd"><b>التموين الجوي</b><span class="m">السبت ٢٦ ديسمبر ٢٠٢٦ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
+    <a class="ex" href="#hospitality" data-d="2026-12-28T13:00:00+02:00"><span class="n">٢</span><span class="bd"><b>إدارة خدمات الضيافة الجوية</b><span class="m">الاثنين ٢٨ ديسمبر ٢٠٢٦ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
+    <a class="ex" href="#etiquette" data-d="2026-12-30T13:00:00+02:00"><span class="n">٣</span><span class="bd"><b>فن الاتيكيت وأساسيات المراسم والبروتوكول</b><span class="m">الأربعاء ٣٠ ديسمبر ٢٠٢٦ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
+    <a class="ex" href="#trends" data-d="2027-01-02T13:00:00+02:00"><span class="n">٤</span><span class="bd"><b>الاتجاهات الحديثة في صناعة الضيافة الجوية</b><span class="m">السبت ٢ يناير ٢٠٢٧ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
+    <a class="ex" href="#lang2" data-d="2027-01-04T13:00:00+02:00"><span class="n">٥</span><span class="bd"><b>لغة أجنبية ثانية متخصصة (٢) — ألماني</b><span class="m">الاثنين ٤ يناير ٢٠٢٧ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
+    <a class="ex" href="#passenger" data-d="2027-01-09T13:00:00+02:00"><span class="n">٦</span><span class="bd"><b>إدارة تجربة المسافرين</b><span class="m">السبت ٩ يناير ٢٠٢٧ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
+    <a class="ex" href="#customer" data-d="2027-01-11T13:00:00+02:00"><span class="n">٧</span><span class="bd"><b>خدمة العملاء في الضيافة الجوية</b><span class="m">الاثنين ١١ يناير ٢٠٢٧ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
+    <a class="ex" href="#lang1" data-d="2027-01-13T13:00:00+02:00"><span class="n">٨</span><span class="bd"><b>لغة أجنبية أولى متخصصة</b><span class="m">الأربعاء ١٣ يناير ٢٠٢٧ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
+    <a class="ex" href="#sustainable" data-d="2027-01-16T13:00:00+02:00"><span class="n">٩</span><span class="bd"><b>الطيران المستدام وتقليل البصمة الكربونية</b><span class="m">السبت ١٦ يناير ٢٠٢٧ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
+  </div>
+  <p class="note" style="margin-top:12px">كل الامتحانات من ١ لـ ٣ بعد الضهر، بتوقيت القاهرة.</p>
 
+<div class="h2r" id="subjects"><i></i>المواد — ملف وملخص وأسئلة</div>
 <details class="subj" id="catering" open data-d="2026-12-26T13:00:00+02:00">
   <summary>
     <span class="n">١</span>
-    <span class="hd"><b>التموين الجوي</b><span class="m">السبت ٢٦ ديسمبر ٢٠٢٦</span><span class="m2">١٦٧ صفحة &middot; ١–٣ م</span></span>
+    <span class="hd"><b>التموين الجوي</b><span class="m">السبت ٢٦ ديسمبر ٢٠٢٦</span><span class="m2">١٦٧ صفحة &middot; ١–٣ م &middot; د. محمد ناجح إبراهيم</span></span>
     <span class="side"><span class="tag days" data-chip></span></span>
   </summary>
   <div class="bd">
-    <div class="dl"><a class="pri" href="files/1-air-catering.pdf" download>ملف المادة (PDF)</a><a href="exams.html">الجدول</a></div>
+    <div class="dl"><a class="pri" href="files/1-air-catering.pdf" download>ملف المادة (PDF)</a></div>
     <h3>الملخص</h3>
     <h3 style="margin-top:14px;font-size:12.5px;color:#a9b3c2">الفكرة الأساسية</h3>
     <ul>
@@ -263,11 +290,11 @@ li b{color:#fff;font-weight:800}
 <details class="subj" id="hospitality" data-d="2026-12-28T13:00:00+02:00">
   <summary>
     <span class="n">٢</span>
-    <span class="hd"><b>إدارة خدمات الضيافة الجوية</b><span class="m">الاثنين ٢٨ ديسمبر ٢٠٢٦</span><span class="m2">١٤٤ صفحة &middot; ١–٣ م</span></span>
+    <span class="hd"><b>إدارة خدمات الضيافة الجوية</b><span class="m">الاثنين ٢٨ ديسمبر ٢٠٢٦</span><span class="m2">١٤٤ صفحة &middot; ١–٣ م &middot; د. أحمد جمال</span></span>
     <span class="side"><span class="tag days" data-chip></span></span>
   </summary>
   <div class="bd">
-    <div class="dl"><a class="pri" href="files/air-hospitality-services.pdf" download>ملف المادة (PDF)</a><a href="exams.html">الجدول</a></div>
+    <div class="dl"><a class="pri" href="files/air-hospitality-services.pdf" download>ملف المادة (PDF)</a></div>
     <h3>الملخص</h3>
     <h3 style="margin-top:14px;font-size:12.5px;color:#a9b3c2">الصناعة اللي بنشتغل جوّاها</h3>
     <ul>
@@ -388,11 +415,11 @@ li b{color:#fff;font-weight:800}
 <details class="subj" id="etiquette" data-d="2026-12-30T13:00:00+02:00">
   <summary>
     <span class="n">٣</span>
-    <span class="hd"><b>فن الاتيكيت وأساسيات المراسم والبروتوكول</b><span class="m">الأربعاء ٣٠ ديسمبر ٢٠٢٦</span><span class="m2">٨٨ صفحة &middot; ١–٣ م</span></span>
+    <span class="hd"><b>فن الاتيكيت وأساسيات المراسم والبروتوكول</b><span class="m">الأربعاء ٣٠ ديسمبر ٢٠٢٦</span><span class="m2">٨٨ صفحة &middot; ١–٣ م &middot; د. أحمد ربيع</span></span>
     <span class="side"><span class="tag days" data-chip></span></span>
   </summary>
   <div class="bd">
-    <div class="dl"><a class="pri" href="files/etiquette-protocol.pdf" download>ملف المادة (PDF)</a><a href="exams.html">الجدول</a></div>
+    <div class="dl"><a class="pri" href="files/etiquette-protocol.pdf" download>ملف المادة (PDF)</a><a href="files/etiquette-protocol-questions.pdf" download>أسئلة الدكتور (PDF)</a></div>
     <h3>الملخص</h3>
     <h3 style="margin-top:14px;font-size:12.5px;color:#a9b3c2">المادة والدرجات</h3>
     <ul>
@@ -486,11 +513,11 @@ li b{color:#fff;font-weight:800}
 <details class="subj" id="trends" data-d="2027-01-02T13:00:00+02:00">
   <summary>
     <span class="n">٤</span>
-    <span class="hd"><b>الاتجاهات الحديثة في صناعة الضيافة الجوية</b><span class="m">السبت ٢ يناير ٢٠٢٧</span><span class="m2">١٣٠ صفحة &middot; ١–٣ م</span></span>
+    <span class="hd"><b>الاتجاهات الحديثة في صناعة الضيافة الجوية</b><span class="m">السبت ٢ يناير ٢٠٢٧</span><span class="m2">١٣٠ صفحة &middot; ١–٣ م &middot; د. مصطفى فرغلي</span></span>
     <span class="side"><span class="tag days" data-chip></span></span>
   </summary>
   <div class="bd">
-    <div class="dl"><a class="pri" href="files/modern-trends.pdf" download>ملف المادة (PDF)</a><a href="exams.html">الجدول</a></div>
+    <div class="dl"><a class="pri" href="files/modern-trends.pdf" download>ملف المادة (PDF)</a><a href="files/modern-trends-questions.pdf" download>أسئلة الدكتور (PDF)</a></div>
     <h3>الملخص</h3>
     <h3 style="margin-top:14px;font-size:12.5px;color:#a9b3c2">المفاهيم الأساسية</h3>
     <ul>
@@ -594,11 +621,11 @@ li b{color:#fff;font-weight:800}
 <details class="subj" id="lang2" data-d="2027-01-04T13:00:00+02:00">
   <summary>
     <span class="n">٥</span>
-    <span class="hd"><b>لغة أجنبية ثانية متخصصة (٢)</b><span class="m">الاثنين ٤ يناير ٢٠٢٧</span><span class="m2">٦٠ صفحة &middot; ١–٣ م</span></span>
+    <span class="hd"><b>لغة أجنبية ثانية متخصصة (٢)</b><span class="m">الاثنين ٤ يناير ٢٠٢٧</span><span class="m2">٦٠ صفحة &middot; ١–٣ م &middot; د. بليغ حمدي</span></span>
     <span class="side"><span class="tag days" data-chip></span></span>
   </summary>
   <div class="bd">
-    <div class="dl"><a class="pri" href="files/german.pdf" download>ملف المادة (PDF)</a><a href="exams.html">الجدول</a></div>
+    <div class="dl"><a class="pri" href="files/german.pdf" download>ملف المادة (PDF)</a></div>
     <h3>الملخص</h3>
     <h3 style="margin-top:14px;font-size:12.5px;color:#a9b3c2">المادة في سطرين</h3>
     <ul>
@@ -687,11 +714,11 @@ li b{color:#fff;font-weight:800}
 <details class="subj" id="passenger" data-d="2027-01-09T13:00:00+02:00">
   <summary>
     <span class="n">٦</span>
-    <span class="hd"><b>إدارة تجربة المسافرين</b><span class="m">السبت ٩ يناير ٢٠٢٧</span><span class="m2">٣٣ صفحة &middot; ١–٣ م</span></span>
+    <span class="hd"><b>إدارة تجربة المسافرين</b><span class="m">السبت ٩ يناير ٢٠٢٧</span><span class="m2">٣٣ صفحة &middot; ١–٣ م &middot; د. باسنت محمد صفوت</span></span>
     <span class="side"><span class="tag days" data-chip></span></span>
   </summary>
   <div class="bd">
-    <div class="dl"><a class="pri" href="files/passenger-experience.pdf" download>ملف المادة (PDF)</a><a href="exams.html">الجدول</a></div>
+    <div class="dl"><a class="pri" href="files/passenger-experience.pdf" download>ملف المادة (PDF)</a></div>
     <h3>الملخص</h3>
     <h3 style="margin-top:14px;font-size:12.5px;color:#a9b3c2">تعريف تجربة المسافر وأهميتها</h3>
     <ul>
@@ -803,11 +830,11 @@ li b{color:#fff;font-weight:800}
 <details class="subj" id="customer" data-d="2027-01-11T13:00:00+02:00">
   <summary>
     <span class="n">٧</span>
-    <span class="hd"><b>خدمة العملاء في الضيافة الجوية</b><span class="m">الاثنين ١١ يناير ٢٠٢٧</span><span class="m2">٢٩٥ صفحة &middot; ١–٣ م</span></span>
+    <span class="hd"><b>خدمة العملاء في الضيافة الجوية</b><span class="m">الاثنين ١١ يناير ٢٠٢٧</span><span class="m2">٢٩٥ صفحة &middot; ١–٣ م &middot; د. عمر نوبي</span></span>
     <span class="side"><span class="tag days" data-chip></span></span>
   </summary>
   <div class="bd">
-    <div class="dl"><a class="pri" href="files/customer-service.pdf" download>ملف المادة (PDF)</a><a href="exams.html">الجدول</a></div>
+    <div class="dl"><a class="pri" href="files/customer-service.pdf" download>ملف المادة (PDF)</a></div>
     <h3>الملخص</h3>
     <h3 style="margin-top:14px;font-size:12.5px;color:#a9b3c2">شكل المادة والامتحان</h3>
     <ul>
@@ -920,11 +947,11 @@ li b{color:#fff;font-weight:800}
 <details class="subj" id="lang1" data-d="2027-01-13T13:00:00+02:00">
   <summary>
     <span class="n">٨</span>
-    <span class="hd"><b>لغة أجنبية أولى متخصصة</b><span class="m">الأربعاء ١٣ يناير ٢٠٢٧</span><span class="m2">٤ صفحة &middot; ١–٣ م</span></span>
+    <span class="hd"><b>لغة أجنبية أولى متخصصة</b><span class="m">الأربعاء ١٣ يناير ٢٠٢٧</span><span class="m2">٤ صفحة &middot; ١–٣ م &middot; د. محمد فاروق</span></span>
     <span class="side"><span class="tag days" data-chip></span></span>
   </summary>
   <div class="bd">
-    <div class="dl"><a class="pri" href="files/foreign-language-1.pdf" download>ملف المادة (PDF)</a><a href="exams.html">الجدول</a></div>
+    <div class="dl"><a class="pri" href="files/foreign-language-1.pdf" download>ملف المادة (PDF)</a></div>
     <h3>الملخص</h3>
     <h3 style="margin-top:14px;font-size:12.5px;color:#a9b3c2">الملف فيه إيه</h3>
     <ul>
@@ -997,11 +1024,11 @@ li b{color:#fff;font-weight:800}
 <details class="subj" id="sustainable" data-d="2027-01-16T13:00:00+02:00">
   <summary>
     <span class="n">٩</span>
-    <span class="hd"><b>الطيران المستدام وتقليل البصمة الكربونية</b><span class="m">السبت ١٦ يناير ٢٠٢٧</span><span class="m2">٢١ صفحة &middot; ١–٣ م</span></span>
+    <span class="hd"><b>الطيران المستدام وتقليل البصمة الكربونية</b><span class="m">السبت ١٦ يناير ٢٠٢٧</span><span class="m2">٢١ صفحة &middot; ١–٣ م &middot; د. تيسير زقيم</span></span>
     <span class="side"><span class="tag days" data-chip></span></span>
   </summary>
   <div class="bd">
-    <div class="dl"><a class="pri" href="files/sustainable-aviation.pdf" download>ملف المادة (PDF)</a><a href="exams.html">الجدول</a></div>
+    <div class="dl"><a class="pri" href="files/sustainable-aviation.pdf" download>ملف المادة (PDF)</a></div>
     <h3>الملخص</h3>
     <h3 style="margin-top:14px;font-size:12.5px;color:#a9b3c2">مفهوم الاستدامة</h3>
     <ul>
@@ -1063,7 +1090,16 @@ li b{color:#fff;font-weight:800}
     </div>
   </div>
 </details>
-  <p class="note">الملخص والأسئلة متعمولين من ملف المادة نفسه اللي فوق.<br>المواد بتتضاف بالترتيب، والأقرب بيبقى فوق.</p>
+
+<div class="h2r"><i></i>ملفات زيادة</div>
+<div class="subj" id="spanish">
+  <div class="bd" style="padding-top:15px">
+    <b style="display:block;font-size:15px;font-weight:900;line-height:1.5;color:#eef2f8">اللغة الأجنبية الثانية (٢) – إسباني</b>
+    <span class="m" style="display:block;font-size:11.5px;color:#98a2b3;font-weight:700;margin-top:4px;line-height:1.7">مش من مواد امتحانك · ملف المحاضرات · ١٧ صفحة &middot; د. هند سعيد</span>
+    <div class="dl" style="margin-top:10px"><a class="pri" href="files/spanish.pdf" download>ملف المادة (PDF)</a></div>
+  </div>
+</div>
+  <p class="note">كل مادة: ملفها الكامل، وملخص متعمول من الملف نفسه، وبنك أسئلة بإجاباته.<br>الجدول والعداد فوق، واللي امتحانه أقرب بيبقى الأول.</p>
 </div>
 <script>
 (function(){
@@ -1098,6 +1134,15 @@ li b{color:#fff;font-weight:800}
     }
   });
   if(k>=0&&cards[k])cards[k].classList.add('next');
+  var rows=[].slice.call(document.querySelectorAll('.ex[data-d]'));
+  rows.forEach(function(r,i){r.classList.toggle('next',i===k);});
+  /* الضغط على صف في الجدول يفتح كارت المادة */
+  rows.forEach(function(r){
+    r.addEventListener('click',function(){
+      var t=document.querySelector(r.getAttribute('href'));
+      if(t&&t.tagName==='DETAILS'){t.open=true;}
+    });
+  });
   var nm=document.getElementById('nowNm'),wh=document.getElementById('nowWh');
   if(k<0){nm.textContent='خلصت كل الامتحانات';wh.textContent='ربنا يوفقك';document.getElementById('nowCnt').style.display='none';return;}
   nm.textContent=E[k].t; wh.textContent=E[k].w;
@@ -1109,6 +1154,8 @@ li b{color:#fff;font-weight:800}
     var h=Math.floor(s/3600); s-=h*3600;
     var m=Math.floor(s/60); s-=m*60;
     document.getElementById('dD').textContent=d;
+    var dLab=document.getElementById('dD').nextElementSibling;
+    if(dLab){dLab.textContent = d===2?'يومين':(d>=3&&d<=10)?'أيام':'يوم';}
     document.getElementById('dH').textContent=p2(h);
     document.getElementById('dM').textContent=p2(m);
     document.getElementById('dS').textContent=p2(s);
