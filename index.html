@@ -6,6 +6,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LNU Tools | أدوات الجامعة</title>
 <meta name="theme-color" content="#07080a">
+<meta name="description" content="أدوات الجامعة: ملفات كل مادة في ملف واحد بتحميل مباشر، وأدوات ملفات (دمج PDF، تحويل، ضغط) شغالة على جهازك من غير تسجيل.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LNU Tools">
+<meta property="og:title" content="LNU Tools | أدوات الجامعة">
+<meta property="og:description" content="ملفات المواد وأدوات الملفات في مكان واحد، من غير تسجيل.">
+<meta property="og:url" content="https://lnu-tools.github.io/">
+<meta property="og:image" content="https://lnu-tools.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -129,6 +143,51 @@ h1.h1x{font-size:33px;line-height:1.15;font-weight:900;margin-top:14px;letter-sp
 .wide b{font-size:15.5px;font-weight:900;color:#f7f9fc;display:block}
 .wide .num{font-size:11px;font-weight:900;color:#6b7480;letter-spacing:.16em;direction:ltr}
 #splash .base{filter:grayscale(1) brightness(1.45)}
+
+/* ===== file tool groups (details) ===== */
+.fg{border-top:1px solid rgba(205,215,230,.18);margin-top:16px;padding-top:12px}
+.fg>summary.sub2{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:0;border:0}
+.fg>summary::-webkit-details-marker{display:none}
+.fg>summary:after{content:"";flex:none;width:8px;height:8px;border-right:2px solid #a9b3c2;border-bottom:2px solid #a9b3c2;transform:rotate(45deg);transition:transform .18s;margin-inline-start:8px}
+.fg[open]>summary:after{transform:rotate(-135deg)}
+.fg>.row{margin-top:12px}
+#files .fg:first-child{border-top:0;margin-top:0;padding-top:0}
+
+/* ===== desktop layout ===== */
+@media (min-width:920px){
+  .wrap{width:940px;padding:34px 24px 64px}
+  .eyebrow{font-size:11px}
+  h1.h1x{font-size:44px;margin-top:16px}
+  #homeHead .sub{font-size:14px}
+  .home{margin-top:30px;gap:16px}
+  .hero{height:320px}
+  .hero .txt{inset:auto 26px 22px 26px}
+  .hero b{font-size:38px}
+  .hero span{font-size:14px}
+  .chip{top:20px;left:20px;font-size:12px;padding:6px 13px}
+  .hgrid{gap:16px}
+  .tile{height:230px}
+  .tile .lbl{inset:auto 18px 16px 18px}
+  .tile b{font-size:20px}
+  .tile span{font-size:13px}
+  .wide{height:124px}
+  .wide .lbl{padding:0 22px}
+  .wide b{font-size:20px}
+  .wide span{font-size:13px}
+  .foot{margin-top:36px;font-size:12.5px}
+  /* file tools: two columns, always open */
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;align-items:start}
+  .fg{margin-top:0;padding:18px 0}
+  .fg:nth-child(-n+2){border-top:0;padding-top:0}
+  .fg>summary{cursor:default}
+  .fg>summary:after{display:none}
+}
+/* hero plane: anchored to the card, so it never lands on the title at any width */
+.hero .planeart{position:absolute;right:17%;top:15%;width:17%;height:auto;max-width:132px;z-index:2;pointer-events:none}
+@media (max-width:919px){.hero .planeart{right:9%;top:11%;width:22%}}
+/* tile labels must stay readable over the line art */
+.tile:after{content:'';position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(to top,rgba(7,8,10,.95),rgba(7,8,10,.45) 52%,rgba(7,8,10,0));pointer-events:none;z-index:2}
+.tile .lbl b,.tile .lbl span,.wide .lbl b,.wide .lbl span{text-shadow:0 1px 3px rgba(0,0,0,.95),0 6px 22px rgba(0,0,0,.8)}
 </style>
 </head>
 <body>
@@ -146,25 +205,25 @@ h1.h1x{font-size:33px;line-height:1.15;font-weight:900;margin-top:14px;letter-sp
 
   <div class="home" id="home">
     <a class="hcard hero" href="materials.html">
-      <svg class="art" viewBox="0 0 430 214" preserveAspectRatio="none"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3340"/><stop offset=".55" stop-color="#161b23"/><stop offset="1" stop-color="#0c0f14"/></linearGradient><radialGradient id="g2" cx=".78" cy=".18" r=".7"><stop offset="0" stop-color="#cfd8e6" stop-opacity=".85"/><stop offset="1" stop-color="#cfd8e6" stop-opacity="0"/></radialGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef2f8" stop-opacity=".9"/><stop offset="1" stop-color="#eef2f8" stop-opacity="0"/></linearGradient></defs><rect width="430" height="214" fill="url(#g1)"/><rect width="430" height="214" fill="url(#g2)"/><g stroke="url(#g3)" fill="none" stroke-width="1"><circle cx="345" cy="46" r="52"/><circle cx="345" cy="46" r="78"/><circle cx="345" cy="46" r="106"/><circle cx="345" cy="46" r="138"/></g><g opacity=".9"><path d="M300 150 L372 118 L352 108 L322 122 Z" fill="#ffffff" opacity=".92"/><path d="M322 122 L352 108 L340 96 Z" fill="#dfe6f0"/><path d="M300 150 L316 132 L310 128 Z" fill="#b9c2cf"/></g><g fill="#e6ebf2" opacity=".55"><circle cx="60" cy="40" r="1.6"/><circle cx="96" cy="72" r="1.2"/><circle cx="44" cy="104" r="1"/><circle cx="150" cy="34" r="1.2"/><circle cx="196" cy="60" r="1"/></g><path d="M0 214 L0 168 Q90 132 210 150 T430 128 L430 214 Z" fill="#080a0d" opacity=".55"/></svg>
-      <span class="chip">١٠ مواد</span>
+      <svg class="art" viewBox="0 0 430 214" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3340"/><stop offset=".55" stop-color="#161b23"/><stop offset="1" stop-color="#0c0f14"/></linearGradient><radialGradient id="g2" cx=".78" cy=".18" r=".7"><stop offset="0" stop-color="#cfd8e6" stop-opacity=".85"/><stop offset="1" stop-color="#cfd8e6" stop-opacity="0"/></radialGradient><linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef2f8" stop-opacity=".9"/><stop offset="1" stop-color="#eef2f8" stop-opacity="0"/></linearGradient></defs><rect width="430" height="214" fill="url(#g1)"/><rect width="430" height="214" fill="url(#g2)"/><g stroke="url(#g3)" fill="none" stroke-width="1"><circle cx="345" cy="46" r="52"/><circle cx="345" cy="46" r="78"/><circle cx="345" cy="46" r="106"/><circle cx="345" cy="46" r="138"/></g><g fill="#e6ebf2" opacity=".55"><circle cx="60" cy="40" r="1.6"/><circle cx="96" cy="72" r="1.2"/><circle cx="44" cy="104" r="1"/><circle cx="150" cy="34" r="1.2"/><circle cx="196" cy="60" r="1"/></g><path d="M0 214 L0 168 Q90 132 210 150 T430 128 L430 214 Z" fill="#080a0d" opacity=".55"/></svg>
+      <svg class="planeart" viewBox="10 10 44 44" aria-hidden="true"><path d="M50 15 L15 30.5 L27.5 35.5 Z" fill="#ffffff"/><path d="M50 15 L29.5 40.5 L30.5 50 Z" fill="#b9c2cf"/></svg><span class="chip">10 مواد</span>
       <div class="txt"><b>المواد</b><span>كل مادة في ملف واحد، تحميل مباشر</span></div>
     </a>
 
     <div class="hgrid">
       <button class="hcard tile" type="button" data-t="files">
-        <svg class="art" viewBox="0 0 200 158" preserveAspectRatio="none"><defs><linearGradient id="t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161b23"/><stop offset="1" stop-color="#0b0e12"/></linearGradient></defs><rect width="200" height="158" fill="url(#t1)"/><g transform="translate(118,34)"><rect x="0" y="0" width="42" height="54" rx="6" fill="#232c38" stroke="#7d8899"/><rect x="-8" y="8" width="42" height="54" rx="6" fill="#2c3746" stroke="#a3aebd"/><rect x="-16" y="16" width="42" height="54" rx="6" fill="#3a4757" stroke="#d7dee8"/><g stroke="#eef2f8" opacity=".8"><line x1="-8" y1="32" x2="18" y2="32"/><line x1="-8" y1="42" x2="12" y2="42"/><line x1="-8" y1="52" x2="16" y2="52"/></g></g></svg>
+        <svg class="art" viewBox="0 0 200 158" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161b23"/><stop offset="1" stop-color="#0b0e12"/></linearGradient></defs><rect width="200" height="158" fill="url(#t1)"/><g transform="translate(104,36)"><rect x="0" y="0" width="42" height="54" rx="6" fill="#232c38" stroke="#7d8899"/><rect x="-8" y="8" width="42" height="54" rx="6" fill="#2c3746" stroke="#a3aebd"/><rect x="-16" y="16" width="42" height="54" rx="6" fill="#3a4757" stroke="#d7dee8"/><g stroke="#eef2f8" opacity=".8"><line x1="-8" y1="32" x2="18" y2="32"/><line x1="-8" y1="42" x2="12" y2="42"/><line x1="-8" y1="52" x2="16" y2="52"/></g></g></svg>
         <div class="lbl"><b>أدوات ملفات</b><span>دمج وتحويل وضغط</span></div>
       </button>
       <a class="hcard tile" href="https://lms.lnu.luxor.edu.eg/my/courses.php" target="_blank" rel="noopener">
-        <svg class="art" viewBox="0 0 200 158" preserveAspectRatio="none"><defs><linearGradient id="t2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141922"/><stop offset="1" stop-color="#0b0e12"/></linearGradient><linearGradient id="t2b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c3ccd9" stop-opacity=".9"/><stop offset="1" stop-color="#c3ccd9" stop-opacity="0"/></linearGradient></defs><rect width="200" height="158" fill="url(#t2)"/><g stroke="url(#t2b)" fill="none" stroke-width="1.2"><path d="M20 96 Q70 62 120 84 T200 66"/><path d="M20 112 Q70 78 120 100 T200 82"/></g><g transform="translate(96,40)"><path d="M0 18 L42 0 L42 12 L0 30 Z" fill="#ffffff"/><path d="M0 30 L0 38 Q21 46 42 38 L42 30 Z" fill="#a9b3c2"/></g></svg>
+        <svg class="art" viewBox="0 0 200 158" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="t2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141922"/><stop offset="1" stop-color="#0b0e12"/></linearGradient><linearGradient id="t2b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c3ccd9" stop-opacity=".9"/><stop offset="1" stop-color="#c3ccd9" stop-opacity="0"/></linearGradient></defs><rect width="200" height="158" fill="url(#t2)"/><g stroke="url(#t2b)" fill="none" stroke-width="1.2"><path d="M20 96 Q70 62 120 84 T200 66"/><path d="M20 112 Q70 78 120 100 T200 82"/></g><g transform="translate(96,40)"><path d="M0 18 L42 0 L42 12 L0 30 Z" fill="#ffffff"/><path d="M0 30 L0 38 Q21 46 42 38 L42 30 Z" fill="#a9b3c2"/></g></svg>
         <div class="lbl"><b>موقع الكلية</b><span>منصة الجامعة LMS</span></div>
       </a>
     </div>
 
     <a class="hcard wide" href="https://portal.lnu.edu.eg/" target="_blank" rel="noopener">
-      <svg class="art" viewBox="0 0 430 92" preserveAspectRatio="none" style="position:absolute;inset:0"><defs><linearGradient id="w1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#161b23"/><stop offset="1" stop-color="#0b0e12"/></linearGradient></defs><rect width="430" height="92" fill="url(#w1)"/><circle cx="70" cy="46" r="34" fill="none" stroke="#5f6a79" opacity=".5"/><circle cx="70" cy="46" r="22" fill="#232c38" stroke="#a3aebd" opacity=".8"/><circle cx="70" cy="38" r="7" fill="#ffffff" opacity=".85"/><path d="M56 60 q14 -12 28 0" stroke="#ffffff" fill="none" opacity=".85" stroke-width="2"/></svg>
-      <div class="lbl"><b>موقع ابن الهيثم</b><span class="num">04</span></div>
+      <svg class="art" viewBox="0 0 430 92" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="w1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#161b23"/><stop offset="1" stop-color="#0b0e12"/></linearGradient><linearGradient id="w2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c3ccd9" stop-opacity=".9"/><stop offset="1" stop-color="#c3ccd9" stop-opacity="0"/></linearGradient></defs><rect width="430" height="92" fill="url(#w1)"/><g fill="none" stroke="#8b96a5" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M34 68 L34 46 A15 15 0 0 1 64 46 L64 68"/><path d="M26 68 L72 68"/><path d="M34 46 L49 34 L64 46"/></g><circle cx="49" cy="46" r="3" fill="#eef2f8"/><g fill="none" stroke="#c3ccd9" stroke-width="1.2"><circle cx="49" cy="50" r="54" opacity=".30"/><circle cx="49" cy="50" r="84" opacity=".24"/><circle cx="49" cy="50" r="116" opacity=".18"/><circle cx="49" cy="50" r="152" opacity=".12"/><circle cx="49" cy="50" r="192" opacity=".07"/></g></svg>
+      <div class="lbl"><span><b>موقع ابن الهيثم</b><span>بوابة الجامعة للطلاب</span></span></div>
     </a>
   </div>
 
@@ -210,17 +269,22 @@ h1.h1x{font-size:33px;line-height:1.15;font-weight:900;margin-top:14px;letter-sp
     <p class="hint">الملفات بتتعالج جوه المتصفح على جهازك ومبتترفعش لأي حتة.</p>
     <div class="warn" id="wvWarn">انت فاتح الموقع من جوه تطبيق (زي واتساب)، وبعض التطبيقات دي بتمنع اختيار وتحميل الملفات. الأفضل تفتحه في كروم.<br><a class="btn pri" id="wvOpen" href="#">افتح في كروم</a> <button class="btn" id="wvCopy">نسخ الرابط</button></div>
 
-    <div class="sub2">دمج ملفات PDF</div>
+        <div class="fgrid">
+    <details class="fg" open><summary class="sub2">دمج ملفات PDF</summary>
     <label class="dz"><input type="file" id="mergeIn" accept="application/pdf,.pdf" multiple>اختار ملفات PDF (أكتر من واحد)</label>
     <ul class="files" id="mergeList"></ul>
     <div class="row"><button class="btn pri" id="mergeGo">دمج وتحميل</button></div>
 
-    <div class="sub2">صور إلى PDF</div>
+    
+    </details>
+    <details class="fg" open><summary class="sub2">صور إلى PDF</summary>
     <label class="dz"><input type="file" id="imgIn" accept="image/*,.jpg,.jpeg,.png" multiple>اختار صور (JPG / PNG)</label>
     <ul class="files" id="imgList"></ul>
     <div class="row"><button class="btn pri" id="imgGo">تحويل وتحميل PDF</button></div>
 
-    <div class="sub2">ضغط صورة</div>
+    
+    </details>
+    <details class="fg" open><summary class="sub2">ضغط صورة</summary>
     <label class="dz"><input type="file" id="cmpIn" accept="image/*,.jpg,.jpeg,.png">اختار صورة</label>
     <label class="lbl">الجودة <span id="cmpQv">70</span>%</label>
     <input type="range" id="cmpQ" min="20" max="95" value="70">
@@ -228,7 +292,9 @@ h1.h1x{font-size:33px;line-height:1.15;font-weight:900;margin-top:14px;letter-sp
     <select id="cmpW"><option value="0">الأصلي</option><option value="2000">2000</option><option value="1400" selected>1400</option><option value="1000">1000</option><option value="700">700</option></select>
     <div class="row"><button class="btn pri" id="cmpGo">ضغط</button></div>
 
-    <div class="sub2">ورد / باور بوينت إلى PDF (أونلاين)</div>
+    
+    </details>
+    <details class="fg" open><summary class="sub2">ورد / باور بوينت إلى PDF (أونلاين)</summary>
     <div class="warn" style="display:block">الملف بيتبعت لخدمة خارجية (best.free) وبيتحول بجودة LibreOffice، فالشكل بيطلع قريب جدًا من الأصل والنص بيتحدد. متستخدمهاش لملفات خاصة. أقصى حجم 25 ميجا.</div>
     <form id="wpForm" action="https://best.free/api/tools/document-converter/" method="post" enctype="multipart/form-data" target="_self">
       <label class="dz"><input type="file" id="wpIn" name="file" accept=".doc,.docx,.ppt,.pptx,.odt,.odp">اختار ملف Word أو PowerPoint</label>
@@ -237,7 +303,9 @@ h1.h1x{font-size:33px;line-height:1.15;font-weight:900;margin-top:14px;letter-sp
     </form>
     <p class="note" id="wpNote">لو فتحت الموقع من جوه واتساب التحميل ممكن يتمنع. افتحه في كروم.</p>
 
-    <div class="sub2">تغيير صيغة صورة</div>
+    
+    </details>
+    <details class="fg" open><summary class="sub2">تغيير صيغة صورة</summary>
     <label class="dz"><input type="file" id="fmtIn" accept="image/*">اختار صورة (JPG / PNG / WEBP)</label>
     <label class="lbl">الصيغة الجديدة</label>
     <select id="fmtTo"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select>
@@ -246,7 +314,9 @@ h1.h1x{font-size:33px;line-height:1.15;font-weight:900;margin-top:14px;letter-sp
     <div class="row"><button class="btn pri" id="fmtGo">تحويل</button></div>
     <p class="note" id="fmtNote"></p>
 
-    <div class="sub2">تحويل أونلاين (خدمة خارجية)</div>
+    
+    </details>
+    <details class="fg" open><summary class="sub2">تحويل أونلاين (خدمة خارجية)</summary>
     <div class="warn" style="display:block">الملف هنا <b>بيتبعت لخدمة خارجية</b> (best.free) على النت، مش بيتحول على جهازك. استخدمها بس لو الملف مش فيه حاجة خاصة. أقصى حجم 25 ميجا.</div>
     <form id="onForm" action="https://best.free/api/tools/document-converter/" method="post" enctype="multipart/form-data" target="_self">
       <label class="dz"><input type="file" id="onIn" name="file">اختار الملف اللي هيتحول</label>
@@ -268,7 +338,10 @@ h1.h1x{font-size:33px;line-height:1.15;font-weight:900;margin-top:14px;letter-sp
     <p class="note" id="fMsg"></p>
     <a class="btn dl" id="fDl" style="display:none"></a>
     <button class="btn dl" id="fShare" style="display:none"></button>
-  </section>
+  
+    </details>
+    </div>
+</section>
 
   <p class="foot">LNU Tools</p>
 </div>
@@ -294,6 +367,7 @@ function goHome(){
   window.scrollTo(0,0);
 }
 document.querySelectorAll('#home [data-t]').forEach(b=>b.onclick=()=>openTool(b.dataset.t));
+if(innerWidth<920){document.querySelectorAll('#files details.fg').forEach((d,i)=>{if(i)d.removeAttribute('open')})}
 $('#backBtn').onclick=e=>{e.preventDefault();goHome()};
 if(location.hash&&TOOLS.includes(location.hash.slice(1))){openTool(location.hash.slice(1));addEventListener('load',()=>scrollTo(0,0));setTimeout(()=>scrollTo(0,0),300);setTimeout(()=>scrollTo(0,0),900)}
 /* splash: auto, ~1s */

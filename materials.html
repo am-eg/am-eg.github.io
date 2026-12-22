@@ -5,113 +5,53 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>المواد | LNU Tools</title>
-<meta name="theme-color" content="#0a0f1c">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="ملفات المواد: كل مادة في ملف واحد بتحميل مباشر، مجمّعة من منصة الجامعة.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LNU Tools">
+<meta property="og:title" content="المواد | LNU Tools">
+<meta property="og:description" content="ملفات المواد: كل مادة في ملف واحد بتحميل مباشر.">
+<meta property="og:url" content="https://lnu-tools.github.io/materials.html">
+<meta property="og:image" content="https://lnu-tools.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Cairo',sans-serif;color:#eaf0fb;background:#0a0f1c;background-image:radial-gradient(42% 26% at 50% 0,rgba(60,120,255,.28),transparent 72%),radial-gradient(50% 30% at 8% 100%,rgba(60,90,200,.16),transparent 72%);background-attachment:fixed;min-height:100vh;display:flex;justify-content:center}
+body{font-family:'Cairo',sans-serif;color:#eef2f8;background:#07080a;background-image:radial-gradient(60% 34% at 50% -6%,rgba(205,220,240,.20),transparent 70%),radial-gradient(45% 30% at 100% 22%,rgba(140,155,175,.16),transparent 72%),radial-gradient(55% 30% at 0% 88%,rgba(255,255,255,.10),transparent 72%),linear-gradient(180deg,#07080a,#0a0c10 55%,#07080a);background-attachment:fixed;min-height:100vh;display:flex;justify-content:center}
 .wrap{width:560px;max-width:100%;padding:26px 16px 50px}
-.back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#5b9bff;text-decoration:none;border:1px solid rgba(150,185,255,.3);border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.04)}
-.brand{font-size:13px;font-weight:800;letter-spacing:.5px;color:#8d9bbd;border:1px solid rgba(150,185,255,.25);display:inline-block;padding:4px 14px;border-radius:8px}.brand i{color:#5b9bff;font-style:normal}
-.card{border-radius:14px!important}
-.brand{font-size:13px;font-weight:800;letter-spacing:.5px;color:#8d9bbd;border:1px solid rgba(150,185,255,.25);display:inline-block;padding:4px 14px;border-radius:8px;margin-top:6px}.brand i{color:#5b9bff;font-style:normal}
-.card{border-radius:14px!important}.tabs button,.btn,textarea,input[type=text],input[type=date],select{border-radius:10px!important}
-h1{font-size:30px;font-weight:800;margin-top:18px;background:linear-gradient(90deg,#5b9bff,#7fb0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tabs button{border-radius:10px!important}.btn{border-radius:10px!important}textarea,input[type=text],input[type=date],select{border-radius:10px!important}
-.sub{font-size:13.5px;color:#9fb0d3;margin-top:4px;font-weight:600}
-.tabs{display:flex;gap:8px;overflow-x:auto;margin:20px -16px 16px;padding:2px 16px 8px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;font-family:inherit;font-size:13.5px;font-weight:700;color:#dbe4f7;background:rgba(255,255,255,.05);border:1px solid rgba(150,185,255,.28);border-radius:999px;padding:9px 16px;cursor:pointer}
-.tabs button.on{background:linear-gradient(90deg,#2f6df6,#4c9bff);border-color:transparent;color:#fff}
-.card{border-radius:20px;padding:18px 16px;background:linear-gradient(120deg,rgba(80,140,255,.10),rgba(60,90,200,.07));border:1px solid rgba(120,160,255,.3);box-shadow:0 0 22px rgba(40,80,200,.15)}
-.sec{display:none}.sec.on{display:block}
-h2{font-size:17px;font-weight:800;color:#f4f7ff;margin-bottom:4px}
-.hint{font-size:12.5px;color:#8d9bbd;font-weight:600;margin-bottom:12px;line-height:1.6}
-textarea,input[type=text],input[type=date],select{width:100%;font-family:inherit;font-size:15px;color:#fff;background:rgba(5,8,18,.7);border:1px solid rgba(150,185,255,.3);border-radius:14px;padding:12px;outline:none}
-textarea{min-height:100px;resize:vertical}
-textarea:focus,input:focus,select:focus{border-color:#5b9bff}
-.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
-.btn{flex:1;min-width:110px;font-family:inherit;font-size:14.5px;font-weight:800;color:#fff;background:rgba(255,255,255,.08);border:1.5px solid rgba(150,185,255,.55);border-radius:999px;padding:11px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
-.btn.pri{background:linear-gradient(90deg,#2f6df6,#4c9bff);border-color:transparent;color:#fff}
-.btn:active{transform:scale(.98)}
-.btn svg{width:17px;height:17px}
-.out{margin-top:12px;min-height:54px;padding:12px;border-radius:14px;background:rgba(5,8,18,.6);border:1px dashed rgba(150,185,255,.3);font-size:16px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
-.out[dir=ltr]{text-align:left}
-label.lbl{font-size:12.5px;font-weight:700;color:#aab8d6;display:block;margin:10px 0 4px}
-input[type=range]{width:100%;accent-color:#5b9bff}
-.dz{position:relative;overflow:hidden;display:block;text-align:center;padding:18px;border:1.5px dashed rgba(150,185,255,.5);border-radius:16px;font-weight:700;font-size:14px;color:#dbe4f7;cursor:pointer;background:rgba(255,255,255,.03)}
-.dz input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0;z-index:2}
-.dz.has{border-style:solid;border-color:#4c9bff}
-.warn{background:rgba(76,155,255,.12);border:1px solid rgba(150,185,255,.4);border-radius:12px;padding:12px;font-size:13px;line-height:1.7;margin:10px 0;display:none}
-.warn .btn{margin-top:8px}
-.files{list-style:none;margin-top:10px}
-.files li{display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.05);margin-bottom:6px;direction:ltr}
-.files li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.files li button{font-family:inherit;background:rgba(255,255,255,.08);border:1px solid rgba(150,185,255,.35);color:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;font-size:13px}
-.sub2{font-size:14px;font-weight:800;color:#b5cbf5;margin:18px 0 6px;padding-top:14px;border-top:1px solid rgba(150,185,255,.18)}
-.sub2:first-of-type{border:0;margin-top:0;padding-top:0}
-.note{font-size:12px;color:#8d9bbd;margin-top:8px;font-weight:600}
-.dl{display:block;margin-top:10px;text-align:center;text-decoration:none}
-$('#wpForm').onsubmit=e=>{
-  const f=$('#wpIn').files[0];
-  if(!f){e.preventDefault();setNote('#wpNote','اختار الملف الأول');return}
-  if(f.size>25*1024*1024){e.preventDefault();setNote('#wpNote','الملف أكبر من 25 ميجا، الخدمة مش هتقبله.');return}
-  setNote('#wpNote','بيتبعت للخدمة... التحميل هيبدأ لوحده.');
-};
-/* countdown */
-.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr;margin:6px 0 12px}
-.cd div{text-align:center;padding:14px 4px;border-radius:14px;background:rgba(5,8,18,.6);border:1px solid rgba(120,160,255,.3)}
-.cd b{display:block;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;color:#a9c8ff}
-.cd small{font-size:11.5px;color:#8d9bbd;font-weight:700}
-.ex{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.045);margin-top:7px}
-.ex.next{border:1.5px solid #5b9bff;background:rgba(80,140,255,.16)}
-.ex.past{opacity:.45}
-.ex .n{flex:none;width:26px;height:26px;border-radius:50%;background:rgba(80,140,255,.25);display:grid;place-items:center;font-size:12.5px;font-weight:800}
-.ex input[type=text]{flex:1;padding:8px 10px;font-size:14px;border-radius:10px}
-.ex input[type=date]{width:150px;padding:8px;font-size:13px;border-radius:10px}
-.foot{text-align:center;font-size:12px;color:#6f7fa6;margin-top:26px;font-weight:600}
-
-/* ===== simplified home design ===== */
-.back{display:none;align-items:center;gap:6px;font-size:14px;font-weight:800;color:#5b9bff;text-decoration:none;border:1px solid rgba(150,185,255,.3);border-radius:999px;padding:9px 18px;background:rgba(255,255,255,.04);margin-bottom:14px}
-.back.show{display:inline-flex}
-.home{display:grid;gap:14px;margin-top:24px}
-.tool{font-family:inherit;text-align:right;display:flex;align-items:center;gap:15px;padding:19px 16px;border-radius:18px;background:linear-gradient(120deg,rgba(80,140,255,.10),rgba(60,90,200,.07));border:1px solid rgba(120,160,255,.3);cursor:pointer;color:#eaf0fb;width:100%}
-.tool:active{transform:scale(.98)}
-.tool .ic{flex:none;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#2f6df6,#4c9bff);color:#fff;box-shadow:0 4px 14px rgba(47,109,246,.35)}
-.tool .ic svg{width:27px;height:27px}
-.tool b{display:block;font-size:18px;font-weight:800;color:#f4f7ff}
-.tool span{display:block;font-size:13.5px;color:#9fb0d3;font-weight:600;margin-top:3px;line-height:1.5}
-/* bigger text + wider buttons for phone */
-h2{font-size:19px}
-.hint{font-size:13.5px}
-textarea,input[type=text],input[type=date],select{font-size:16px}
-.btn{font-size:16px;padding:14px 16px;min-height:50px}
-.sub2{font-size:15px}
-.note{font-size:12.5px}
-
-/* splash */
-#splash{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:28px;text-align:center;background:#0a0f1c;background-image:radial-gradient(42% 26% at 50% 0,rgba(60,120,255,.28),transparent 72%),radial-gradient(50% 30% at 8% 100%,rgba(60,90,200,.16),transparent 72%);transition:opacity .35s ease,visibility .35s}
-#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
-.badge{position:relative;width:290px;height:167px;border-radius:32px;overflow:hidden;border:1px solid rgba(120,160,255,.35);box-shadow:0 14px 44px rgba(47,109,246,.4);animation:pop .35s ease both}
-.badge{background:#000}.badge .art{position:absolute;inset:0}.badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.badge .plane{right:auto;bottom:auto;left:16.7914%;top:6.1111%;width:74.3316%;height:61.4815%;animation:fly .6s .2s cubic-bezier(.25,.9,.3,1) both}
-
-#splash h1{margin-top:20px;font-size:31px;background:linear-gradient(90deg,#5b9bff,#7fb0ff);-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .35s .35s ease both}
-#splash p{font-size:14px;color:#9fb0d3;font-weight:600;animation:rise .35s .5s ease both}
-@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
-@keyframes fly{from{transform:translate(-120px,60px);opacity:0}20%{opacity:1}to{transform:translate(0,0);opacity:1}}
-@keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
-</style>
-<style>
-.mat{display:flex;flex-direction:column;gap:0;cursor:default}
-.mat b{font-size:19px}
-.mat .en{font-size:12.5px;color:#8d9bbd;font-weight:700;direction:ltr;text-align:right;margin-top:2px}
-.mat .meta{font-size:13px;color:#b5cbf5;font-weight:700;margin-top:8px}
-.mat .dl{margin-top:12px}
-.mat .ic{width:46px;height:46px;border-radius:13px}
-.mat.q{border-color:rgba(120,160,255,.22)}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:#cfd8e6;text-decoration:none;border:1px solid rgba(205,215,230,.3);border-radius:999px;padding:9px 18px;background:rgba(255,255,255,.04)}
+.brand{font-size:13px;font-weight:800;letter-spacing:.5px;color:#a9b3c2;border:1px solid rgba(205,215,230,.25);display:inline-block;padding:4px 14px;border-radius:8px;margin-top:14px}
+.brand i{color:#cfd8e6;font-style:normal}
+h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;background:linear-gradient(100deg,#ffffff 10%,#ffffff 78%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:13.5px;color:#98a2b3;margin-top:5px;font-weight:600}
+.count{font-size:12.5px;color:#98a2b3;font-weight:700;margin:14px 0 4px}
+.home{display:grid;gap:12px;margin-top:16px}
+.mat{font-family:inherit;text-align:right;display:flex;flex-direction:column;padding:18px 16px;border-radius:20px;color:#eef2f8;background:linear-gradient(120deg,rgba(150,165,185,.10),rgba(120,135,155,.07));border:1px solid rgba(180,195,215,.3);box-shadow:0 0 22px rgba(90,100,120,.15)}
 .mat .hd{display:flex;align-items:center;gap:13px}
-.count{font-size:12.5px;color:#8d9bbd;font-weight:700;margin:14px 0 4px}
-.back{display:inline-flex!important}
+.mat .ic{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#4a5769,#d7dee8);color:#fff;box-shadow:0 4px 14px rgba(90,105,125,.35)}
+.mat .ic svg{width:23px;height:23px}
+.mat b{font-size:19px;font-weight:900;color:#f7f9fc;display:block;letter-spacing:-.2px}
+.mat .en{font-size:12.5px;color:#98a2b3;font-weight:700;direction:ltr;text-align:right;margin-top:2px;display:block}
+.mat .meta{font-size:13px;color:#c3ccd9;font-weight:700;margin-top:10px}
+.mat.q{border-color:rgba(205,215,230,.45);background:linear-gradient(120deg,rgba(170,185,205,.14),rgba(130,145,165,.09))}
+.mat.q .ic{background:linear-gradient(135deg,#6a788e,#e6ebf2)}
+.btn{display:block;margin-top:12px;text-align:center;text-decoration:none;font-family:inherit;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(90deg,#39424f,#6a788e);border:0;border-radius:999px;padding:14px 16px;min-height:50px;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.note{font-size:12.5px;color:#98a2b3;margin-top:18px;font-weight:600;text-align:center}
+@media (min-width:920px){
+  .wrap{width:940px;padding:34px 24px 60px}
+  h1{font-size:42px;margin-top:16px}
+  .sub{font-size:14px}
+  .home{grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+  .mat{padding:20px 18px}
+  .mat b{font-size:20px}
+  .note{margin-top:26px}
+}
 </style>
 </head>
 <body>
@@ -120,7 +60,7 @@ textarea,input[type=text],input[type=date],select{font-size:16px}
   <div class="brand" style="margin-top:14px">LNU <i>·</i> TOOLS</div>
   <h1>المواد</h1>
   <p class="sub">كل مادة في ملف واحد، المحاضرات كلها بالترتيب</p>
-  <div class="count">١٠ مواد · ١٢ ملف (١٠ ملفات محاضرات + ملفين أسئلة)</div>
+  <div class="count">10 مواد · 12 ملف (10 ملفات محاضرات + ملفين أسئلة)</div>
   <div class="home" id="home">
     <div class="tool mat">
       <div class="hd">
@@ -148,7 +88,7 @@ textarea,input[type=text],input[type=date],select{font-size:16px}
     </div>
     <div class="tool mat q">
       <div class="hd">
-        <span class="ic" style="background:linear-gradient(135deg,#1d3f8f,#2f6df6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8v.5"/><circle cx="12" cy="17.5" r="1"/><path d="M4 4h16v16H4z"/></svg></span>
+        <span class="ic" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8v.5"/><circle cx="12" cy="17.5" r="1"/><path d="M4 4h16v16H4z"/></svg></span>
         <span><b>أسئلة الاتجاهات الحديثة</b><span class="en">Modern Trends in the Air Hospitality Industry — questions</span></span>
       </div>
       <div class="meta">د. Mostafa Farghaly · 2 صفحة · 0.3 ميجا · امتحانات ومراجعة</div>
@@ -188,7 +128,7 @@ textarea,input[type=text],input[type=date],select{font-size:16px}
     </div>
     <div class="tool mat q">
       <div class="hd">
-        <span class="ic" style="background:linear-gradient(135deg,#1d3f8f,#2f6df6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8v.5"/><circle cx="12" cy="17.5" r="1"/><path d="M4 4h16v16H4z"/></svg></span>
+        <span class="ic" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9a3 3 0 1 1 4.2 2.7c-.8.4-1.2 1-1.2 1.8v.5"/><circle cx="12" cy="17.5" r="1"/><path d="M4 4h16v16H4z"/></svg></span>
         <span><b>أسئلة الإتيكيت والبروتوكول</b><span class="en">Etiquette, Ceremonial Practices and Protocol — questions</span></span>
       </div>
       <div class="meta">د. Ahmed Rabie · 11 صفحة · 0.7 ميجا · امتحانات ومراجعة</div>
