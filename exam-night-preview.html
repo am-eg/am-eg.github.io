@@ -63,7 +63,7 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
 .bd{padding:10px 14px 14px}
 .dl{display:flex;gap:8px;flex-wrap:wrap}
 .dl .act{flex:1;min-width:132px;display:flex;align-items:center;justify-content:center;gap:7px;font-family:inherit;font-size:13.5px;font-weight:900;line-height:1.2;border-radius:12px;padding:12px 10px;min-height:46px;cursor:pointer;text-decoration:none;border:1.5px solid transparent;text-align:center}
-.dl .act .ic{font-size:15px;line-height:1}
+.dl .act .ic{width:16px;height:16px;flex:none}
 .dl .read{background:linear-gradient(90deg,#e6ecf4,#9fadbf);color:#0b0e12;border-color:transparent;box-shadow:0 6px 18px -10px rgba(210,225,245,.7)}
 .dl .read:active{transform:scale(.985)}
 .dl .down{background:rgba(255,255,255,.04);color:#e8eef7;border-color:rgba(205,215,230,.5)}
@@ -78,6 +78,7 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
 .rdrBar{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(10,12,16,.96);border-bottom:1px solid rgba(205,215,230,.18);padding-top:calc(10px + env(safe-area-inset-top))}
 .rdrBar .x{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid rgba(205,215,230,.34);background:rgba(255,255,255,.05);color:#eef2f8;font-size:18px;font-weight:900;line-height:1;cursor:pointer;font-family:inherit}
 .rdrBar .ttl{flex:1;min-width:0;font-size:13px;font-weight:900;line-height:1.4;color:#eef2f8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rdrBar .dlb .ic{width:16px;height:16px;flex:none}
 .rdrBar .dlb{flex:none;font-size:12px;font-weight:900;color:#eef2f8;text-decoration:none;border:1.5px solid rgba(205,215,230,.5);border-radius:11px;padding:10px 12px;background:rgba(255,255,255,.04);min-height:42px;display:flex;align-items:center;gap:5px}
 .rdrStage{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#0a0c10;padding:8px;display:flex;align-items:flex-start;justify-content:center}
 .rdrStage canvas{display:block;max-width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.9)}
@@ -85,7 +86,7 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
 .rdrFoot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(10,12,16,.96);border-top:1px solid rgba(205,215,230,.18)}
 .rdrFoot button{flex:1;min-height:46px;font-family:inherit;font-size:13.5px;font-weight:900;color:#eef2f8;background:rgba(255,255,255,.06);border:1.5px solid rgba(205,215,230,.44);border-radius:12px;cursor:pointer}
 .rdrFoot button:disabled{opacity:.35}
-.rdrFoot .pg{flex:none;min-width:86px;text-align:center;font-size:12.5px;font-weight:900;color:#a9b3c2;font-variant-numeric:tabular-nums}
+.rdrFoot .pg{flex:none;min-width:110px;text-align:center;font-size:12.5px;font-weight:900;color:#a9b3c2;font-variant-numeric:tabular-nums}
 @media (min-width:920px){
   .wrap{width:940px;padding:34px 24px 60px}
   h1{font-size:42px}
@@ -126,8 +127,8 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
     <span class="side"><span class="tag days" data-chip></span></span>
   </div>
   <div class="bd"><div class="dl">
-    <button type="button" class="act read" data-pdf="files/1-air-catering.pdf" data-nm="التموين الجوي"><span class="ic">&#128214;</span>اقرأ في الموقع</button>
-    <a class="act down" href="files/1-air-catering.pdf" download><span class="ic">&#11015;</span>نزّل (PDF)</a>
+    <button type="button" class="act read" data-pdf="files/1-air-catering.pdf" data-nm="التموين الجوي"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button>
+    <a class="act down" href="files/1-air-catering.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل (PDF)</a>
   </div></div>
 </div>
 
@@ -138,8 +139,8 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
     <span class="side"><span class="tag days" data-chip></span></span>
   </div>
   <div class="bd"><div class="dl">
-    <button type="button" class="act read" data-pdf="files/air-hospitality-services.pdf" data-nm="إدارة خدمات الضيافة الجوية"><span class="ic">&#128214;</span>اقرأ في الموقع</button>
-    <a class="act down" href="files/air-hospitality-services.pdf" download><span class="ic">&#11015;</span>نزّل (PDF)</a>
+    <button type="button" class="act read" data-pdf="files/air-hospitality-services.pdf" data-nm="إدارة خدمات الضيافة الجوية"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button>
+    <a class="act down" href="files/air-hospitality-services.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل (PDF)</a>
   </div></div>
 </div>
 
@@ -150,10 +151,10 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
     <span class="side"><span class="tag days" data-chip></span></span>
   </div>
   <div class="bd"><div class="dl">
-    <button type="button" class="act read" data-pdf="files/etiquette-protocol.pdf" data-nm="فن الاتيكيت — الملف"><span class="ic">&#128214;</span>اقرأ · الملف</button>
-    <a class="act down" href="files/etiquette-protocol.pdf" download><span class="ic">&#11015;</span>نزّل · الملف</a>
-    <button type="button" class="act read" data-pdf="files/etiquette-protocol-questions.pdf" data-nm="فن الاتيكيت — أسئلة الدكتور"><span class="ic">&#128214;</span>اقرأ · الأسئلة</button>
-    <a class="act down" href="files/etiquette-protocol-questions.pdf" download><span class="ic">&#11015;</span>نزّل · الأسئلة</a>
+    <button type="button" class="act read" data-pdf="files/etiquette-protocol.pdf" data-nm="فن الاتيكيت — الملف"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ · الملف</button>
+    <a class="act down" href="files/etiquette-protocol.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل · الملف</a>
+    <button type="button" class="act read" data-pdf="files/etiquette-protocol-questions.pdf" data-nm="فن الاتيكيت — أسئلة الدكتور"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ · الأسئلة</button>
+    <a class="act down" href="files/etiquette-protocol-questions.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل · الأسئلة</a>
   </div></div>
 </div>
 
@@ -164,10 +165,10 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
     <span class="side"><span class="tag days" data-chip></span></span>
   </div>
   <div class="bd"><div class="dl">
-    <button type="button" class="act read" data-pdf="files/modern-trends.pdf" data-nm="الاتجاهات الحديثة — الملف"><span class="ic">&#128214;</span>اقرأ · الملف</button>
-    <a class="act down" href="files/modern-trends.pdf" download><span class="ic">&#11015;</span>نزّل · الملف</a>
-    <button type="button" class="act read" data-pdf="files/modern-trends-questions.pdf" data-nm="الاتجاهات الحديثة — أسئلة الدكتور"><span class="ic">&#128214;</span>اقرأ · الأسئلة</button>
-    <a class="act down" href="files/modern-trends-questions.pdf" download><span class="ic">&#11015;</span>نزّل · الأسئلة</a>
+    <button type="button" class="act read" data-pdf="files/modern-trends.pdf" data-nm="الاتجاهات الحديثة — الملف"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ · الملف</button>
+    <a class="act down" href="files/modern-trends.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل · الملف</a>
+    <button type="button" class="act read" data-pdf="files/modern-trends-questions.pdf" data-nm="الاتجاهات الحديثة — أسئلة الدكتور"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ · الأسئلة</button>
+    <a class="act down" href="files/modern-trends-questions.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل · الأسئلة</a>
   </div></div>
 </div>
 
@@ -178,8 +179,8 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
     <span class="side"><span class="tag days" data-chip></span></span>
   </div>
   <div class="bd"><div class="dl">
-    <button type="button" class="act read" data-pdf="files/german.pdf" data-nm="لغة أجنبية ثانية (٢) — ألماني"><span class="ic">&#128214;</span>اقرأ في الموقع</button>
-    <a class="act down" href="files/german.pdf" download><span class="ic">&#11015;</span>نزّل (PDF)</a>
+    <button type="button" class="act read" data-pdf="files/german.pdf" data-nm="لغة أجنبية ثانية (٢) — ألماني"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button>
+    <a class="act down" href="files/german.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل (PDF)</a>
   </div></div>
 </div>
 
@@ -190,8 +191,8 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
     <span class="side"><span class="tag days" data-chip></span></span>
   </div>
   <div class="bd"><div class="dl">
-    <button type="button" class="act read" data-pdf="files/passenger-experience.pdf" data-nm="إدارة تجربة المسافرين"><span class="ic">&#128214;</span>اقرأ في الموقع</button>
-    <a class="act down" href="files/passenger-experience.pdf" download><span class="ic">&#11015;</span>نزّل (PDF)</a>
+    <button type="button" class="act read" data-pdf="files/passenger-experience.pdf" data-nm="إدارة تجربة المسافرين"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button>
+    <a class="act down" href="files/passenger-experience.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل (PDF)</a>
   </div></div>
 </div>
 
@@ -202,8 +203,8 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
     <span class="side"><span class="tag days" data-chip></span></span>
   </div>
   <div class="bd"><div class="dl">
-    <button type="button" class="act read" data-pdf="files/customer-service.pdf" data-nm="خدمة العملاء في الضيافة الجوية"><span class="ic">&#128214;</span>اقرأ في الموقع</button>
-    <a class="act down" href="files/customer-service.pdf" download><span class="ic">&#11015;</span>نزّل (PDF)</a>
+    <button type="button" class="act read" data-pdf="files/customer-service.pdf" data-nm="خدمة العملاء في الضيافة الجوية"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button>
+    <a class="act down" href="files/customer-service.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل (PDF)</a>
   </div></div>
 </div>
 
@@ -214,8 +215,8 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
     <span class="side"><span class="tag days" data-chip></span></span>
   </div>
   <div class="bd"><div class="dl">
-    <button type="button" class="act read" data-pdf="files/foreign-language-1.pdf" data-nm="لغة أجنبية أولى متخصصة"><span class="ic">&#128214;</span>اقرأ في الموقع</button>
-    <a class="act down" href="files/foreign-language-1.pdf" download><span class="ic">&#11015;</span>نزّل (PDF)</a>
+    <button type="button" class="act read" data-pdf="files/foreign-language-1.pdf" data-nm="لغة أجنبية أولى متخصصة"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button>
+    <a class="act down" href="files/foreign-language-1.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل (PDF)</a>
   </div></div>
 </div>
 
@@ -226,8 +227,8 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
     <span class="side"><span class="tag days" data-chip></span></span>
   </div>
   <div class="bd"><div class="dl">
-    <button type="button" class="act read" data-pdf="files/sustainable-aviation.pdf" data-nm="الطيران المستدام وتقليل البصمة الكربونية"><span class="ic">&#128214;</span>اقرأ في الموقع</button>
-    <a class="act down" href="files/sustainable-aviation.pdf" download><span class="ic">&#11015;</span>نزّل (PDF)</a>
+    <button type="button" class="act read" data-pdf="files/sustainable-aviation.pdf" data-nm="الطيران المستدام وتقليل البصمة الكربونية"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button>
+    <a class="act down" href="files/sustainable-aviation.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل (PDF)</a>
   </div></div>
 </div>
 
@@ -237,8 +238,8 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
     <b style="display:block;font-size:15px;font-weight:900;line-height:1.5;color:#eef2f8">اللغة الأجنبية الثانية (٢) – إسباني</b>
     <span class="m" style="display:block;font-size:11.5px;color:#98a2b3;font-weight:700;margin-top:4px;line-height:1.7">مش من مواد امتحانك · ملف المحاضرات · ١٧ صفحة &middot; د. هند سعيد</span>
     <div class="dl" style="margin-top:10px">
-      <button type="button" class="act read" data-pdf="files/spanish.pdf" data-nm="اللغة الأجنبية الثانية (٢) – إسباني"><span class="ic">&#128214;</span>اقرأ في الموقع</button>
-      <a class="act down" href="files/spanish.pdf" download><span class="ic">&#11015;</span>نزّل (PDF)</a>
+      <button type="button" class="act read" data-pdf="files/spanish.pdf" data-nm="اللغة الأجنبية الثانية (٢) – إسباني"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button>
+      <a class="act down" href="files/spanish.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل (PDF)</a>
     </div>
   </div>
 </div>
@@ -250,7 +251,7 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
   <div class="rdrBar">
     <button type="button" class="x" id="rdrX" aria-label="اقفل">&times;</button>
     <div class="ttl" id="rdrTtl"></div>
-    <a class="dlb" id="rdrDl" href="#" download><span>&#11015;</span>نزّل</a>
+    <a class="dlb" id="rdrDl" href="#" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل</a>
   </div>
   <div class="rdrStage" id="rdrStage"><div class="rdrMsg" id="rdrMsg">بيفتح…</div></div>
   <div class="rdrFoot">
@@ -353,7 +354,7 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
       c.style.width=(vp.width/dpr)+'px';
       return p.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
     }).then(function(){
-      pg.textContent=ad(page)+' / '+ad(doc.numPages);
+      pg.textContent='صفحة '+ad(page)+' من '+ad(doc.numPages);
       prev.disabled=(page<=1); next.disabled=(page>=doc.numPages);
       stage.scrollTop=0; busy=false;
     }).catch(function(){ setMsg('مش عارف أعرض الصفحة دي.'); busy=false; });
