@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الامتحانات | LNU Tools</title>
+<meta name="theme-color" content="#07080a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="جدول امتحانات الترم وعداد تنازلي لأقرب امتحان، بتوقيت القاهرة.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LNU Tools">
+<meta property="og:title" content="الامتحانات | LNU Tools">
+<meta property="og:description" content="جدول الامتحانات وعداد تنازلي لأقرب امتحان.">
+<meta property="og:url" content="https://lnu-tools.github.io/exams.html">
+<meta property="og:image" content="https://lnu-tools.github.io/og-updated.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Cairo',sans-serif;color:#eef2f8;background:#07080a;background-image:radial-gradient(60% 34% at 50% -6%,rgba(205,220,240,.20),transparent 70%),radial-gradient(45% 30% at 100% 22%,rgba(140,155,175,.16),transparent 72%),radial-gradient(55% 30% at 0% 88%,rgba(255,255,255,.10),transparent 72%),linear-gradient(180deg,#07080a,#0a0c10 55%,#07080a);background-attachment:fixed;min-height:100vh;display:flex;justify-content:center}
+.wrap{width:560px;max-width:100%;padding:26px 16px 50px}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:#cfd8e6;text-decoration:none;border:1px solid rgba(205,215,230,.3);border-radius:999px;padding:9px 18px;background:rgba(255,255,255,.04)}
+.brand{font-size:13px;font-weight:800;letter-spacing:.5px;color:#a9b3c2;border:1px solid rgba(205,215,230,.25);display:inline-block;padding:4px 14px;border-radius:8px;margin-top:14px}
+.brand i{color:#cfd8e6;font-style:normal}
+h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;background:linear-gradient(100deg,#ffffff 10%,#ffffff 78%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:13.5px;color:#98a2b3;margin-top:5px;font-weight:600}
+
+/* countdown */
+.cd{margin-top:18px;padding:20px 14px 18px;border-radius:22px;text-align:center;background:linear-gradient(120deg,rgba(175,190,210,.18),rgba(120,135,155,.08));border:1px solid rgba(205,215,230,.34);box-shadow:0 0 28px rgba(90,100,120,.18),inset 0 1px 0 rgba(255,255,255,.08)}
+.cd .lbl{font-size:12px;font-weight:800;color:#a9b3c2;letter-spacing:.04em}
+.cd .name{font-size:20px;font-weight:900;color:#f7f9fc;margin-top:5px;line-height:1.35}
+.cd .when{font-size:12.5px;color:#9aa4b2;font-weight:700;margin-top:5px}
+.dig{display:flex;gap:7px;justify-content:center;direction:rtl;margin-top:15px}
+.dig div{flex:1;max-width:82px;background:rgba(5,8,18,.6);border:1px solid rgba(205,215,230,.26);border-radius:14px;padding:9px 3px}
+.dig b{display:block;font-size:23px;font-weight:900;color:#fff;line-height:1.15;font-variant-numeric:tabular-nums}
+.dig span{display:block;font-size:10.5px;font-weight:800;color:#98a2b3;margin-top:2px}
+.cd.done .dig{display:none}
+.cd.done{border-color:rgba(205,215,230,.22)}
+
+/* list */
+.h2r{display:flex;align-items:center;gap:8px;font-size:12px;color:#a9b3c2;font-weight:900;letter-spacing:.18em;margin:26px 0 2px}
+.h2r i{width:22px;height:1px;background:currentColor;display:block;opacity:.6}
+.ex{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;margin-top:10px;background:linear-gradient(120deg,rgba(150,165,185,.10),rgba(120,135,155,.06));border:1px solid rgba(180,195,215,.22)}
+.ex .n{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:13px;font-weight:900;color:#cfd8e6;background:rgba(255,255,255,.06);border:1px solid rgba(205,215,230,.24)}
+.ex .bd{flex:1;min-width:0}
+.ex b{display:block;font-size:15.5px;font-weight:800;color:#eef2f8;line-height:1.45}
+.ex .m{display:block;font-size:12px;color:#98a2b3;font-weight:700;margin-top:3px;line-height:1.6}
+.ex .chip{display:none;font-size:10.5px;font-weight:900;color:#0b0e12;background:linear-gradient(90deg,#e2e9f2,#9aa7b8);border-radius:999px;padding:2px 9px;margin-inline-start:5px;vertical-align:middle}
+.ex.next{border-color:rgba(215,225,240,.58);background:linear-gradient(120deg,rgba(190,205,225,.20),rgba(140,155,175,.10));box-shadow:0 0 26px rgba(150,170,200,.16)}
+.ex.next .n{background:linear-gradient(135deg,#4a5769,#d7dee8);color:#0b0e12;border-color:transparent}
+.ex.next b{color:#ffffff}
+.ex.next .m{color:#c3ccd9}
+.ex.next .chip{display:inline-block}
+.ex.tbd{opacity:.62}
+.ex.tbd .n{border-style:dashed}
+.note{font-size:12.5px;color:#98a2b3;font-weight:600;margin-top:20px;line-height:1.8;text-align:center}
+@media (min-width:920px){
+  .wrap{width:940px;padding:34px 24px 60px}
+  h1{font-size:42px;margin-top:16px}
+  .sub{font-size:14px}
+  .cd{padding:26px 24px 22px;margin-top:22px}
+  .cd .name{font-size:26px}
+  .dig{gap:12px;margin-top:20px}
+  .dig div{max-width:110px;padding:12px 6px}
+  .dig b{font-size:32px}
+  .dig span{font-size:11.5px}
+  .h2r{margin-top:32px}
+  .ex{padding:16px 18px}
+  .ex b{font-size:17px}
+  .ex .m{font-size:12.5px}
+  .ex .n{width:38px;height:38px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">&#8594; رجوع</a>
+  <div class="brand" style="margin-top:14px">LNU <i>·</i> TOOLS</div>
+  <h1>الامتحانات</h1>
+  <p class="sub">جدول الترم كله، والعداد بيعد لأقرب امتحان</p>
+
+  <div class="cd" id="cd">
+    <div class="lbl" id="cdLbl">باقي على</div>
+    <div class="name" id="cdName">التموين الجوي</div>
+    <div class="when" id="cdWhen">السبت 26 ديسمبر 2026 · من 1:00 لـ 3:00 م</div>
+    <div class="dig" id="dig">
+      <div><b id="dD">0</b><span>يوم</span></div>
+      <div><b id="dH">00</b><span>ساعة</span></div>
+      <div><b id="dM">00</b><span>دقيقة</span></div>
+      <div><b id="dS">00</b><span>ثانية</span></div>
+    </div>
+  </div>
+
+  <div class="h2r"><i></i>الجدول</div>
+
+  <div id="list">
+    <div class="ex" data-d="2026-12-26T13:00:00+02:00">
+      <span class="n">1</span>
+      <span class="bd"><b>التموين الجوي</b><span class="m">السبت 26 ديسمبر 2026 · من 1:00 لـ 3:00 م<span class="chip">الجاي</span></span></span>
+    </div>
+    <div class="ex" data-d="2026-12-28T13:00:00+02:00">
+      <span class="n">2</span>
+      <span class="bd"><b>إدارة خدمات الضيافة الجوية</b><span class="m">الاثنين 28 ديسمبر 2026 · من 1:00 لـ 3:00 م<span class="chip">الجاي</span></span></span>
+    </div>
+    <div class="ex" data-d="2026-12-30T13:00:00+02:00">
+      <span class="n">3</span>
+      <span class="bd"><b>فن الاتيكيت وأساسيات المراسم والبروتوكول</b><span class="m">الأربعاء 30 ديسمبر 2026 · من 1:00 لـ 3:00 م<span class="chip">الجاي</span></span></span>
+    </div>
+    <div class="ex" data-d="2027-01-02T13:00:00+02:00">
+      <span class="n">4</span>
+      <span class="bd"><b>الاتجاهات الحديثة في صناعة الضيافة الجوية</b><span class="m">السبت 2 يناير 2027 · من 1:00 لـ 3:00 م<span class="chip">الجاي</span></span></span>
+    </div>
+    <div class="ex" data-d="2027-01-04T13:00:00+02:00">
+      <span class="n">5</span>
+      <span class="bd"><b>لغة أجنبية ثانية متخصصة (2)</b><span class="m">الاثنين 4 يناير 2027 · من 1:00 لـ 3:00 م<span class="chip">الجاي</span></span></span>
+    </div>
+    <div class="ex" data-d="2027-01-09T13:00:00+02:00">
+      <span class="n">6</span>
+      <span class="bd"><b>إدارة تجربة المسافرين</b><span class="m">السبت 9 يناير 2027 · من 1:00 لـ 3:00 م<span class="chip">الجاي</span></span></span>
+    </div>
+    <div class="ex" data-d="2027-01-11T13:00:00+02:00">
+      <span class="n">7</span>
+      <span class="bd"><b>خدمة العملاء في الضيافة الجوية</b><span class="m">الاثنين 11 يناير 2027 · من 1:00 لـ 3:00 م<span class="chip">الجاي</span></span></span>
+    </div>
+    <div class="ex" data-d="2027-01-13T13:00:00+02:00">
+      <span class="n">8</span>
+      <span class="bd"><b>لغة أجنبية أولى متخصصة</b><span class="m">الأربعاء 13 يناير 2027 · من 1:00 لـ 3:00 م<span class="chip">الجاي</span></span></span>
+    </div>
+    <div class="ex tbd">
+      <span class="n">9</span>
+      <span class="bd"><b>الطيران المستدام وتقليل البصمة الكربونية</b><span class="m">الثلاثاء · التاريخ لسه مش متأكد منه</span></span>
+    </div>
+  </div>
+
+  <p class="note">كل الامتحانات من 1 لـ 3 بعد الضهر، بتوقيت القاهرة.</p>
+</div>
+
+<script>
+(function(){
+  var E=[
+    {d:'2026-12-26T13:00:00+02:00',t:'التموين الجوي',w:'السبت 26 ديسمبر 2026 · من 1:00 لـ 3:00 م'},
+    {d:'2026-12-28T13:00:00+02:00',t:'إدارة خدمات الضيافة الجوية',w:'الاثنين 28 ديسمبر 2026 · من 1:00 لـ 3:00 م'},
+    {d:'2026-12-30T13:00:00+02:00',t:'فن الاتيكيت وأساسيات المراسم والبروتوكول',w:'الأربعاء 30 ديسمبر 2026 · من 1:00 لـ 3:00 م'},
+    {d:'2027-01-02T13:00:00+02:00',t:'الاتجاهات الحديثة في صناعة الضيافة الجوية',w:'السبت 2 يناير 2027 · من 1:00 لـ 3:00 م'},
+    {d:'2027-01-04T13:00:00+02:00',t:'لغة أجنبية ثانية متخصصة (2)',w:'الاثنين 4 يناير 2027 · من 1:00 لـ 3:00 م'},
+    {d:'2027-01-09T13:00:00+02:00',t:'إدارة تجربة المسافرين',w:'السبت 9 يناير 2027 · من 1:00 لـ 3:00 م'},
+    {d:'2027-01-11T13:00:00+02:00',t:'خدمة العملاء في الضيافة الجوية',w:'الاثنين 11 يناير 2027 · من 1:00 لـ 3:00 م'},
+    {d:'2027-01-13T13:00:00+02:00',t:'لغة أجنبية أولى متخصصة',w:'الأربعاء 13 يناير 2027 · من 1:00 لـ 3:00 م'}
+  ];
+  var START=[];
+  for(var i=0;i<E.length;i++){START.push(new Date(E[i].d).getTime());}
+  var cd=document.getElementById('cd'),
+      lbl=document.getElementById('cdLbl'),
+      nameEl=document.getElementById('cdName'),
+      whenEl=document.getElementById('cdWhen'),
+      dD=document.getElementById('dD'),dH=document.getElementById('dH'),
+      dM=document.getElementById('dM'),dS=document.getElementById('dS'),
+      rows=[].slice.call(document.querySelectorAll('.ex[data-d]'));
+
+  function p2(n){return n<10?'0'+n:''+n;}
+
+  function tick(){
+    var now=Date.now(),k=-1;
+    for(var i=0;i<START.length;i++){if(now<START[i]){k=i;break;}}
+    for(var j=0;j<rows.length;j++){rows[j].classList.toggle('next',j===k);}
+    if(k<0){
+      cd.classList.add('done');
+      lbl.textContent='خلصت';
+      nameEl.textContent='مفيش امتحانات جاية';
+      whenEl.textContent='ربنا يوفقك في اللي جاي';
+      return;
+    }
+    cd.classList.remove('done');
+    lbl.textContent='باقي على';
+    nameEl.textContent=E[k].t;
+    whenEl.textContent=E[k].w;
+    var left=START[k]-now;
+    if(left<0){left=0;}
+    var s=Math.floor(left/1000),
+        d=Math.floor(s/86400); s-=d*86400;
+    var h=Math.floor(s/3600); s-=h*3600;
+    var m=Math.floor(s/60); s-=m*60;
+    dD.textContent=d; dH.textContent=p2(h); dM.textContent=p2(m); dS.textContent=p2(s);
+  }
+  tick();
+  setInterval(tick,1000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){tick();}});
+})();
+</script>
+</body>
+</html>
