@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LNU Tools | أدوات الجامعة</title>
 <meta name="theme-color" content="#07080a">
-<meta name="description" content="أدوات الجامعة: ملفات كل مادة في ملف واحد بتحميل مباشر، وأدوات ملفات (دمج PDF، تحويل، ضغط) شغالة على جهازك من غير تسجيل.">
+<meta name="description" content="ملفات المواد وروابط الكلية وموقع ابن الهيثم في مكان واحد.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LNU Tools">
 <meta property="og:title" content="LNU Tools | أدوات الجامعة">
-<meta property="og:description" content="ملفات المواد وأدوات الملفات في مكان واحد، من غير تسجيل.">
+<meta property="og:description" content="ملفات المواد وروابط الجامعة في مكان واحد.">
 <meta property="og:url" content="https://lnu-tools.github.io/">
 <meta property="og:image" content="https://lnu-tools.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -53,25 +53,10 @@ textarea:focus,input:focus,select:focus{border-color:#cfd8e6}
 .out[dir=ltr]{text-align:left}
 label.lbl{font-size:12.5px;font-weight:700;color:#a9b3c2;display:block;margin:10px 0 4px}
 input[type=range]{width:100%;accent-color:#cfd8e6}
-.dz{position:relative;overflow:hidden;display:block;text-align:center;padding:18px;border:1.5px dashed rgba(205,215,230,.5);border-radius:16px;font-weight:700;font-size:14px;color:#dfe6f0;cursor:pointer;background:rgba(255,255,255,.03)}
-.dz input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0;z-index:2}
-.dz.has{border-style:solid;border-color:#d7dee8}
-.warn{background:rgba(150,165,185,.12);border:1px solid rgba(205,215,230,.4);border-radius:12px;padding:12px;font-size:13px;line-height:1.7;margin:10px 0;display:none}
-.warn .btn{margin-top:8px}
-.files{list-style:none;margin-top:10px}
-.files li{display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.05);margin-bottom:6px;direction:ltr}
-.files li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.files li button{font-family:inherit;background:rgba(255,255,255,.08);border:1px solid rgba(205,215,230,.35);color:#fff;border-radius:8px;width:28px;height:28px;cursor:pointer;font-size:13px}
 .sub2{font-size:14px;font-weight:800;color:#c3ccd9;margin:18px 0 6px;padding-top:14px;border-top:1px solid rgba(205,215,230,.18)}
 .sub2:first-of-type{border:0;margin-top:0;padding-top:0}
 .note{font-size:12px;color:#a9b3c2;margin-top:8px;font-weight:600}
 .dl{display:block;margin-top:10px;text-align:center;text-decoration:none}
-$('#wpForm').onsubmit=e=>{
-  const f=$('#wpIn').files[0];
-  if(!f){e.preventDefault();setNote('#wpNote','اختار الملف الأول');return}
-  if(f.size>25*1024*1024){e.preventDefault();setNote('#wpNote','الملف أكبر من 25 ميجا، الخدمة مش هتقبله.');return}
-  setNote('#wpNote','بيتبعت للخدمة... التحميل هيبدأ لوحده.');
-};
 /* countdown */
 .cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr;margin:6px 0 12px}
 .cd div{text-align:center;padding:14px 4px;border-radius:14px;background:rgba(5,8,18,.6);border:1px solid rgba(180,195,215,.3)}
@@ -131,7 +116,7 @@ h1.h1x{font-size:33px;line-height:1.15;font-weight:900;margin-top:14px;letter-sp
 .hero b{font-size:29px;font-weight:900;color:#fff;letter-spacing:-.3px;display:block;text-shadow:0 2px 18px rgba(0,0,0,.5)}
 .hero span{display:block;font-size:12px;color:#dfe6f0;font-weight:600;margin-top:3px}
 .chip{position:absolute;top:16px;left:16px;z-index:3;font-size:11px;font-weight:900;color:#ffffff;background:rgba(14,16,20,.55);border:1px solid rgba(255,255,255,.30);padding:5px 11px;border-radius:999px;backdrop-filter:blur(6px)}
-.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hgrid{display:grid;grid-template-columns:1fr;gap:12px}
 .tile{height:158px}
 .tile .art{position:absolute;inset:0;width:100%;height:100%;opacity:.95}
 .tile .lbl{position:absolute;inset:auto 14px 12px 14px;z-index:3}
@@ -144,14 +129,6 @@ h1.h1x{font-size:33px;line-height:1.15;font-weight:900;margin-top:14px;letter-sp
 .wide .num{font-size:11px;font-weight:900;color:#6b7480;letter-spacing:.16em;direction:ltr}
 #splash .base{filter:grayscale(1) brightness(1.45)}
 
-/* ===== file tool groups (details) ===== */
-.fg{border-top:1px solid rgba(205,215,230,.18);margin-top:16px;padding-top:12px}
-.fg>summary.sub2{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:0;border:0}
-.fg>summary::-webkit-details-marker{display:none}
-.fg>summary:after{content:"";flex:none;width:8px;height:8px;border-right:2px solid #a9b3c2;border-bottom:2px solid #a9b3c2;transform:rotate(45deg);transition:transform .18s;margin-inline-start:8px}
-.fg[open]>summary:after{transform:rotate(-135deg)}
-.fg>.row{margin-top:12px}
-#files .fg:first-child{border-top:0;margin-top:0;padding-top:0}
 
 /* ===== desktop layout ===== */
 @media (min-width:920px){
@@ -175,12 +152,6 @@ h1.h1x{font-size:33px;line-height:1.15;font-weight:900;margin-top:14px;letter-sp
   .wide b{font-size:20px}
   .wide span{font-size:13px}
   .foot{margin-top:36px;font-size:12.5px}
-  /* file tools: two columns, always open */
-  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;align-items:start}
-  .fg{margin-top:0;padding:18px 0}
-  .fg:nth-child(-n+2){border-top:0;padding-top:0}
-  .fg>summary{cursor:default}
-  .fg>summary:after{display:none}
 }
 /* hero plane: anchored to the card, so it never lands on the title at any width */
 .hero .planeart{position:absolute;right:17%;top:15%;width:17%;height:auto;max-width:132px;z-index:2;pointer-events:none}
@@ -213,10 +184,7 @@ h1.h1x{font-size:33px;line-height:1.15;font-weight:900;margin-top:14px;letter-sp
     </a>
 
     <div class="hgrid">
-      <button class="hcard tile" type="button" data-t="files">
-        <svg class="art" viewBox="0 0 200 158" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="t1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#161b23"/><stop offset="1" stop-color="#0b0e12"/></linearGradient></defs><rect width="200" height="158" fill="url(#t1)"/><g transform="translate(104,36)"><rect x="0" y="0" width="42" height="54" rx="6" fill="#232c38" stroke="#7d8899"/><rect x="-8" y="8" width="42" height="54" rx="6" fill="#2c3746" stroke="#a3aebd"/><rect x="-16" y="16" width="42" height="54" rx="6" fill="#3a4757" stroke="#d7dee8"/><g stroke="#eef2f8" opacity=".8"><line x1="-8" y1="32" x2="18" y2="32"/><line x1="-8" y1="42" x2="12" y2="42"/><line x1="-8" y1="52" x2="16" y2="52"/></g></g></svg>
-        <div class="lbl"><b>أدوات ملفات</b><span>دمج وتحويل وضغط</span></div>
-      </button>
+      
       <a class="hcard tile" href="https://lms.lnu.luxor.edu.eg/my/courses.php" target="_blank" rel="noopener">
         <svg class="art" viewBox="0 0 200 158" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="t2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#141922"/><stop offset="1" stop-color="#0b0e12"/></linearGradient><linearGradient id="t2b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c3ccd9" stop-opacity=".9"/><stop offset="1" stop-color="#c3ccd9" stop-opacity="0"/></linearGradient></defs><rect width="200" height="158" fill="url(#t2)"/><g stroke="url(#t2b)" fill="none" stroke-width="1.2"><path d="M20 96 Q70 62 120 84 T200 66"/><path d="M20 112 Q70 78 120 100 T200 82"/></g><g transform="translate(96,40)"><path d="M0 18 L42 0 L42 12 L0 30 Z" fill="#ffffff"/><path d="M0 30 L0 38 Q21 46 42 38 L42 30 Z" fill="#a9b3c2"/></g></svg>
         <div class="lbl"><b>موقع الكلية</b><span>منصة الجامعة LMS</span></div>
@@ -266,95 +234,17 @@ h1.h1x{font-size:33px;line-height:1.15;font-weight:900;margin-top:14px;letter-sp
   </section>
 
   <!-- FILES -->
-  <section class="card sec" id="files">
-    <h2>أدوات ملفات</h2>
-    <p class="hint">الملفات بتتعالج جوه المتصفح على جهازك ومبتترفعش لأي حتة.</p>
-    <div class="warn" id="wvWarn">انت فاتح الموقع من جوه تطبيق (زي واتساب)، وبعض التطبيقات دي بتمنع اختيار وتحميل الملفات. الأفضل تفتحه في كروم.<br><a class="btn pri" id="wvOpen" href="#">افتح في كروم</a> <button class="btn" id="wvCopy">نسخ الرابط</button></div>
-
-        <div class="fgrid">
-    <details class="fg" open><summary class="sub2">دمج ملفات PDF</summary>
-    <label class="dz"><input type="file" id="mergeIn" accept="application/pdf,.pdf" multiple>اختار ملفات PDF (أكتر من واحد)</label>
-    <ul class="files" id="mergeList"></ul>
-    <div class="row"><button class="btn pri" id="mergeGo">دمج وتحميل</button></div>
-
-    
-    </details>
-    <details class="fg" open><summary class="sub2">صور إلى PDF</summary>
-    <label class="dz"><input type="file" id="imgIn" accept="image/*,.jpg,.jpeg,.png" multiple>اختار صور (JPG / PNG)</label>
-    <ul class="files" id="imgList"></ul>
-    <div class="row"><button class="btn pri" id="imgGo">تحويل وتحميل PDF</button></div>
-
-    
-    </details>
-    <details class="fg" open><summary class="sub2">ضغط صورة</summary>
-    <label class="dz"><input type="file" id="cmpIn" accept="image/*,.jpg,.jpeg,.png">اختار صورة</label>
-    <label class="lbl">الجودة <span id="cmpQv">70</span>%</label>
-    <input type="range" id="cmpQ" min="20" max="95" value="70">
-    <label class="lbl">أقصى عرض بالبكسل</label>
-    <select id="cmpW"><option value="0">الأصلي</option><option value="2000">2000</option><option value="1400" selected>1400</option><option value="1000">1000</option><option value="700">700</option></select>
-    <div class="row"><button class="btn pri" id="cmpGo">ضغط</button></div>
-
-    
-    </details>
-    <details class="fg" open><summary class="sub2">ورد / باور بوينت إلى PDF (أونلاين)</summary>
-    <div class="warn" style="display:block">الملف بيتبعت لخدمة خارجية (best.free) وبيتحول بجودة LibreOffice، فالشكل بيطلع قريب جدًا من الأصل والنص بيتحدد. متستخدمهاش لملفات خاصة. أقصى حجم 25 ميجا.</div>
-    <form id="wpForm" action="https://best.free/api/tools/document-converter/" method="post" enctype="multipart/form-data" target="_self">
-      <label class="dz"><input type="file" id="wpIn" name="file" accept=".doc,.docx,.ppt,.pptx,.odt,.odp">اختار ملف Word أو PowerPoint</label>
-      <input type="hidden" name="format" value="pdf">
-      <div class="row"><button class="btn pri" type="submit" id="wpGo">تحويل إلى PDF</button></div>
-    </form>
-    <p class="note" id="wpNote">لو فتحت الموقع من جوه واتساب التحميل ممكن يتمنع. افتحه في كروم.</p>
-
-    
-    </details>
-    <details class="fg" open><summary class="sub2">تغيير صيغة صورة</summary>
-    <label class="dz"><input type="file" id="fmtIn" accept="image/*">اختار صورة (JPG / PNG / WEBP)</label>
-    <label class="lbl">الصيغة الجديدة</label>
-    <select id="fmtTo"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select>
-    <label class="lbl">الجودة <span id="fmtQv">90</span>% (مش بتأثر على PNG)</label>
-    <input type="range" id="fmtQ" min="40" max="100" value="90">
-    <div class="row"><button class="btn pri" id="fmtGo">تحويل</button></div>
-    <p class="note" id="fmtNote"></p>
-
-    
-    </details>
-    <details class="fg" open><summary class="sub2">تحويل أونلاين (خدمة خارجية)</summary>
-    <div class="warn" style="display:block">الملف هنا <b>بيتبعت لخدمة خارجية</b> (best.free) على النت، مش بيتحول على جهازك. استخدمها بس لو الملف مش فيه حاجة خاصة. أقصى حجم 25 ميجا.</div>
-    <form id="onForm" action="https://best.free/api/tools/document-converter/" method="post" enctype="multipart/form-data" target="_self">
-      <label class="dz"><input type="file" id="onIn" name="file">اختار الملف اللي هيتحول</label>
-      <label class="lbl">نوع التحويل</label>
-      <select id="onTool">
-        <option value="doc2pdf">ورد / باور بوينت / إكسل / نص → PDF</option>
-        <option value="pdf2word">PDF → وورد (docx)</option>
-        <option value="pdf2ppt">PDF → باور بوينت (pptx)</option>
-        <option value="pdf2xls">PDF → إكسل (xlsx)</option>
-        <option value="pdf2jpg">PDF → صور JPG</option>
-        <option value="compress">ضغط PDF</option>
-        <option value="unlock">فتح PDF محمي بكلمة سر</option>
-      </select>
-      <input type="hidden" name="format" id="onFormat" value="pdf">
-      <div class="row"><button class="btn" type="submit" id="onGo">تحويل أونلاين</button></div>
-    </form>
-    <p class="note" id="onNote">لو الصفحة دي فتحت من جوه تطبيق (واتساب) التحويل الأونلاين ممكن يمنع التحميل. افتحها في كروم الأول.</p>
-
-    <p class="note" id="fMsg"></p>
-    <a class="btn dl" id="fDl" style="display:none"></a>
-    <button class="btn dl" id="fShare" style="display:none"></button>
   
-    </details>
-    </div>
-</section>
 
   <p class="foot">LNU Tools</p>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" onerror="window.__pl=1"></script>
-<script>if(!window.PDFLib){var _s=document.createElement("script");_s.src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js";document.head.appendChild(_s)}</script>
+
+
 <script>
 const $=s=>document.querySelector(s);
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 /* home navigation */
-const TOOLS=['speak','tr','files'];
+const TOOLS=['speak','tr'];
 function openTool(id){
   document.querySelectorAll('.sec').forEach(s=>s.classList.toggle('on',s.id===id));
   $('#home').style.display='none';$('#homeHead').style.display='none';
@@ -369,7 +259,6 @@ function goHome(){
   window.scrollTo(0,0);
 }
 document.querySelectorAll('#home [data-t]').forEach(b=>b.onclick=()=>openTool(b.dataset.t));
-if(innerWidth<920){document.querySelectorAll('#files details.fg').forEach((d,i)=>{if(i)d.removeAttribute('open')})}
 $('#backBtn').onclick=e=>{e.preventDefault();goHome()};
 if(location.hash&&TOOLS.includes(location.hash.slice(1))){openTool(location.hash.slice(1));addEventListener('load',()=>scrollTo(0,0));setTimeout(()=>scrollTo(0,0),300);setTimeout(()=>scrollTo(0,0),900)}
 /* splash: auto, ~1s */
@@ -418,643 +307,6 @@ $('#trSpk').onclick=()=>{const d=$('#trDir').value;const t=d==='ar|en'?$('#trOut
 $('#trCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#trOut').textContent);$('#trCopy').textContent='اتنسخ'}catch(e){}setTimeout(()=>$('#trCopy').textContent='نسخ',1500)};
 $('#trDir').onchange=()=>{$('#trIn').dir=$('#trDir').value==='en|ar'?'ltr':'rtl'};
 $('#trIn').dir='ltr';
-
-/* files */
-const IN_APP=/; wv\)|WhatsApp|FBAN|FBAV|Instagram|Line\//i.test(navigator.userAgent);
-if(IN_APP){$('#wvWarn').style.display='block';const u=location.href.split('#')[0];
-  $('#wvOpen').href='intent://'+u.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
-  $('#wvCopy').onclick=async()=>{try{await navigator.clipboard.writeText(u);$('#wvCopy').textContent='اتنسخ'}catch(e){prompt('انسخ الرابط',u)}}}
-let mergeFiles=[],imgFiles=[];
-function renderList(ul,arr){ul.innerHTML='';arr.forEach((f,i)=>{const li=document.createElement('li');li.innerHTML='<span></span><button>&uarr;</button><button>&times;</button>';
-  li.firstChild.textContent=f.name;li.children[1].onclick=()=>{if(i>0){[arr[i-1],arr[i]]=[arr[i],arr[i-1]];renderList(ul,arr)}};li.children[2].onclick=()=>{arr.splice(i,1);renderList(ul,arr)};ul.appendChild(li)})}
-$('#mergeIn').onchange=e=>{mergeFiles.push(...e.target.files);e.target.value='';renderList($('#mergeList'),mergeFiles)};
-$('#imgIn').onchange=e=>{imgFiles.push(...e.target.files);e.target.value='';renderList($('#imgList'),imgFiles)};
-function msg(t){$('#fMsg').textContent=t}
-function offer(blob,name){const a=$('#fDl');if(a._u)URL.revokeObjectURL(a._u);a._u=URL.createObjectURL(blob);a.href=a._u;a.download=name;a.textContent='تحميل '+name+' ('+Math.round(blob.size/1024)+' KB)';a.style.display='flex';
-  const sh=$('#fShare');sh.style.display='none';
-  const file=new File([blob],name,{type:blob.type});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){sh.style.display='flex';sh.textContent='مشاركة / حفظ '+name;sh.onclick=()=>navigator.share({files:[file],title:name}).catch(()=>{})}
-  if(!IN_APP)a.click()}
-function needLib(){if(!window.PDFLib){msg('مكتبة PDF مش اتحملت. اتأكد من النت وحدّث الصفحة.');return false}return true}
-$('#mergeGo').onclick=async()=>{
-  if(!needLib())return;if(mergeFiles.length<2){msg('اختار ملفين PDF على الأقل');return}
-  try{msg('بيدمج...');const out=await PDFLib.PDFDocument.create();
-    for(const f of mergeFiles){const d=await PDFLib.PDFDocument.load(await f.arrayBuffer(),{ignoreEncryption:true});const ps=await out.copyPages(d,d.getPageIndices());ps.forEach(p=>out.addPage(p))}
-    offer(new Blob([await out.save()],{type:'application/pdf'}),'merged.pdf');msg('تم الدمج')
-  }catch(e){msg('فشل الدمج. ممكن واحد من الملفات محمي أو تالف.')}
-};
-function loadImg(f){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(f)})}
-async function toJpegBytes(f,maxW,q){const i=await loadImg(f);let w=i.naturalWidth,h=i.naturalHeight;if(maxW&&w>maxW){h=Math.round(h*maxW/w);w=maxW}
-  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(i,0,0,w,h);
-  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));return{blob:b,w,h}}
-$('#imgGo').onclick=async()=>{
-  if(!needLib())return;if(!imgFiles.length){msg('اختار صورة واحدة على الأقل');return}
-  try{msg('بيحوّل...');const out=await PDFLib.PDFDocument.create();
-    for(const f of imgFiles){const j=await toJpegBytes(f,2400,.92);const im=await out.embedJpg(await j.blob.arrayBuffer());
-      const p=out.addPage([j.w,j.h]);p.drawImage(im,{x:0,y:0,width:j.w,height:j.h})}
-    offer(new Blob([await out.save()],{type:'application/pdf'}),'images.pdf');msg('تم التحويل')
-  }catch(e){msg('فشل التحويل. جرب صور JPG أو PNG.')}
-};
-$('#cmpQ').oninput=e=>$('#cmpQv').textContent=e.target.value;
-let cmpFile=null;$('#cmpIn').onchange=e=>{cmpFile=e.target.files[0]||null;msg(cmpFile?'الصورة: '+cmpFile.name+' ('+Math.round(cmpFile.size/1024)+' KB)':'')};
-$('#cmpGo').onclick=async()=>{
-  if(!cmpFile){msg('اختار صورة الأول');return}
-  try{const j=await toJpegBytes(cmpFile,parseInt($('#cmpW').value),$('#cmpQ').value/100);
-    msg('قبل: '+Math.round(cmpFile.size/1024)+' KB، بعد: '+Math.round(j.blob.size/1024)+' KB');offer(j.blob,'compressed.jpg')
-  }catch(e){msg('فشل الضغط. الصورة دي مش مدعومة.')}
-};
-
-const CDN={
-  docxPreview:['https://cdn.jsdelivr.net/npm/docx-preview@0.3.6/dist/docx-preview.min.js','https://unpkg.com/docx-preview@0.3.6/dist/docx-preview.min.js'],
-  jszip:['https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js','https://unpkg.com/jszip@3.10.1/dist/jszip.min.js'],
-  h2c:['https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js','https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js']
-};
-const loaded={};
-function loadScript(urls){
-  return new Promise((res,rej)=>{
-    let i=0;
-    const next=()=>{
-      if(i>=urls.length){rej(new Error('load'));return}
-      const s=document.createElement('script');s.src=urls[i++];
-      s.onload=()=>res();s.onerror=()=>{s.remove();next()};
-      document.head.appendChild(s);
-    };next();
-  });
-}
-async function need(key,test){
-  if(test())return;
-  if(!loaded[key])loaded[key]=loadScript(CDN[key]).catch(e=>{loaded[key]=null;throw e});
-  await loaded[key];
-  if(!test())throw new Error('lib');
-}
-const needDocx=()=>need('docxPreview',()=>window.docx&&window.docx.renderAsync);
-const needZip=()=>need('jszip',()=>window.JSZip);
-const needH2C=()=>need('h2c',()=>window.html2canvas);
-
-/* ---------- helpers ---------- */
-const EMU=9525;                    // EMU per CSS px (96dpi)
-const px=v=>Math.round(v/EMU*100)/100;
-const pt2px=v=>v*4/3;
-const u8=b=>new Uint8Array(b);
-function xml(txt){return new DOMParser().parseFromString(txt,'application/xml')}
-function kids(el,name){const out=[];if(!el)return out;for(const n of el.childNodes){if(n.nodeType===1&&(!name||n.localName===name))out.push(n)}return out}
-function kid(el,name){return kids(el,name)[0]||null}
-function tag(el,name){return el?el.getElementsByTagNameNS('*',name):[]}
-function first(el,name){const t=tag(el,name);return t.length?t[0]:null}
-function attr(el,n,d){return el&&el.hasAttribute(n)?el.getAttribute(n):d}
-function num(el,n,d){const v=attr(el,n,null);return v===null||v===''?d:parseFloat(v)}
-function hasArabic(s){return /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(s||'')}
-
-/* colour handling */
-const PRESET={black:'000000',white:'FFFFFF',red:'FF0000',green:'008000',blue:'0000FF',yellow:'FFFF00',gray:'808080',grey:'808080',orange:'FFA500',darkBlue:'00008B',lightBlue:'ADD8E6'};
-function hsl(hex){const n=parseInt(hex,16);let r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255;
-  const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0,l=(mx+mn)/2;
-  if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);
-    h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?((b-r)/d+2):((r-g)/d+4);h/=6}
-  return [h,s,l]}
-function rgb(h,s,l){if(s===0){const v=Math.round(l*255);return [v,v,v]}
-  const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q;
-  const f=t=>{if(t<0)t+=1;if(t>1)t-=1;if(t<1/6)return p+(q-p)*6*t;if(t<.5)return q;if(t<2/3)return p+(q-p)*(2/3-t)*6;return p};
-  return [Math.round(f(h+1/3)*255),Math.round(f(h)*255),Math.round(f(h-1/3)*255)]}
-function hex2(r,g,b){return '#'+[r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('')}
-function modColor(hex,el){
-  let [h,s,l]=hsl(hex.replace('#',''));
-  const lm=first(el,'lumMod'),lo=first(el,'lumOff'),ti=first(el,'tint'),sh=first(el,'shade'),sat=first(el,'satMod');
-  if(lm)l*=num(lm,'val',100000)/100000;
-  if(lo)l+=num(lo,'val',0)/100000;
-  if(ti){const v=num(ti,'val',100000)/100000;l=l+(1-l)*(1-v)}
-  if(sh){const v=num(sh,'val',100000)/100000;l*=v}
-  if(sat)s*=num(sat,'val',100000)/100000;
-  return hex2.apply(null,rgb(h,Math.max(0,Math.min(1,s)),Math.max(0,Math.min(1,l))))
-}
-function colorOf(el,theme){
-  if(!el)return null;
-  const t=el.localName;
-  if(t==='srgbClr'){const v=attr(el,'val','000000');return modColor('#'+v,el)}
-  if(t==='schemeClr'){const v=attr(el,'val','');const m={bg1:'lt1',tx1:'dk1',bg2:'lt2',tx2:'dk2'}[v]||v;
-    const base=theme.clr[m]||theme.clr['dk1']||'000000';return modColor('#'+base,el)}
-  if(t==='sysClr'){return '#'+(attr(el,'lastClr','000000'))}
-  if(t==='prstClr'){return '#'+(PRESET[attr(el,'val','black')]||'000000')}
-  if(t==='scrgbClr'){const f=v=>Math.round(num(el,v,0)/100000*255);return hex2(f('r'),f('g'),f('b'))}
-  return null;
-}
-function fillOf(parent,theme){
-  if(!parent)return null;
-  const sf=kid(parent,'solidFill');if(sf)return {c:colorOf(sf.firstElementChild,theme)};
-  const gf=kid(parent,'gradFill');
-  if(gf){const gs=kids(gf,'gsLst')[0];const stops=kids(gs,'gs').map(g=>{const c=kid(g,'srgbClr')||kid(g,'schemeClr');const pos=num(g,'pos',0)/100000;
-      return {c:colorOf(c,theme)||'#ffffff',p:pos}});
-    const lin=kid(gf,'lin');const ang=num(lin,'ang',0)/60000;
-    if(!stops.length)return null;
-    if(stops.length===1)return {c:stops[0].c};
-    return {grad:`linear-gradient(${(90+ang).toFixed(1)}deg, ${stops.map(s=>s.c+' '+(s.p*100).toFixed(0)+'%').join(',')})`}}
-  if(kid(parent,'noFill'))return {none:true};
-  return null;
-}
-
-/* ================= PPTX ================= */
-async function pptxToPdf(file,onMsg){
-  await needZip();
-  const zip=await JSZip.loadAsync(file);
-  const txt=async p=>{const f=zip.file(p);return f?f.async('text'):null};
-  const bin=async p=>{const f=zip.file(p);return f?f.async('uint8array'):null};
-  const pres=txt('ppt/presentation.xml');
-  if(!pres)throw new Error('notpptx');
-  const P=xml(await pres);
-  const sz=first(P,'sldSz');
-  const slideW=px(num(sz,'cx',9144000)),slideH=px(num(sz,'cy',6858000));
-  const prels=xml(await txt('ppt/_rels/presentation.xml.rels'));
-  const relMap={};
-  [...prels.getElementsByTagName('Relationship')].forEach(r=>relMap[r.getAttribute('Id')]={t:r.getAttribute('Target'),ty:r.getAttribute('Type')});
-  // theme
-  const theme={clr:{},font:{}};
-  const themePath=(()=>{for(const k in relMap){if(/\/theme$/.test(relMap[k].ty))return resPath('ppt/presentation.xml',relMap[k].t)}return 'ppt/theme/theme1.xml'})();
-  const tx=await txt(themePath);
-  if(tx){const T=xml(tx);const cs=first(T,'clrScheme');
-    kids(cs).forEach(c=>{const inner=c.firstElementChild;theme.clr[c.localName]=inner?(inner.localName==='sysClr'?attr(inner,'lastClr','000000'):attr(inner,'val','000000')):'000000'});
-    const fs=first(T,'fontScheme');if(fs){const major=first(fs,'majorFont'),minor=first(fs,'minorFont');
-      theme.font.major=attr(first(major,'latin'),'typeface','')||'';theme.font.minor=attr(first(minor,'latin'),'typeface','')||''}}
-  const order=[];
-  const sldLst=first(P,'sldIdLst');
-  kids(sldLst,'sldId').forEach(s=>{const rid=s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||s.getAttribute('r:id');
-    if(relMap[rid])order.push(resPath('ppt/presentation.xml',relMap[rid].t))});
-  if(!order.length){Object.keys(zip.files).filter(p=>/^ppt\/slides\/slide\d+\.xml$/.test(p)).sort((a,b)=>parseInt(a.match(/(\d+)/)[1])-parseInt(b.match(/(\d+)/)[1])).forEach(p=>order.push(p))}
-  const themeStyles={};
-  const masterPath=(()=>{for(const k in relMap){if(/slideMaster$/.test(relMap[k].ty))return resPath('ppt/presentation.xml',relMap[k].t)}return 'ppt/slideMasters/slideMaster1.xml'})();
-  const masterXml=await txt(masterPath);
-  const master={xml:null,styles:{}};
-  if(masterXml){master.xml=xml(masterXml);
-    const ts=first(master.xml,'txStyles');
-    ['titleStyle','bodyStyle','otherStyle'].forEach(n=>{const el=first(ts,n);if(el)master.styles[n]=styleLevels(el,theme)})}
-  const blobCache={};
-  async function imgUrl(path){
-    if(blobCache[path])return blobCache[path];
-    const b=await bin(path);if(!b)return null;
-    const ext=(path.split('.').pop()||'png').toLowerCase();
-    const mime={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',bmp:'image/bmp',svg:'image/svg+xml',webp:'image/webp',emf:'image/emf',wmf:'image/wmf',tif:'image/tiff',tiff:'image/tiff'}[ext]||'image/png';
-    const url=URL.createObjectURL(new Blob([b],{type:mime}));blobCache[path]=url;return url;
-  }
-  const notes=[];
-  let chartCount=0,smartCount=0;
-  async function renderSlide(path){
-    const sx=await txt(path);if(!sx)return null;
-    const S=xml(sx);
-    const relsPath=path.replace(/([^/]+)$/,'_rels/$1.rels');
-    const rtx=await txt(relsPath);
-    const rels={};
-    if(rtx){const R=xml(rtx);[...R.getElementsByTagName('Relationship')].forEach(r=>rels[r.getAttribute('Id')]={t:r.getAttribute('Target'),ty:r.getAttribute('Type')})}
-    const layoutRel=Object.values(rels).find(r=>/slideLayout$/.test(r.ty));
-    let layout=null;
-    if(layoutRel){const lp=resPath(path,layoutRel.t);const lx=await txt(lp);
-      if(lx){const L=xml(lx);const lrx=await txt(lp.replace(/([^/]+)$/,'_rels/$1.rels'));
-        const lrels={};if(lrx){const LR=xml(lrx);[...LR.getElementsByTagName('Relationship')].forEach(r=>lrels[r.getAttribute('Id')]={t:r.getAttribute('Target'),ty:r.getAttribute('Type')})}
-        layout={xml:L,path:lp,rels:lrels}}}
-    const el=document.createElement('div');
-    el.style.cssText=`position:relative;width:${slideW}px;height:${slideH}px;background:#fff;overflow:hidden;font-family:'Calibri','Carlito','Segoe UI',Arial,sans-serif;direction:ltr`;
-    // background
-    const bg=first(S,'bg');
-    if(bg){const bp=first(bg,'bgPr');const f=bp?fillOf(bp,theme):null;
-      if(f&&f.c)el.style.background=f.c;else if(f&&f.grad)el.style.background=f.grad}
-    const spTree=first(S,'spTree');
-    // layout/master decoration (non-placeholder shapes)
-    const decorate=[];
-    if(layout){const lt=first(layout.xml,'spTree');kids(lt).forEach(n=>{if(n.localName==='sp'||n.localName==='pic'){const ph=first(first(n,'nvSpPr')||first(n,'nvPicPr'),'ph');if(!ph)decorate.push({node:n,rels:layout.rels,path:layout.path})}})}
-    const ctx={theme,rels,path,layout,master,imgUrl,el,notes,slideW,slideH,counters:{chart:0,smart:0}};
-    for(const d of decorate){const n=await renderNode(d.node,{...ctx,rels:d.rels,path:d.path},true);if(n)el.appendChild(n)}
-    for(const n of kids(spTree)){
-      if(n.localName==='nvGrpSpPr'||n.localName==='grpSpPr')continue;
-      const node=await renderNode(n,ctx,false);
-      if(node)el.appendChild(node);
-    }
-    return el;
-  }
-  function resPath(base,target){
-    if(!target)return '';
-    if(target.startsWith('/'))return target.slice(1);
-    const parts=base.split('/');parts.pop();
-    target.split('/').forEach(s=>{if(s==='..')parts.pop();else if(s!=='')parts.push(s)});
-    return parts.join('/');
-  }
-  function styleLevels(el,theme){
-    const out={};
-    for(let i=1;i<=9;i++){const p=first(el,'lvl'+i+'pPr');if(!p)continue;
-      const d=first(p,'defRPr');const fill=d?fillOf(d,theme):null;
-      const bc=kid(p,'buChar'),bn=kid(p,'buNone'),ba=kid(p,'buAutoNum');
-      out[i]={sz:d?num(d,'sz',null):null,b:d?attr(d,'b',null):null,i:d?attr(d,'i',null):null,color:fill&&fill.c?fill.c:null,
-        algn:attr(p,'algn',null),marL:num(p,'marL',null),indent:num(p,'indent',null),
-        bullet:bn?null:(bc?attr(bc,'char','\u2022'):(ba?'\u2022':undefined)),
-        lnPct:(()=>{const l=first(p,'lnSpc');const pc=l?first(l,'spcPct'):null;return pc?num(pc,'val',null):null})()}
-    }
-    return out;
-  }
-  function phLevels(layer,ph,theme){
-    if(!layer||!layer.xml||!ph)return {};
-    const tree=first(layer.xml,'spTree');if(!tree)return {};
-    const type=attr(ph,'type','body'),idx=attr(ph,'idx',null);
-    const cands=kids(tree).filter(n=>n.localName==='sp');
-    let hit=cands.find(n=>{const p=first(n,'ph');return p&&idx!==null&&attr(p,'idx',null)===idx});
-    if(!hit)hit=cands.find(n=>{const p=first(n,'ph');return p&&attr(p,'type',null)===type});
-    if(!hit)return {};
-    const tb=kid(hit,'txBody');if(!tb)return {};
-    const ls=kid(tb,'lstStyle');if(!ls)return {};
-    return styleLevels(ls,theme);
-  }
-  function phStyle(type,lvl){
-    const st=master.styles||{};
-    const set=(/title|ctrTitle/.test(type)?st.titleStyle:null)||(/body|subTitle|obj/.test(type)?st.bodyStyle:st.otherStyle)||st.otherStyle||{};
-    return set[lvl]||set[1]||{};
-  }
-  function findPhXfrm(ph,layers){
-    if(!ph)return null;
-    const type=attr(ph,'type','body'),idx=attr(ph,'idx',null);
-    for(const layer of layers){
-      if(!layer||!layer.xml)continue;
-      const tree=first(layer.xml,'spTree');if(!tree)continue;
-      const cands=kids(tree).filter(n=>n.localName==='sp'||n.localName==='pic'||n.localName==='graphicFrame');
-      let hit=cands.find(n=>{const p=first(n,'ph');return p&&idx!==null&&attr(p,'idx',null)===idx});
-      if(!hit)hit=cands.find(n=>{const p=first(n,'ph');return p&&attr(p,'type',null)===type});
-      if(!hit)hit=cands.find(n=>{const p=first(n,'ph');return p&&!attr(p,'type',null)&&/title/.test(type)});
-      if(hit){const spPr=kid(hit,'spPr');const xf=spPr?kid(spPr,'xfrm'):null;if(xf)return xf}
-    }
-    return null;
-  }
-  async function renderNode(node,ctx,isDecor){
-    const t=node.localName;
-    if(t==='grpSp')return renderGroup(node,ctx);
-    if(t==='sp'||t==='cxnSp')return renderSp(node,ctx,isDecor);
-    if(t==='pic')return renderPic(node,ctx);
-    if(t==='graphicFrame')return renderFrame(node,ctx);
-    return null;
-  }
-  async function renderGroup(node,ctx){
-    const xf=first(node,'grpSpPr')?kid(first(node,'grpSpPr'),'xfrm'):null;
-    if(!xf)return null;
-    const off=kid(xf,'off'),ext=kid(xf,'ext'),chOff=kid(xf,'chOff'),chExt=kid(xf,'chExt');
-    const ox=px(num(off,'x',0)),oy=px(num(off,'y',0)),ex=px(num(ext,'cx',0)),ey=px(num(ext,'cy',0));
-    const cx0=px(num(chOff,'x',0)),cy0=px(num(chOff,'y',0)),cex=px(num(chExt,'cx',1)),cey=px(num(chExt,'cy',1));
-    const sx=cex?ex/cex:1,sy=cey?ey/cey:1;
-    const wrap=document.createElement('div');
-    wrap.style.cssText=`position:absolute;left:${ox}px;top:${oy}px;width:${ex}px;height:${ey}px`;
-    const inner=document.createElement('div');
-    inner.style.cssText=`position:absolute;left:${-cx0*sx}px;top:${-cy0*sy}px;width:${cex*sx}px;height:${cey*sy}px;transform:scale(${sx},${sy});transform-origin:0 0`;
-    for(const n of kids(node)){if(n.localName==='nvGrpSpPr'||n.localName==='grpSpPr')continue;
-      const c=await renderNode(n,ctx,false);if(c)inner.appendChild(c)}
-    wrap.appendChild(inner);return wrap;
-  }
-  function xfrmOf(node,ctx){
-    const spPr=kid(node,'spPr')||kid(node,'grpSpPr');
-    let xf=spPr?kid(spPr,'xfrm'):null;
-    if(!xf){const ph=first(node,'ph');if(ph)xf=findPhXfrm(ph,[ctx.layout,ctx.master])}
-    return xf;
-  }
-  function defaultXfrm(node,ctx){
-    const ph=first(node,'ph');const type=ph?attr(ph,'type','body'):'';
-    const W=ctx.slideW,H=ctx.slideH;
-    if(/title|ctrTitle/.test(type))return {x:0.6*96,y:0.3*96,w:W-1.2*96,h:1.3*96};
-    if(/subTitle/.test(type))return {x:0.9*96,y:0.42*H,w:W-1.8*96,h:0.24*H};
-    return {x:0.6*96,y:0.30*H,w:W-1.2*96,h:0.62*H};
-  }
-  async function renderSp(node,ctx,isDecor){
-    let xf=xfrmOf(node,ctx),box0=null;
-    if(!xf){box0=defaultXfrm(node,ctx);if(!first(node,'ph'))return null}
-    const off=xf?kid(xf,'off'):null,ext=xf?kid(xf,'ext'):null;
-    let x,y,w,h;
-    if(off&&ext){x=px(num(off,'x',0));y=px(num(off,'y',0));w=px(num(ext,'cx',0));h=px(num(ext,'cy',0))}
-    else if(box0){x=box0.x;y=box0.y;w=box0.w;h=box0.h}
-    else return null;
-    const rot=xf?num(xf,'rot',0)/60000:0,flipH=xf?attr(xf,'flipH','0')==='1':false,flipV=xf?attr(xf,'flipV','0')==='1':false;
-    const spPr=kid(node,'spPr');
-    const geom=spPr?kid(spPr,'prstGeom'):null;
-    const prst=attr(geom,'prst','rect');
-    const f=spPr?fillOf(spPr,ctx.theme):null;
-    const ln=spPr?kid(spPr,'ln'):null;
-    const box=document.createElement('div');
-    box.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${Math.max(w,1)}px;height:${Math.max(h,1)}px;overflow:visible`;
-    if(rot||flipH||flipV)box.style.transform=`rotate(${rot}deg)${flipH?' scaleX(-1)':''}${flipV?' scaleY(-1)':''}`;
-    const face=document.createElement('div');
-    let radius='0';
-    if(prst==='ellipse')radius='50%';
-    else if(prst==='roundRect'){const adj=num(first(geom,'avLst')?first(first(geom,'avLst'),'gd'):null,'fmla','');radius='10%'}
-    const hasFill=f&&(f.c||f.grad)&&!f.none;
-    face.style.cssText=`position:absolute;inset:0;border-radius:${radius};${hasFill?'background:'+(f.grad||f.c)+';':''}`;
-    if(ln&&!kid(ln,'noFill')){const lf=fillOf(ln,ctx.theme);const lw=Math.max(0.5,px(num(ln,'w',12700)));
-      if(lf&&lf.c)face.style.border=`${lw}px solid ${lf.c}`}
-    if(prst==='line'||prst==='straightConnector1'){face.style.borderTop=`${Math.max(1,px(num(ln,'w',12700)))}px solid ${(ln&&fillOf(ln,ctx.theme)&&fillOf(ln,ctx.theme).c)||'#000'}`;face.style.background='none'}
-    box.appendChild(face);
-    const txBody=kid(node,'txBody');
-    if(txBody){const tb=await renderTextBody(txBody,ctx,node,{w,h});if(tb){face.style.display='flex';face.appendChild(tb)}}
-    return box;
-  }
-  async function renderPic(node,ctx){
-    const xf=xfrmOf(node,ctx);if(!xf)return null;
-    const off=kid(xf,'off'),ext=kid(xf,'ext');if(!off||!ext)return null;
-    const x=px(num(off,'x',0)),y=px(num(off,'y',0)),w=px(num(ext,'cx',0)),h=px(num(ext,'cy',0));
-    const blip=first(node,'blip');const rid=blip?blip.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','embed'):null;
-    const rel=rid?ctx.rels[rid]:null;
-    const box=document.createElement('div');
-    box.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden`;
-    if(!rel){box.style.background='#eef2f8';return box}
-    const url=await ctx.imgUrl(resPath(ctx.path,rel.t));
-    if(!url){box.style.background='#eef2f8';return box}
-    const img=document.createElement('img');
-    const src=kid(node,'blipFill')?kid(kid(node,'blipFill'),'srcRect'):null;
-    img.src=url;img.style.cssText=`width:100%;height:100%;object-fit:${src?'cover':'fill'};display:block`;
-    if(src){const l=num(src,'l',0)/100000,r=num(src,'r',0)/100000,t=num(src,'t',0)/100000,b=num(src,'b',0)/100000;
-      if(l||r||t||b){img.style.objectFit='none';img.style.width=(100/(1-l-r))+'%';img.style.height=(100/(1-t-b))+'%';img.style.position='absolute';img.style.left=(-l*100/(1-l-r))+'%';img.style.top=(-t*100/(1-t-b))+'%'}}
-    box.appendChild(img);return box;
-  }
-  async function renderFrame(node,ctx){
-    const xf=first(node,'xfrm')||kid(kid(node,'spPr')||{},'xfrm');if(!xf)return null;
-    const off=kid(xf,'off'),ext=kid(xf,'ext');if(!off||!ext)return null;
-    const x=px(num(off,'x',0)),y=px(num(off,'y',0)),w=px(num(ext,'cx',0)),h=px(num(ext,'cy',0));
-    const gd=first(node,'graphicData');const uri=gd?attr(gd,'uri',''):'';
-    if(/table/.test(uri)){const tbl=first(gd,'tbl');if(tbl){const box=document.createElement('div');
-        box.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
-        box.appendChild(await renderTable(tbl,ctx,w));return box}}
-    const box=document.createElement('div');
-    box.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:1px dashed #c3ccd9;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#8b95a3;background:#f7f9fc`;
-    if(/chart/.test(uri)){ctx.counters.chart++;box.textContent='مخطط (chart)'}
-    else if(/diagram/.test(uri)){ctx.counters.smart++;box.textContent='SmartArt'}
-    else box.textContent='عنصر غير مدعوم';
-    return box;
-  }
-  async function renderTable(tbl,ctx,w){
-    const grid=kids(first(tbl,'tblGrid'),'gridCol').map(g=>px(num(g,'w',0)));
-    const total=grid.reduce((a,b)=>a+b,0)||w;
-    const sid=first(first(tbl,'tblPr'),'tableStyleId');
-    const styleId=sid?sid.textContent.trim():'';
-    // common built-in styles
-    const MEDIUM2A1='{5C22544A-7EE6-4342-B048-85BDC9FD1C3A}';
-    const GRID='{5940675A-B579-460E-94D1-54222C63F5DA}';
-    const NOSTYLE='{2D5ABB26-0587-4C30-8999-92F81FD0307C}';
-    const accent='#'+String(ctx.theme.clr.accent1||'4472C4').replace('#','');
-    const tint=(hex,amt)=>{const c=hex.replace('#','');const r=parseInt(c.substr(0,2),16),g=parseInt(c.substr(2,2),16),b=parseInt(c.substr(4,2),16);
-      const m=v=>Math.round(v+(255-v)*amt);return hex2(m(r),m(g),m(b))};
-    const medium=styleId===MEDIUM2A1;
-    const table=document.createElement('table');
-    table.style.cssText=`border-collapse:collapse;table-layout:fixed;width:${total}px;height:auto;font-size:18px`;
-    const cg=document.createElement('colgroup');
-    grid.forEach(gw=>{const c=document.createElement('col');c.style.width=(gw/total*100)+'%';cg.appendChild(c)});
-    table.appendChild(cg);
-    const rows=kids(tbl,'tr');
-    for(let ri=0;ri<rows.length;ri++){
-      const tr=rows[ri];
-      const row=document.createElement('tr');
-      const rh=num(tr,'h',null);if(rh)row.style.height=px(rh)+'px';
-      const cells=kids(tr,'tc');
-      for(const tc of cells){
-        const cell=document.createElement('td');
-        const pr=kid(tc,'tcPr');const f=pr?fillOf(pr,ctx.theme):null;
-        let bg='';
-        if(medium){bg=ri===0?accent:(ri%2===0?tint(accent,0.8):'#ffffff')}
-        if(f&&f.c)bg=f.c;
-        if(pr&&kid(pr,'noFill'))bg='';
-        const border=medium?'1px solid #ffffff':(styleId===NOSTYLE?'1px solid transparent':'1px solid #7f7f7f');
-        const mL=px(num(pr,'marL',91440)),mR=px(num(pr,'marR',91440)),mT=px(num(pr,'marT',45720)),mB=px(num(pr,'marB',45720));
-        cell.style.cssText=`border:${border};padding:${mT}px ${mR}px ${mB}px ${mL}px;vertical-align:${attr(pr,'anchor','t')==='ctr'?'middle':attr(pr,'anchor','t')==='b'?'bottom':'top'};overflow:hidden;${bg?'background:'+bg+';':''}`;
-        const body=kid(tc,'txBody');
-        if(body){const tb=await renderTextBody(body,ctx,tc,{w:0,h:0,noPos:true,header:medium&&ri===0});if(tb)cell.appendChild(tb)}
-        row.appendChild(cell);
-      }
-      table.appendChild(row);
-    }
-    return table;
-  }
-
-  async function renderTextBody(txBody,ctx,node,dim){
-    const bp=kid(txBody,'bodyPr');
-    const anchor=attr(bp,'anchor','t');
-    const insL=px(num(bp,'lIns',91440)),insR=px(num(bp,'rIns',91440)),insT=px(num(bp,'tIns',45720)),insB=px(num(bp,'bIns',45720));
-    const wrap=attr(bp,'wrap','square');
-    let scale=1;
-    const na=first(bp,'normAutofit');
-    if(na){const fs=num(na,'fontScale',100000);if(fs)scale=fs/100000}
-    const ph=first(node,'ph');
-    const phType=ph?attr(ph,'type','body'):null;
-    const levels={};
-    if(ph){
-      const base=/title|ctrTitle/.test(phType)?'titleStyle':/body|subTitle|obj/.test(phType)?'bodyStyle':'otherStyle';
-      Object.assign(levels,master.styles[base]||{});
-      Object.assign(levels,phLevels(ctx.layout,ph,ctx.theme));
-    }
-    const ownLs=kid(txBody,'lstStyle');
-    if(ownLs)Object.assign(levels,styleLevels(ownLs,ctx.theme));
-    const holder=document.createElement('div');
-    holder.style.cssText=`position:relative;width:100%;height:100%;padding:${insT}px ${insR}px ${insB}px ${insL}px;display:flex;flex-direction:column;justify-content:${anchor==='ctr'?'center':anchor==='b'?'flex-end':'flex-start'};overflow:hidden;${wrap==='none'?'white-space:nowrap;':''}`;
-    for(const p of kids(txBody,'p')){
-      const pPr=kid(p,'pPr');
-      const lvl=num(pPr,'lvl',0)+1;
-      const st=levels[lvl]||levels[1]||{};
-      const algn=attr(pPr,'algn',null)||st.algn||null;
-      const marL=pPr&&pPr.hasAttribute('marL')?px(num(pPr,'marL',0)):(st.marL!=null?px(st.marL):0);
-      const indent=pPr&&pPr.hasAttribute('indent')?px(num(pPr,'indent',0)):(st.indent!=null?px(st.indent):0);
-      const div=document.createElement('div');
-      const runs=kids(p).filter(n=>n.localName==='r'||n.localName==='br'||n.localName==='fld');
-      const text=runs.map(r=>{const t=first(r,'t');return t?t.textContent:''}).join('');
-      const rtl=attr(pPr,'rtl','0')==='1'||hasArabic(text);
-      const lnSpc=first(pPr,'lnSpc');const lnPct=lnSpc?first(lnSpc,'spcPct'):null;
-      const lineH=lnPct?num(lnPct,'val',100000)/100000*1.2:1.2;
-      let firstSz=null;
-      const parts=[];
-      for(const r of runs){
-        if(r.localName==='br'){parts.push('<br>');continue}
-        const rPr=first(r,'rPr');
-        const f=fillOf(rPr,ctx.theme);
-        let sz=rPr?num(rPr,'sz',null):null;
-        if(sz==null&&pPr){const d=first(pPr,'defRPr');if(d)sz=num(d,'sz',null)}
-        if(sz==null)sz=st.sz!=null?st.sz:(phType&&/title|ctrTitle/.test(phType)?4400:1800);
-        sz=sz*scale;
-        if(firstSz===null)firstSz=sz;
-        const bold=rPr&&attr(rPr,'b',null)!==null?attr(rPr,'b','0')==='1':(st.b==='1');
-        const ital=rPr&&attr(rPr,'i',null)!==null?attr(rPr,'i','0')==='1':(st.i==='1');
-        const und=rPr&&attr(rPr,'u','none')!=='none';
-        let color=(f&&f.c)||st.color||'#000000';
-        if(dim&&dim.header)color='#ffffff';
-        const forceBold=!!(dim&&dim.header);
-        const cap=attr(rPr,'cap','none');
-        let t=first(r,'t');t=t?t.textContent:'';
-        if(cap==='all')t=t.toUpperCase();
-        const css=`font-size:${pt2px(sz/100)}px;${bold||forceBold?'font-weight:700;':''}${ital?'font-style:italic;':''}${und?'text-decoration:underline;':''}color:${color};`;
-        parts.push('<span style="'+css+'">'+esc(t)+'</span>');
-      }
-      if(!text&&!parts.length){div.style.cssText='height:'+(pt2px((firstSz||1800)/100)*lineH)+'px';holder.appendChild(div);continue}
-      let bullet=pPr?bulletOf(pPr):undefined;
-      if(bullet===undefined)bullet=st.bullet;
-      let ta=algn==='ctr'?'center':algn==='just'?'justify':algn==='r'?'right':algn==='l'?'left':null;
-      if(rtl){if(ta==='left')ta='right';else if(ta==='right')ta='left';else if(!ta)ta='right'}
-      else if(!ta)ta='left';
-      const fsz=pt2px((firstSz||1800)/100);
-      if(bullet){
-        const row=document.createElement('div');
-        row.style.cssText=`display:flex;flex-direction:row;align-items:baseline;line-height:${lineH};margin-inline-start:${marL}px;direction:${rtl?'rtl':'ltr'};text-align:${ta};font-size:${fsz}px;`;
-        const bs=document.createElement('span');
-        const bw=Math.abs(indent||0)||Math.round(fsz*0.9);
-        bs.style.cssText=`flex:0 0 ${bw}px;text-align:${rtl?'right':'left'};`;
-        bs.textContent=bullet;
-        const tx=document.createElement('span');
-        tx.style.cssText='flex:1 1 auto;min-width:0;';
-        tx.innerHTML=parts.join('');
-        row.appendChild(bs);row.appendChild(tx);
-        holder.appendChild(row);
-      }else{
-        div.style.cssText=`line-height:${lineH};margin-inline-start:${marL}px;text-align:${ta};direction:${rtl?'rtl':'ltr'};font-size:${fsz}px;`;
-        div.innerHTML=parts.join('');
-        holder.appendChild(div);
-      }
-    }
-    return holder;
-  }
-  function bulletOf(pPr){
-    const bn=kid(pPr,'buNone');if(bn)return null;
-    const bc=kid(pPr,'buChar');if(bc)return attr(bc,'char','\u2022');
-    const ba=kid(pPr,'buAutoNum');if(ba)return '\u2022';
-    return undefined;
-  }
-  function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-
-  // build slides
-  const slides=[];
-  for(let i=0;i<order.length;i++){
-    onMsg&&onMsg('بنجهز الشريحة '+(i+1)+' من '+order.length+'...');
-    const el=await renderSlide(order[i]);
-    if(el)slides.push(el);
-  }
-  const holder=document.createElement('div');
-  holder.style.cssText='position:fixed;left:-10000px;top:0;background:#fff;z-index:-1';
-  slides.forEach(sl=>holder.appendChild(sl));
-  document.body.appendChild(holder);
-  return {slides,holder,w:slideW,h:slideH,notes};
-}
-
-/* ================= DOCX ================= */
-async function docxToHtml(file,container){
-  await needZip();      // docx-preview needs JSZip on the page
-  await needDocx();
-  if(container)container.innerHTML='';
-  const holder=document.createElement('div');
-  holder.style.cssText='position:fixed;left:-10000px;top:0;background:#fff;z-index:-1';
-  document.body.appendChild(holder);
-  await window.docx.renderAsync(file,holder,null,{breakPages:true,renderHeaders:true,renderFooters:true,renderFootnotes:false,useBase64URL:true,inWrapper:true,ignoreWidth:false,ignoreHeight:false,ignoreFonts:false,experimental:false,className:'docx'});
-  const pages=[...holder.querySelectorAll('section.docx')];
-  if(!pages.length)throw new Error('nodocx');
-  // Word bullets use Symbol/Wingdings private-use glyphs that many phones lack: swap for a real bullet
-  const st=document.createElement('style');
-  st.textContent='.lnu-bul::before{content:"\2022" !important;font-family:inherit !important;font-size:1em !important}';
-  document.head.appendChild(st);
-  pages.forEach(sec=>{
-    sec.querySelectorAll('p[class*="docx-num-"],p[class*="docx_list"]').forEach(p=>{
-      try{const c=getComputedStyle(p,'::before').content||'';
-        if(/[\uE000-\uF8FF]/.test(c))p.classList.add('lnu-bul')}catch(e){}
-    });
-  });
-  return {holder,pages};
-}
-
-/* rasterise DOM nodes to PDF via html2canvas + pdf-lib */
-async function nodesToPdf(nodes,opts,onMsg){
-  await needH2C();
-  const {PDFDocument}=window.PDFLib;
-  const out=await PDFDocument.create();
-  const scale=opts.scale||2;
-  let tmp=null;
-  const ensure=n=>{if(!document.body.contains(n)){if(!tmp){tmp=document.createElement('div');
-      tmp.style.cssText='position:fixed;left:-10000px;top:0;background:#fff;z-index:-1';document.body.appendChild(tmp)}
-      tmp.appendChild(n)}return n};
-  for(let i=0;i<nodes.length;i++){
-    onMsg&&onMsg('بيحوّل الصفحة '+(i+1)+' من '+nodes.length+'...');
-    const n=ensure(nodes[i]);
-    const w=Math.round(n.offsetWidth||n.getBoundingClientRect().width),h=Math.round(n.offsetHeight||n.getBoundingClientRect().height);
-    const canvas=await window.html2canvas(n,{scale,backgroundColor:'#ffffff',useCORS:true,logging:false,windowWidth:Math.max(document.documentElement.clientWidth,w+80)});
-    const dataUrl=canvas.toDataURL('image/jpeg',0.92);
-    const bin=atob(dataUrl.split(',')[1]);
-    const bytes=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)bytes[k]=bin.charCodeAt(k);
-    const img=await out.embedJpg(bytes);
-    const pw=w*0.75,ph=h*0.75;
-    const page=out.addPage([pw,ph]);
-    page.drawImage(img,{x:0,y:0,width:pw,height:ph});
-  }
-  const bytes=await out.save();
-  return new Blob([bytes],{type:'application/pdf'});
-}
-
-
-
-/* ---------- new file tools wiring ---------- */
-function setNote(sel,t){const e=$(sel);if(e)e.textContent=t}
-function lnuName(f,ext){return (f.name||'file').replace(/\.[^.]+$/,'')+'.'+ext}
-async function lnuDocx(){
-  const f=$('#docxIn').files[0];
-  if(!f){setNote('#docxNote','اختار ملف .docx الأول');return}
-  const b=$('#docxGo');b.disabled=true;
-  try{
-    setNote('#docxNote','بيجهز الأداة أول مرة (محتاج نت)...');
-    const {pages}=await docxToHtml(f);
-    setNote('#docxNote','بيعمل '+pages.length+' صفحة...');
-    const blob=await nodesToPdf(pages,{scale:2},m=>setNote('#docxNote',m));
-    offer(blob,lnuName(f,'pdf'));
-    setNote('#docxNote','تم التحويل: '+pages.length+' صفحة.'+(pages.length>25?' الملف طويل، لو المتصفح بقى تقيل جرب التحويل الأونلاين.':' لو النص مش طالع مظبوط في حاجة، جرب التحويل الأونلاين تحت.'));
-  }catch(e){
-    setNote('#docxNote',/lib/.test(String(e))?'مكتبة التحويل مش اتحملت. اتأكد من النت وحدّث الصفحة.':'مقدرتش أحول الملف ده. اتأكد إنه .docx (مش .doc قديم) ومش محمي بكلمة سر.');
-  }finally{b.disabled=false}
-}
-async function lnuPptx(){
-  const f=$('#pptxIn').files[0];
-  if(!f){setNote('#pptxNote','اختار ملف .pptx الأول');return}
-  const b=$('#pptxGo');b.disabled=true;
-  try{
-    setNote('#pptxNote','بيجهز الأداة أول مرة (محتاج نت)...');
-    const r=await pptxToPdf(f,m=>setNote('#pptxNote',m));
-    if(!r.slides.length)throw new Error('empty');
-    setNote('#pptxNote','بيعمل PDF من '+r.slides.length+' شريحة...');
-    const blob=await nodesToPdf(r.slides,{scale:2},m=>setNote('#pptxNote',m));
-    offer(blob,lnuName(f,'pdf'));
-    setNote('#pptxNote','تم التحويل: '+r.slides.length+' شريحة.'+(r.chart||r.smart?' (المخططات وSmartArt بتطلع مربع فاضي)':''));
-  }catch(e){
-    setNote('#pptxNote',/lib/.test(String(e))?'مكتبة التحويل مش اتحملت. اتأكد من النت وحدّث الصفحة.':'مقدرتش أحول العرض ده. جرب التحويل الأونلاين تحت.');
-  }finally{b.disabled=false}
-}
-if($('#docxIn'))$('#docxIn').onchange=e=>{const f=e.target.files[0];setNote('#docxNote',f?'الملف: '+f.name+' ('+Math.round(f.size/1024)+' KB)':'')};
-if($('#pptxIn'))$('#pptxIn').onchange=e=>{const f=e.target.files[0];setNote('#pptxNote',f?'الملف: '+f.name+' ('+Math.round(f.size/1024)+' KB)':'')};
-$('#fmtQ').oninput=e=>$('#fmtQv').textContent=e.target.value;
-$('#fmtGo').onclick=async()=>{
-  const f=$('#fmtIn').files[0];if(!f){setNote('#fmtNote','اختار صورة الأول');return}
-  const type=$('#fmtTo').value,q=parseInt($('#fmtQ').value)/100;
-  try{
-    const img=await loadImg(f);let w=img.naturalWidth,h=img.naturalHeight;
-    const maxW=2400;if(w>maxW){h=Math.round(h*maxW/w);w=maxW}
-    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
-    if(type==='image/jpeg'){x.fillStyle='#fff';x.fillRect(0,0,w,h)}
-    x.drawImage(img,0,0,w,h);
-    const blob=await new Promise(r=>c.toBlob(r,type,q));
-    if(!blob){setNote('#fmtNote','المتصفح مش بيدعم الصيغة دي. جرب JPG.');return}
-    const ext=type==='image/jpeg'?'jpg':type==='image/png'?'png':'webp';
-    offer(blob,lnuName(f,ext));
-    setNote('#fmtNote','قبل: '+Math.round(f.size/1024)+' KB · بعد: '+Math.round(blob.size/1024)+' KB');
-  }catch(e){setNote('#fmtNote','مقدرتش أقرا الصورة دي. جرب صورة JPG أو PNG.')}
-};
-const ON_TOOLS={
-  doc2pdf:{a:'https://best.free/api/tools/document-converter/',f:'pdf'},
-  pdf2word:{a:'https://best.free/api/tools/pdf-to-word/',f:''},
-  pdf2ppt:{a:'https://best.free/api/tools/pdf-to-ppt/',f:''},
-  pdf2xls:{a:'https://best.free/api/tools/pdf-to-excel/',f:''},
-  pdf2jpg:{a:'https://best.free/api/tools/pdf-to-jpg/',f:''},
-  compress:{a:'https://best.free/api/tools/compress-pdf/',f:''},
-  unlock:{a:'https://best.free/api/tools/pdf-unlock/',f:''}
-};
-function onToolSync(){
-  const t=ON_TOOLS[$('#onTool').value]||ON_TOOLS.doc2pdf;
-  $('#onForm').action=t.a;
-  const fm=$('#onFormat');fm.value=t.f;fm.disabled=!t.f;
-}
-try{const last=localStorage.getItem('lnuOnTool');if(last&&ON_TOOLS[last])$('#onTool').value=last}catch(e){}
-$('#onTool').onchange=()=>{onToolSync();try{localStorage.setItem('lnuOnTool',$('#onTool').value)}catch(e){}};
-onToolSync();
-$('#onForm').onsubmit=e=>{
-  const f=$('#onIn').files[0];
-  if(!f){e.preventDefault();setNote('#onNote','اختار الملف الأول');return}
-  if(f.size>25*1024*1024){e.preventDefault();setNote('#onNote','الملف أكبر من 25 ميجا، الخدمة مش هتقبله.');return}
-  setNote('#onNote','بيتبعت للخدمة... التحميل هيبدأ لوحده.');
-};
 
 </script>
 <script data-goatcounter="https://lnutools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
