@@ -81,6 +81,7 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
 .rdrBar .dlb .ic{width:16px;height:16px;flex:none}
 .rdrBar .dlb{flex:none;font-size:12px;font-weight:900;color:#eef2f8;text-decoration:none;border:1.5px solid rgba(205,215,230,.5);border-radius:11px;padding:10px 12px;background:rgba(255,255,255,.04);min-height:42px;display:flex;align-items:center;gap:5px}
 .rdrStage{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#0a0c10;padding:8px;display:flex;align-items:flex-start;justify-content:center}
+.rdrStage.zoom{justify-content:flex-start}
 .rdrStage canvas{display:block;max-width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.9)}
 .rdrMsg{color:#98a2b3;font-size:13.5px;font-weight:700;text-align:center;padding:30px 18px;line-height:1.9}
 .rdrFoot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(10,12,16,.96);border-top:1px solid rgba(205,215,230,.18)}
@@ -319,7 +320,7 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
       ttl=document.getElementById('rdrTtl'),dl=document.getElementById('rdrDl'),
       pg=document.getElementById('rdrPg'),msg=document.getElementById('rdrMsg'),
       prev=document.getElementById('rdrPrev'),next=document.getElementById('rdrNext'),
-      cv=null,doc=null,page=1,libP=null,docs={},busy=false;
+      cv=null,doc=null,page=1,libP=null,docs={},busy=false,zoom=false;
 
   function ad(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
   function loadLib(){
@@ -345,13 +346,15 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
     if(!doc) return;
     busy=true;
     var c=canvas(); c.style.display='block'; msg.style.display='none';
-    var avail=Math.max(200, stage.clientWidth-16);
+    stage.classList.toggle('zoom', zoom);
+    var avail=Math.max(200, stage.clientWidth-16)*(zoom?2:1);
     var dpr=Math.min(window.devicePixelRatio||1,2);
     doc.getPage(page).then(function(p){
       var v1=p.getViewport({scale:1});
       var vp=p.getViewport({scale:(avail/v1.width)*dpr});
       c.width=Math.floor(vp.width); c.height=Math.floor(vp.height);
       c.style.width=(vp.width/dpr)+'px';
+      c.style.maxWidth=zoom?'none':'100%';
       return p.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
     }).then(function(){
       pg.textContent='صفحة '+ad(page)+' من '+ad(doc.numPages);
@@ -361,6 +364,7 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
   }
   function open(url,name){
     rdr.hidden=false;
+    if(!(history.state&&history.state.rdr)){ try{history.pushState({rdr:1},'');}catch(e){} }
     document.documentElement.style.overflow='hidden';
     ttl.textContent=name||'';
     dl.setAttribute('href',url);
@@ -375,12 +379,18 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
     if(docs[url]){ doc=docs[url]; page=1; draw(); return; }
     loadLib().then(go).catch(function(){ setMsg('مش عارف أحمّل قارئ الملفات. اتأكد إن فيه نت.'); });
   }
-  function close(){
+  function hide(){
     rdr.hidden=true;
     document.documentElement.style.overflow='';
-    doc=null; page=1;
+    doc=null; page=1; zoom=false;
     if(cv){ cv.width=0; cv.height=0; cv.remove(); cv=null; }
   }
+  function close(){
+    var pushed=(history.state&&history.state.rdr);
+    hide();
+    if(pushed){ try{history.back();}catch(e){} }
+  }
+  window.addEventListener('popstate',function(){ if(!rdr.hidden) hide(); });
   document.querySelectorAll('.act.read').forEach(function(b){
     b.addEventListener('click',function(){ open(b.getAttribute('data-pdf'), b.getAttribute('data-nm')); });
   });
@@ -388,6 +398,10 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!rdr.hidden) close(); });
   prev.addEventListener('click',function(){ if(doc&&page>1){page--;draw();} });
   next.addEventListener('click',function(){ if(doc&&page<doc.numPages){page++;draw();} });
+  stage.addEventListener('click',function(e){
+    if(!doc||!cv||e.target!==cv) return;
+    zoom=!zoom; draw();
+  });
   var sx=0,sy=0;
   stage.addEventListener('touchstart',function(e){ if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY;} },{passive:true});
   stage.addEventListener('touchend',function(e){
