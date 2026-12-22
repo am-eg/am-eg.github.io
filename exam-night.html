@@ -13,11 +13,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="LNU Tools">
-<meta name="description" content="جدول الامتحانات وعداد تنازلي لأقرب امتحان، وتحتهم ملفات كل مادة — بتوقيت القاهرة.">
+<meta name="description" content="عداد تنازلي لأقرب امتحان، وكل مادة بتاريخها وأزرار ملفاتها — بتوقيت القاهرة.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LNU Tools">
 <meta property="og:title" content="الامتحانات والمواد | LNU Tools">
-<meta property="og:description" content="الجدول والعداد التنازلي، وملفات كل مادة.">
+<meta property="og:description" content="العداد التنازلي، وكل مادة بتاريخها وملفاتها.">
 <meta property="og:url" content="https://lnu-tools.github.io/exam-night.html">
 <meta property="og:image" content="https://lnu-tools.github.io/og-updated.png">
 <meta property="og:image:width" content="1200">
@@ -45,11 +45,9 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
 .now .cnt b{display:block;font-size:20px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
 .now .cnt span{display:block;font-size:10px;font-weight:800;color:#98a2b3;margin-top:2px}
 
-/* كارت مادة */
+/* صف مادة: اسم + تاريخ + أزرار الملفات */
 .subj{margin-top:12px;border-radius:20px;border:1px solid rgba(180,195,215,.24);background:linear-gradient(120deg,rgba(150,165,185,.10),rgba(120,135,155,.06));overflow:hidden}
-.subj[open]{border-color:rgba(205,215,230,.4)}
-.subj>summary{list-style:none;cursor:pointer;display:flex;gap:11px;align-items:flex-start;padding:14px 14px}
-.subj>summary::-webkit-details-marker{display:none}
+.subj .row{display:flex;gap:11px;align-items:flex-start;padding:14px 14px 0}
 .subj .n{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:13px;font-weight:900;color:#cfd8e6;background:rgba(255,255,255,.06);border:1px solid rgba(205,215,230,.24)}
 .subj .hd{flex:1;min-width:0}
 .subj .hd b{display:block;font-size:15.5px;font-weight:900;line-height:1.5;color:#eef2f8}
@@ -61,28 +59,35 @@ h1{font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-.3px;backgroun
 .subj.next{border-color:rgba(215,225,240,.55);background:linear-gradient(120deg,rgba(190,205,225,.20),rgba(140,155,175,.10));box-shadow:0 0 26px rgba(150,170,200,.16)}
 .subj.next .n{background:linear-gradient(135deg,#4a5769,#d7dee8);color:#0b0e12;border-color:transparent}
 .subj.next .hd b{color:#fff}
-.subj.off{opacity:.6}
-.subj.off .n{border-style:dashed}
 
-.bd{padding:0 14px 16px}
-.dl{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
-.dl a{flex:1;min-width:132px;text-align:center;text-decoration:none;font-size:13.5px;font-weight:900;color:#fff;background:rgba(255,255,255,.06);border:1.5px solid rgba(205,215,230,.5);border-radius:12px;padding:11px 10px}
-.dl a.pri{background:linear-gradient(90deg,#39424f,#6a788e);border-color:transparent}
-h3:before{content:'';flex:none;width:14px;height:2px;border-radius:2px;background:#cfd8e6;opacity:.75}
-.note{font-size:12px;color:#98a2b3;font-weight:600;margin-top:22px;line-height:1.9;text-align:center}
-/* الجدول */
+.bd{padding:10px 14px 14px}
+.dl{display:flex;gap:8px;flex-wrap:wrap}
+.dl .act{flex:1;min-width:132px;display:flex;align-items:center;justify-content:center;gap:7px;font-family:inherit;font-size:13.5px;font-weight:900;line-height:1.2;border-radius:12px;padding:12px 10px;min-height:46px;cursor:pointer;text-decoration:none;border:1.5px solid transparent;text-align:center}
+.dl .act .ic{width:16px;height:16px;flex:none}
+.dl .read{background:linear-gradient(90deg,#e6ecf4,#9fadbf);color:#0b0e12;border-color:transparent;box-shadow:0 6px 18px -10px rgba(210,225,245,.7)}
+.dl .read:active{transform:scale(.985)}
+.dl .down{background:rgba(255,255,255,.04);color:#e8eef7;border-color:rgba(205,215,230,.5)}
+.dl .down:active{background:rgba(255,255,255,.10)}
 .h2r{display:flex;align-items:center;gap:8px;font-size:12px;color:#a9b3c2;font-weight:900;letter-spacing:.16em;margin:24px 0 2px}
 .h2r i{width:22px;height:1px;background:currentColor;display:block;opacity:.6}
-.ex{display:flex;gap:11px;align-items:center;padding:11px 13px;border-radius:16px;margin-top:8px;text-decoration:none;background:linear-gradient(120deg,rgba(150,165,185,.10),rgba(120,135,155,.06));border:1px solid rgba(180,195,215,.22)}
-.ex .n{flex:none;width:29px;height:29px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:900;color:#cfd8e6;background:rgba(255,255,255,.06);border:1px solid rgba(205,215,230,.24)}
-.ex .bd{flex:1;min-width:0}
-.ex b{display:block;font-size:13.5px;font-weight:800;color:#eef2f8;line-height:1.5}
-.ex .m{display:block;font-size:11.5px;color:#98a2b3;font-weight:700;margin-top:2px;line-height:1.6}
-.ex .chip{display:none;font-size:10.5px;font-weight:900;color:#0b0e12;background:linear-gradient(90deg,#e2e9f2,#9aa7b8);border-radius:999px;padding:2px 9px;margin-inline-start:5px;vertical-align:middle}
-.ex.next{border-color:rgba(215,225,240,.58);background:linear-gradient(120deg,rgba(190,205,225,.20),rgba(140,155,175,.10));box-shadow:0 0 26px rgba(150,170,200,.16)}
-.ex.next .n{background:linear-gradient(135deg,#4a5769,#d7dee8);color:#0b0e12;border-color:transparent}
-.ex.next .chip{display:inline-block}
-.ex.tbd{opacity:.62}
+.note{font-size:12px;color:#98a2b3;font-weight:600;margin-top:22px;line-height:1.9;text-align:center}
+
+/* قارئ الملف جوه الصفحة */
+.rdr{position:fixed;inset:0;z-index:99;background:#07080a;display:flex;flex-direction:column;font-family:'Cairo',sans-serif}
+.rdr[hidden]{display:none}
+.rdrBar{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(10,12,16,.96);border-bottom:1px solid rgba(205,215,230,.18);padding-top:calc(10px + env(safe-area-inset-top))}
+.rdrBar .x{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid rgba(205,215,230,.34);background:rgba(255,255,255,.05);color:#eef2f8;font-size:18px;font-weight:900;line-height:1;cursor:pointer;font-family:inherit}
+.rdrBar .ttl{flex:1;min-width:0;font-size:13px;font-weight:900;line-height:1.4;color:#eef2f8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rdrBar .dlb .ic{width:16px;height:16px;flex:none}
+.rdrBar .dlb{flex:none;font-size:12px;font-weight:900;color:#eef2f8;text-decoration:none;border:1.5px solid rgba(205,215,230,.5);border-radius:11px;padding:10px 12px;background:rgba(255,255,255,.04);min-height:42px;display:flex;align-items:center;gap:5px}
+.rdrStage{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#0a0c10;padding:8px;display:flex;align-items:flex-start;justify-content:center}
+.rdrStage.zoom{justify-content:flex-start}
+.rdrStage canvas{display:block;max-width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.9)}
+.rdrMsg{color:#98a2b3;font-size:13.5px;font-weight:700;text-align:center;padding:30px 18px;line-height:1.9}
+.rdrFoot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(10,12,16,.96);border-top:1px solid rgba(205,215,230,.18)}
+.rdrFoot button{flex:1;min-height:46px;font-family:inherit;font-size:13.5px;font-weight:900;color:#eef2f8;background:rgba(255,255,255,.06);border:1.5px solid rgba(205,215,230,.44);border-radius:12px;cursor:pointer}
+.rdrFoot button:disabled{opacity:.35}
+.rdrFoot .pg{flex:none;min-width:110px;text-align:center;font-size:12.5px;font-weight:900;color:#a9b3c2;font-variant-numeric:tabular-nums}
 @media (min-width:920px){
   .wrap{width:940px;padding:34px 24px 60px}
   h1{font-size:42px}
@@ -100,7 +105,7 @@ h3:before{content:'';flex:none;width:14px;height:2px;border-radius:2px;backgroun
   <a class="back" href="index.html">&#8594; رجوع</a>
   <div class="brand">LNU <i>&middot;</i> TOOLS</div>
   <h1>الامتحانات والمواد</h1>
-  <p class="sub">الجدول والعداد التنازلي فوق، وتحته المواد بالترتيب مع تاريخ كل مادة وأزرار ملفاتها. ابعتلي أي ملفات جديدة أضيف زرارها تحت مادتها.</p>
+  <p class="sub">المواد بترتيب امتحاناتها: كل مادة بتاريخها وملفاتها في سطر واحد. «اقرأ» بيفتح الملف جوه الصفحة، و«نزّل» بيحفظه على تليفونك. كل الامتحانات من ١ لـ ٣ بعد الضهر، بتوقيت القاهرة.</p>
 
   <div class="now" id="now">
     <div class="lbl">أقرب امتحان</div>
@@ -113,122 +118,150 @@ h3:before{content:'';flex:none;width:14px;height:2px;border-radius:2px;backgroun
       <div><b id="dS">00</b><span>ثانية</span></div>
     </div>
   </div>
-  <div class="h2r"><i></i>الجدول</div>
-  <div id="sch">
-    <a class="ex" href="#catering" data-d="2026-12-26T13:00:00+02:00"><span class="n">١</span><span class="bd"><b>التموين الجوي</b><span class="m">السبت ٢٦ ديسمبر ٢٠٢٦ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
-    <a class="ex" href="#hospitality" data-d="2026-12-28T13:00:00+02:00"><span class="n">٢</span><span class="bd"><b>إدارة خدمات الضيافة الجوية</b><span class="m">الاثنين ٢٨ ديسمبر ٢٠٢٦ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
-    <a class="ex" href="#etiquette" data-d="2026-12-30T13:00:00+02:00"><span class="n">٣</span><span class="bd"><b>فن الاتيكيت وأساسيات المراسم والبروتوكول</b><span class="m">الأربعاء ٣٠ ديسمبر ٢٠٢٦ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
-    <a class="ex" href="#trends" data-d="2027-01-02T13:00:00+02:00"><span class="n">٤</span><span class="bd"><b>الاتجاهات الحديثة في صناعة الضيافة الجوية</b><span class="m">السبت ٢ يناير ٢٠٢٧ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
-    <a class="ex" href="#lang2" data-d="2027-01-04T13:00:00+02:00"><span class="n">٥</span><span class="bd"><b>لغة أجنبية ثانية متخصصة (٢) — ألماني</b><span class="m">الاثنين ٤ يناير ٢٠٢٧ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
-    <a class="ex" href="#passenger" data-d="2027-01-09T13:00:00+02:00"><span class="n">٦</span><span class="bd"><b>إدارة تجربة المسافرين</b><span class="m">السبت ٩ يناير ٢٠٢٧ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
-    <a class="ex" href="#customer" data-d="2027-01-11T13:00:00+02:00"><span class="n">٧</span><span class="bd"><b>خدمة العملاء في الضيافة الجوية</b><span class="m">الاثنين ١١ يناير ٢٠٢٧ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
-    <a class="ex" href="#lang1" data-d="2027-01-13T13:00:00+02:00"><span class="n">٨</span><span class="bd"><b>لغة أجنبية أولى متخصصة</b><span class="m">الأربعاء ١٣ يناير ٢٠٢٧ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
-    <a class="ex" href="#sustainable" data-d="2027-01-16T13:00:00+02:00"><span class="n">٩</span><span class="bd"><b>الطيران المستدام وتقليل البصمة الكربونية</b><span class="m">السبت ١٦ يناير ٢٠٢٧ · ١–٣ م<span class="chip">الجاي</span></span></span></a>
-  </div>
-  <p class="note" style="margin-top:12px">كل الامتحانات من ١ لـ ٣ بعد الضهر، بتوقيت القاهرة.</p>
 
 <div class="h2r" id="subjects"><i></i>المواد وملفاتها</div>
-<details class="subj" id="catering" open data-d="2026-12-26T13:00:00+02:00">
-  <summary>
+
+<div class="subj" id="catering" data-d="2026-12-26T13:00:00+02:00">
+  <div class="row">
     <span class="n">١</span>
-    <span class="hd"><b>التموين الجوي</b><span class="m">السبت ٢٦ ديسمبر ٢٠٢٦</span></span>
+    <div class="hd"><b>التموين الجوي</b><span class="m">السبت ٢٦ ديسمبر ٢٠٢٦ · ١–٣ م</span></div>
     <span class="side"><span class="tag days" data-chip></span></span>
-  </summary>
-  <div class="bd">
-    <div class="dl"><a class="pri" href="files/1-air-catering.pdf" download>ملف المادة (PDF)</a></div>
   </div>
-</details>
-<details class="subj" id="hospitality" data-d="2026-12-28T13:00:00+02:00">
-  <summary>
+  <div class="bd"><div class="dl">
+    <button type="button" class="act read" data-pdf="files/1-air-catering.pdf" data-nm="التموين الجوي"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button>
+    <a class="act down" href="files/1-air-catering.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل (PDF)</a>
+  </div></div>
+</div>
+
+<div class="subj" id="hospitality" data-d="2026-12-28T13:00:00+02:00">
+  <div class="row">
     <span class="n">٢</span>
-    <span class="hd"><b>إدارة خدمات الضيافة الجوية</b><span class="m">الاثنين ٢٨ ديسمبر ٢٠٢٦</span></span>
+    <div class="hd"><b>إدارة خدمات الضيافة الجوية</b><span class="m">الاثنين ٢٨ ديسمبر ٢٠٢٦ · ١–٣ م</span></div>
     <span class="side"><span class="tag days" data-chip></span></span>
-  </summary>
-  <div class="bd">
-    <div class="dl"><a class="pri" href="files/air-hospitality-services.pdf" download>ملف المادة (PDF)</a></div>
   </div>
-</details>
-<details class="subj" id="etiquette" data-d="2026-12-30T13:00:00+02:00">
-  <summary>
+  <div class="bd"><div class="dl">
+    <button type="button" class="act read" data-pdf="files/air-hospitality-services.pdf" data-nm="إدارة خدمات الضيافة الجوية"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button>
+    <a class="act down" href="files/air-hospitality-services.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل (PDF)</a>
+  </div></div>
+</div>
+
+<div class="subj" id="etiquette" data-d="2026-12-30T13:00:00+02:00">
+  <div class="row">
     <span class="n">٣</span>
-    <span class="hd"><b>فن الاتيكيت وأساسيات المراسم والبروتوكول</b><span class="m">الأربعاء ٣٠ ديسمبر ٢٠٢٦</span></span>
+    <div class="hd"><b>فن الاتيكيت وأساسيات المراسم والبروتوكول</b><span class="m">الأربعاء ٣٠ ديسمبر ٢٠٢٦ · ١–٣ م</span></div>
     <span class="side"><span class="tag days" data-chip></span></span>
-  </summary>
-  <div class="bd">
-    <div class="dl"><a class="pri" href="files/etiquette-protocol.pdf" download>ملف المادة (PDF)</a><a href="files/etiquette-protocol-questions.pdf" download>أسئلة الدكتور (PDF)</a></div>
   </div>
-</details>
-<details class="subj" id="trends" data-d="2027-01-02T13:00:00+02:00">
-  <summary>
+  <div class="bd"><div class="dl">
+    <button type="button" class="act read" data-pdf="files/etiquette-protocol.pdf" data-nm="فن الاتيكيت — الملف"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ · الملف</button>
+    <a class="act down" href="files/etiquette-protocol.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل · الملف</a>
+    <button type="button" class="act read" data-pdf="files/etiquette-protocol-questions.pdf" data-nm="فن الاتيكيت — أسئلة الدكتور"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ · الأسئلة</button>
+    <a class="act down" href="files/etiquette-protocol-questions.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل · الأسئلة</a>
+  </div></div>
+</div>
+
+<div class="subj" id="trends" data-d="2027-01-02T13:00:00+02:00">
+  <div class="row">
     <span class="n">٤</span>
-    <span class="hd"><b>الاتجاهات الحديثة في صناعة الضيافة الجوية</b><span class="m">السبت ٢ يناير ٢٠٢٧</span></span>
+    <div class="hd"><b>الاتجاهات الحديثة في صناعة الضيافة الجوية</b><span class="m">السبت ٢ يناير ٢٠٢٧ · ١–٣ م</span></div>
     <span class="side"><span class="tag days" data-chip></span></span>
-  </summary>
-  <div class="bd">
-    <div class="dl"><a class="pri" href="files/modern-trends.pdf" download>ملف المادة (PDF)</a><a href="files/modern-trends-questions.pdf" download>أسئلة الدكتور (PDF)</a></div>
   </div>
-</details>
-<details class="subj" id="lang2" data-d="2027-01-04T13:00:00+02:00">
-  <summary>
+  <div class="bd"><div class="dl">
+    <button type="button" class="act read" data-pdf="files/modern-trends.pdf" data-nm="الاتجاهات الحديثة — الملف"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ · الملف</button>
+    <a class="act down" href="files/modern-trends.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل · الملف</a>
+    <button type="button" class="act read" data-pdf="files/modern-trends-questions.pdf" data-nm="الاتجاهات الحديثة — أسئلة الدكتور"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ · الأسئلة</button>
+    <a class="act down" href="files/modern-trends-questions.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل · الأسئلة</a>
+  </div></div>
+</div>
+
+<div class="subj" id="lang2" data-d="2027-01-04T13:00:00+02:00">
+  <div class="row">
     <span class="n">٥</span>
-    <span class="hd"><b>لغة أجنبية ثانية متخصصة (٢)</b><span class="m">الاثنين ٤ يناير ٢٠٢٧</span></span>
+    <div class="hd"><b>لغة أجنبية ثانية متخصصة (٢) — ألماني</b><span class="m">الاثنين ٤ يناير ٢٠٢٧ · ١–٣ م</span></div>
     <span class="side"><span class="tag days" data-chip></span></span>
-  </summary>
-  <div class="bd">
-    <div class="dl"><a class="pri" href="files/german.pdf" download>ملف المادة (PDF)</a></div>
   </div>
-</details>
-<details class="subj" id="passenger" data-d="2027-01-09T13:00:00+02:00">
-  <summary>
+  <div class="bd"><div class="dl">
+    <button type="button" class="act read" data-pdf="files/german.pdf" data-nm="لغة أجنبية ثانية (٢) — ألماني"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button>
+    <a class="act down" href="files/german.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل (PDF)</a>
+  </div></div>
+</div>
+
+<div class="subj" id="passenger" data-d="2027-01-09T13:00:00+02:00">
+  <div class="row">
     <span class="n">٦</span>
-    <span class="hd"><b>إدارة تجربة المسافرين</b><span class="m">السبت ٩ يناير ٢٠٢٧</span></span>
+    <div class="hd"><b>إدارة تجربة المسافرين</b><span class="m">السبت ٩ يناير ٢٠٢٧ · ١–٣ م</span></div>
     <span class="side"><span class="tag days" data-chip></span></span>
-  </summary>
-  <div class="bd">
-    <div class="dl"><a class="pri" href="files/passenger-experience.pdf" download>ملف المادة (PDF)</a></div>
   </div>
-</details>
-<details class="subj" id="customer" data-d="2027-01-11T13:00:00+02:00">
-  <summary>
+  <div class="bd"><div class="dl">
+    <button type="button" class="act read" data-pdf="files/passenger-experience.pdf" data-nm="إدارة تجربة المسافرين"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button>
+    <a class="act down" href="files/passenger-experience.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل (PDF)</a>
+  </div></div>
+</div>
+
+<div class="subj" id="customer" data-d="2027-01-11T13:00:00+02:00">
+  <div class="row">
     <span class="n">٧</span>
-    <span class="hd"><b>خدمة العملاء في الضيافة الجوية</b><span class="m">الاثنين ١١ يناير ٢٠٢٧</span></span>
+    <div class="hd"><b>خدمة العملاء في الضيافة الجوية</b><span class="m">الاثنين ١١ يناير ٢٠٢٧ · ١–٣ م</span></div>
     <span class="side"><span class="tag days" data-chip></span></span>
-  </summary>
-  <div class="bd">
-    <div class="dl"><a class="pri" href="files/customer-service.pdf" download>ملف المادة (PDF)</a></div>
   </div>
-</details>
-<details class="subj" id="lang1" data-d="2027-01-13T13:00:00+02:00">
-  <summary>
+  <div class="bd"><div class="dl">
+    <button type="button" class="act read" data-pdf="files/customer-service.pdf" data-nm="خدمة العملاء في الضيافة الجوية"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button>
+    <a class="act down" href="files/customer-service.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل (PDF)</a>
+  </div></div>
+</div>
+
+<div class="subj" id="lang1" data-d="2027-01-13T13:00:00+02:00">
+  <div class="row">
     <span class="n">٨</span>
-    <span class="hd"><b>لغة أجنبية أولى متخصصة</b><span class="m">الأربعاء ١٣ يناير ٢٠٢٧</span></span>
+    <div class="hd"><b>لغة أجنبية أولى متخصصة</b><span class="m">الأربعاء ١٣ يناير ٢٠٢٧ · ١–٣ م</span></div>
     <span class="side"><span class="tag days" data-chip></span></span>
-  </summary>
-  <div class="bd">
-    <div class="dl"><a class="pri" href="files/foreign-language-1.pdf" download>ملف المادة (PDF)</a></div>
   </div>
-</details>
-<details class="subj" id="sustainable" data-d="2027-01-16T13:00:00+02:00">
-  <summary>
+  <div class="bd"><div class="dl">
+    <button type="button" class="act read" data-pdf="files/foreign-language-1.pdf" data-nm="لغة أجنبية أولى متخصصة"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button>
+    <a class="act down" href="files/foreign-language-1.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل (PDF)</a>
+  </div></div>
+</div>
+
+<div class="subj" id="sustainable" data-d="2027-01-16T13:00:00+02:00">
+  <div class="row">
     <span class="n">٩</span>
-    <span class="hd"><b>الطيران المستدام وتقليل البصمة الكربونية</b><span class="m">السبت ١٦ يناير ٢٠٢٧</span></span>
+    <div class="hd"><b>الطيران المستدام وتقليل البصمة الكربونية</b><span class="m">السبت ١٦ يناير ٢٠٢٧ · ١–٣ م</span></div>
     <span class="side"><span class="tag days" data-chip></span></span>
-  </summary>
-  <div class="bd">
-    <div class="dl"><a class="pri" href="files/sustainable-aviation.pdf" download>ملف المادة (PDF)</a></div>
   </div>
-</details>
+  <div class="bd"><div class="dl">
+    <button type="button" class="act read" data-pdf="files/sustainable-aviation.pdf" data-nm="الطيران المستدام وتقليل البصمة الكربونية"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button>
+    <a class="act down" href="files/sustainable-aviation.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل (PDF)</a>
+  </div></div>
+</div>
 
 <div class="h2r"><i></i>ملفات زيادة</div>
 <div class="subj" id="spanish">
   <div class="bd" style="padding-top:15px">
     <b style="display:block;font-size:15px;font-weight:900;line-height:1.5;color:#eef2f8">اللغة الأجنبية الثانية (٢) – إسباني</b>
     <span class="m" style="display:block;font-size:11.5px;color:#98a2b3;font-weight:700;margin-top:4px;line-height:1.7">مش من مواد امتحانك · ملف المحاضرات · ١٧ صفحة &middot; د. هند سعيد</span>
-    <div class="dl" style="margin-top:10px"><a class="pri" href="files/spanish.pdf" download>ملف المادة (PDF)</a></div>
+    <div class="dl" style="margin-top:10px">
+      <button type="button" class="act read" data-pdf="files/spanish.pdf" data-nm="اللغة الأجنبية الثانية (٢) – إسباني"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button>
+      <a class="act down" href="files/spanish.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل (PDF)</a>
+    </div>
   </div>
 </div>
-  <p class="note">الملفات الكاملة مرتبة حسب مواعيد الامتحانات، واللي امتحانه أقرب بيبقى الأول.</p>
+
+  <p class="note">المواد مرتبة حسب مواعيد الامتحانات، واللي امتحانه أقرب بيبقى الأول.</p>
 </div>
+
+<div class="rdr" id="rdr" hidden>
+  <div class="rdrBar">
+    <button type="button" class="x" id="rdrX" aria-label="اقفل">&times;</button>
+    <div class="ttl" id="rdrTtl"></div>
+    <a class="dlb" id="rdrDl" href="#" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل</a>
+  </div>
+  <div class="rdrStage" id="rdrStage"><div class="rdrMsg" id="rdrMsg">بيفتح…</div></div>
+  <div class="rdrFoot">
+    <button type="button" id="rdrPrev">&#8594; السابق</button>
+    <span class="pg" id="rdrPg"></span>
+    <button type="button" id="rdrNext">التالي &#8592;</button>
+  </div>
+</div>
+
 <script>
 (function(){
   var E=[
@@ -236,7 +269,7 @@ h3:before{content:'';flex:none;width:14px;height:2px;border-radius:2px;backgroun
     {d:'2026-12-28T13:00:00+02:00',t:'إدارة خدمات الضيافة الجوية',w:'الاثنين ٢٨ ديسمبر ٢٠٢٦ · ١–٣ م'},
     {d:'2026-12-30T13:00:00+02:00',t:'فن الاتيكيت وأساسيات المراسم والبروتوكول',w:'الأربعاء ٣٠ ديسمبر ٢٠٢٦ · ١–٣ م'},
     {d:'2027-01-02T13:00:00+02:00',t:'الاتجاهات الحديثة في صناعة الضيافة الجوية',w:'السبت ٢ يناير ٢٠٢٧ · ١–٣ م'},
-    {d:'2027-01-04T13:00:00+02:00',t:'لغة أجنبية ثانية متخصصة (٢)',w:'الاثنين ٤ يناير ٢٠٢٧ · ١–٣ م'},
+    {d:'2027-01-04T13:00:00+02:00',t:'لغة أجنبية ثانية متخصصة (٢) — ألماني',w:'الاثنين ٤ يناير ٢٠٢٧ · ١–٣ م'},
     {d:'2027-01-09T13:00:00+02:00',t:'إدارة تجربة المسافرين',w:'السبت ٩ يناير ٢٠٢٧ · ١–٣ م'},
     {d:'2027-01-11T13:00:00+02:00',t:'خدمة العملاء في الضيافة الجوية',w:'الاثنين ١١ يناير ٢٠٢٧ · ١–٣ م'},
     {d:'2027-01-13T13:00:00+02:00',t:'لغة أجنبية أولى متخصصة',w:'الأربعاء ١٣ يناير ٢٠٢٧ · ١–٣ م'},
@@ -244,33 +277,22 @@ h3:before{content:'';flex:none;width:14px;height:2px;border-radius:2px;backgroun
   ];
   var now=Date.now(),k=-1;
   for(var i=0;i<E.length;i++){if(now<new Date(E[i].d).getTime()){k=i;break;}}
-  /* شيب «باقي كام يوم» على كل مادة + تعليم الأقرب */
   var cards=[].slice.call(document.querySelectorAll('.subj[data-d]'));
   cards.forEach(function(c){
     var left=new Date(c.getAttribute('data-d')).getTime()-now;
     var chip=c.querySelector('[data-chip]');
-    if(chip){
-      if(left<=0){chip.textContent='عدّى';chip.className='tag wait';}
-      else{
-        var d=Math.floor(left/86400000),h=Math.floor((left%86400000)/3600000);
-        function ad(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
-        function days(n){ if(n===1)return 'يوم'; if(n===2)return 'يومين'; if(n<=10)return ad(n)+' أيام'; return ad(n)+' يوم'; }
-        function hours(n){ if(n===1)return 'ساعة'; if(n===2)return 'ساعتين'; if(n<=10)return ad(n)+' ساعات'; return ad(n)+' ساعة'; }
-        chip.textContent = d>0 ? days(d) : hours(h);
-        chip.className='tag days';
-      }
+    if(!chip) return;
+    if(left<=0){chip.textContent='عدّى';chip.className='tag wait';}
+    else{
+      var d=Math.floor(left/86400000),h=Math.floor((left%86400000)/3600000);
+      function ad(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
+      function days(n){ if(n===1)return 'يوم'; if(n===2)return 'يومين'; if(n<=10)return ad(n)+' أيام'; return ad(n)+' يوم'; }
+      function hours(n){ if(n===1)return 'ساعة'; if(n===2)return 'ساعتين'; if(n<=10)return ad(n)+' ساعات'; return ad(n)+' ساعة'; }
+      chip.textContent = d>0 ? days(d) : hours(h);
+      chip.className='tag days';
     }
   });
   if(k>=0&&cards[k])cards[k].classList.add('next');
-  var rows=[].slice.call(document.querySelectorAll('.ex[data-d]'));
-  rows.forEach(function(r,i){r.classList.toggle('next',i===k);});
-  /* الضغط على صف في الجدول يفتح كارت المادة */
-  rows.forEach(function(r){
-    r.addEventListener('click',function(){
-      var t=document.querySelector(r.getAttribute('href'));
-      if(t&&t.tagName==='DETAILS'){t.open=true;}
-    });
-  });
   var nm=document.getElementById('nowNm'),wh=document.getElementById('nowWh');
   if(k<0){nm.textContent='خلصت كل الامتحانات';wh.textContent='ربنا يوفقك';document.getElementById('nowCnt').style.display='none';return;}
   nm.textContent=E[k].t; wh.textContent=E[k].w;
@@ -290,6 +312,107 @@ h3:before{content:'';flex:none;width:14px;height:2px;border-radius:2px;backgroun
   }
   tick(); setInterval(tick,1000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});
+})();
+
+/* ===== قارئ الـPDF جوه الصفحة (pdf.js) ===== */
+(function(){
+  var rdr=document.getElementById('rdr'),stage=document.getElementById('rdrStage'),
+      ttl=document.getElementById('rdrTtl'),dl=document.getElementById('rdrDl'),
+      pg=document.getElementById('rdrPg'),msg=document.getElementById('rdrMsg'),
+      prev=document.getElementById('rdrPrev'),next=document.getElementById('rdrNext'),
+      cv=null,doc=null,page=1,libP=null,docs={},busy=false,zoom=false;
+
+  function ad(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
+  function loadLib(){
+    if(libP) return libP;
+    libP=new Promise(function(res,rej){
+      var s=document.createElement('script');
+      s.src='pdfjs.min.js';
+      s.onload=function(){
+        try{ pdfjsLib.GlobalWorkerOptions.workerSrc='pdfjs.worker.min.js'; }catch(e){}
+        res(window.pdfjsLib);
+      };
+      s.onerror=function(){ rej(new Error('nolib')); };
+      document.head.appendChild(s);
+    });
+    return libP;
+  }
+  function setMsg(t){ if(cv){cv.style.display='none';} msg.style.display='block'; msg.textContent=t; }
+  function canvas(){
+    if(!cv){ cv=document.createElement('canvas'); cv.id='rdrCv'; stage.appendChild(cv); }
+    return cv;
+  }
+  function draw(){
+    if(!doc) return;
+    busy=true;
+    var c=canvas(); c.style.display='block'; msg.style.display='none';
+    stage.classList.toggle('zoom', zoom);
+    var avail=Math.max(200, stage.clientWidth-16)*(zoom?2:1);
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    doc.getPage(page).then(function(p){
+      var v1=p.getViewport({scale:1});
+      var vp=p.getViewport({scale:(avail/v1.width)*dpr});
+      c.width=Math.floor(vp.width); c.height=Math.floor(vp.height);
+      c.style.width=(vp.width/dpr)+'px';
+      c.style.maxWidth=zoom?'none':'100%';
+      return p.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    }).then(function(){
+      pg.textContent='صفحة '+ad(page)+' من '+ad(doc.numPages);
+      prev.disabled=(page<=1); next.disabled=(page>=doc.numPages);
+      stage.scrollTop=0; busy=false;
+    }).catch(function(){ setMsg('مش عارف أعرض الصفحة دي.'); busy=false; });
+  }
+  function open(url,name){
+    rdr.hidden=false;
+    if(!(history.state&&history.state.rdr)){ try{history.pushState({rdr:1},'');}catch(e){} }
+    document.documentElement.style.overflow='hidden';
+    ttl.textContent=name||'';
+    dl.setAttribute('href',url);
+    pg.textContent=''; prev.disabled=true; next.disabled=true;
+    setMsg('بيفتح…');
+    var go=function(lib){
+      if(docs[url]){ doc=docs[url]; page=1; draw(); return; }
+      lib.getDocument({url:url}).promise.then(function(d){
+        docs[url]=d; doc=d; page=1; draw();
+      }).catch(function(){ setMsg('الملف مش راضي يفتح. جرّب «نزّل» أو اتأكد إن فيه نت.'); });
+    };
+    if(docs[url]){ doc=docs[url]; page=1; draw(); return; }
+    loadLib().then(go).catch(function(){ setMsg('مش عارف أحمّل قارئ الملفات. اتأكد إن فيه نت.'); });
+  }
+  function hide(){
+    rdr.hidden=true;
+    document.documentElement.style.overflow='';
+    doc=null; page=1; zoom=false;
+    if(cv){ cv.width=0; cv.height=0; cv.remove(); cv=null; }
+  }
+  function close(){
+    var pushed=(history.state&&history.state.rdr);
+    hide();
+    if(pushed){ try{history.back();}catch(e){} }
+  }
+  window.addEventListener('popstate',function(){ if(!rdr.hidden) hide(); });
+  document.querySelectorAll('.act.read').forEach(function(b){
+    b.addEventListener('click',function(){ open(b.getAttribute('data-pdf'), b.getAttribute('data-nm')); });
+  });
+  document.getElementById('rdrX').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!rdr.hidden) close(); });
+  prev.addEventListener('click',function(){ if(doc&&page>1){page--;draw();} });
+  next.addEventListener('click',function(){ if(doc&&page<doc.numPages){page++;draw();} });
+  stage.addEventListener('click',function(e){
+    if(!doc||!cv||e.target!==cv) return;
+    zoom=!zoom; draw();
+  });
+  var sx=0,sy=0;
+  stage.addEventListener('touchstart',function(e){ if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY;} },{passive:true});
+  stage.addEventListener('touchend',function(e){
+    if(!e.changedTouches.length) return;
+    var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)) return;
+    if(dx<0&&page<doc.numPages){page++;draw();}
+    if(dx>0&&page>1){page--;draw();}
+  },{passive:true});
+  var rt;
+  window.addEventListener('resize',function(){ if(rdr.hidden||!doc) return; clearTimeout(rt); rt=setTimeout(draw,250); });
 })();
 </script>
 <script>
