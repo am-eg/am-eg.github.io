@@ -185,6 +185,8 @@ h1.h1x{font-size:33px;line-height:1.15;font-weight:900;margin-top:14px;letter-sp
 /* hero plane: anchored to the card, so it never lands on the title at any width */
 .hero .planeart{position:absolute;right:17%;top:15%;width:17%;height:auto;max-width:132px;z-index:2;pointer-events:none}
 @media (max-width:919px){.hero .planeart{right:9%;top:11%;width:22%}}
+/* caption under the tile title was 10.5px on a phone */
+.tile .lbl span{font-size:12px;line-height:1.45}
 /* tile labels must stay readable over the line art */
 .tile:after{content:'';position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(to top,rgba(7,8,10,.95),rgba(7,8,10,.45) 52%,rgba(7,8,10,0));pointer-events:none;z-index:2}
 .tile .lbl b,.tile .lbl span,.wide .lbl b,.wide .lbl span{text-shadow:0 1px 3px rgba(0,0,0,.95),0 6px 22px rgba(0,0,0,.8)}
