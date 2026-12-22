@@ -3,8 +3,13 @@
    - الملفات الكبيرة (PDF): من الشبكة بس، مش بتتخزن
    - أي حاجة تانية على نفس الموقع: الكاش الأول ويتحدث في الخلفية
    غيّر رقم النسخة مع كل نشر علشان الكاش القديم يتمسح. */
-const VERSION = '2026-12-23.2';
-const CACHE = 'lnu-' + VERSION;
+const VERSION = '2026-12-23.3';
+const CACHE = 'ahmoda-' + VERSION;
+
+/* العنوان القديم lnu-tools.github.io اتقفل. أي فتحة عليه من أيقونة متسطبة
+   على التليفون تروح على العنوان الجديد ahmoda.github.io. */
+const OLD_HOST = 'lnu-tools.github.io';
+const NEW_ORIGIN = 'https://ahmoda.github.io';
 
 const PRECACHE = [
   '/',
@@ -51,6 +56,12 @@ self.addEventListener('fetch', event => {
 
   let url;
   try { url = new URL(req.url); } catch (e) { return; }
+  if (self.location.hostname === OLD_HOST) {                 // العنوان القديم: تحويل للجديد
+    if (req.mode === 'navigate') {
+      event.respondWith(Response.redirect(NEW_ORIGIN + url.pathname + url.search, 302));
+    }
+    return;
+  }
   if (url.origin !== self.location.origin) return;          // GoatCounter والخطوط وغيرها: زي ما هي
   if (/\.pdf$/i.test(url.pathname)) return;                  // ملفات المواد: من الشبكة بس
 
