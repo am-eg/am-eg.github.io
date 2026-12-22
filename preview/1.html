@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AM — الامتحانات</title>
+<meta name="theme-color" content="#08090a">
+<meta name="description" content="عداد أقرب امتحان، وكل المواد.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090a;--fg:#f3f4f6;--mut:#8b9099;--line:rgba(255,255,255,.12);--acc:#6e8cff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--fg);font-family:'Cairo',system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center}
+.wrap{width:100%;max-width:430px;padding:22px 22px 30px;display:flex;flex-direction:column;min-height:100vh}
+.top{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.mark{font-size:14px;font-weight:900;letter-spacing:.1em}
+.tz{font-size:10.5px;font-weight:600;color:var(--mut)}
+h1{font-size:33px;font-weight:900;line-height:1.2;letter-spacing:-.6px;margin-top:28px}
+h1 small{display:block;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:0;margin-top:7px}
+.lbl{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:900;letter-spacing:.18em;color:var(--mut);margin-top:34px}
+.lbl i{width:16px;height:2px;background:var(--acc);display:block}
+.nm{font-size:26px;font-weight:900;line-height:1.3;margin-top:10px;letter-spacing:-.3px}
+.wh{font-size:13px;font-weight:700;color:var(--mut);margin-top:6px}
+.cd{display:flex;align-items:stretch;margin-top:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cd div{flex:1;padding:16px 0 14px;text-align:center;border-inline-start:1px solid var(--line)}
+.cd div:first-child{border-inline-start:0}
+.cd b{display:block;font-size:36px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-1.5px}
+.cd span{display:block;font-size:10px;font-weight:700;color:var(--mut);margin-top:8px;letter-spacing:.06em}
+.enter{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding:17px 16px;border:1px solid rgba(110,140,255,.45);background:rgba(110,140,255,.06);text-decoration:none;color:var(--fg);border-radius:2px}
+.enter .t{font-size:16px;font-weight:900}
+.enter .s{display:block;font-size:11px;font-weight:600;color:var(--mut);margin-top:3px}
+.enter .ar{font-size:20px;font-weight:900;color:var(--acc);line-height:1}
+.next{margin-top:26px}
+.next .it{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.next .it b{font-size:13.5px;font-weight:800;line-height:1.5}
+.next .it span{flex:none;font-size:11px;font-weight:700;color:var(--mut)}
+.ports{display:flex;gap:18px;margin-top:26px;font-size:12.5px;font-weight:800}
+.ports a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
+.foot{margin-top:28px;padding-top:26px;font-size:10.5px;font-weight:600;color:var(--mut)}
+@media(min-width:640px){.wrap{max-width:560px;padding:34px 26px 40px}h1{font-size:42px}.nm{font-size:32px}.cd b{font-size:46px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="mark">AM</span><span class="tz">بتوقيت القاهرة</span></div>
+  <h1>الامتحانات<small>٩ مواد · من ٢٦ ديسمبر لـ ١٦ يناير</small></h1>
+
+  <div class="lbl"><i></i>أقرب امتحان</div>
+  <div class="nm" id="nm">—</div>
+  <div class="wh" id="wh"></div>
+
+  <div class="cd" id="cd">
+    <div><b id="dD">0</b><span>يوم</span></div>
+    <div><b id="dH">00</b><span>ساعة</span></div>
+    <div><b id="dM">00</b><span>دقيقة</span></div>
+    <div><b id="dS">00</b><span>ثانية</span></div>
+  </div>
+
+  <a class="enter" href="exam-night.html">
+    <span><span class="t">الامتحانات والمواد</span><span class="s">الجدول والعداد، وكل مادة بملفها</span></span>
+    <span class="ar">&#8592;</span>
+  </a>
+
+  <div class="next" id="nx"></div>
+
+  <div class="ports">
+    <a href="https://lms.lnu.luxor.edu.eg/my/courses.php" target="_blank" rel="noopener">منصة الجامعة</a>
+    <a href="https://portal.lnu.edu.eg" target="_blank" rel="noopener">بوابة ابن الهيثم</a>
+  </div>
+
+  <div class="foot">AM — أدوات الجامعة</div>
+</div>
+<script>
+(function(){
+  var E=[
+    {d:'2026-12-26T13:00:00+02:00',t:'التموين الجوي',w:'السبت ٢٦ ديسمبر · ١–٣ م'},
+    {d:'2026-12-28T13:00:00+02:00',t:'إدارة خدمات الضيافة الجوية',w:'الاثنين ٢٨ ديسمبر · ١–٣ م'},
+    {d:'2026-12-30T13:00:00+02:00',t:'فن الاتيكيت وأساسيات المراسم والبروتوكول',w:'الأربعاء ٣٠ ديسمبر · ١–٣ م'},
+    {d:'2027-01-02T13:00:00+02:00',t:'الاتجاهات الحديثة في صناعة الضيافة الجوية',w:'السبت ٢ يناير · ١–٣ م'},
+    {d:'2027-01-04T13:00:00+02:00',t:'لغة أجنبية ثانية متخصصة (٢) — ألماني',w:'الاثنين ٤ يناير · ١–٣ م'},
+    {d:'2027-01-09T13:00:00+02:00',t:'إدارة تجربة المسافرين',w:'السبت ٩ يناير · ١–٣ م'},
+    {d:'2027-01-11T13:00:00+02:00',t:'خدمة العملاء في الضيافة الجوية',w:'الاثنين ١١ يناير · ١–٣ م'},
+    {d:'2027-01-13T13:00:00+02:00',t:'لغة أجنبية أولى متخصصة',w:'الأربعاء ١٣ يناير · ١–٣ م'},
+    {d:'2027-01-16T13:00:00+02:00',t:'الطيران المستدام وتقليل البصمة الكربونية',w:'السبت ١٦ يناير · ١–٣ م'}
+  ];
+  var now=Date.now(),k=-1;
+  for(var i=0;i<E.length;i++){if(now<new Date(E[i].d).getTime()){k=i;break;}}
+  var nx=document.getElementById('nx');
+  if(k>=0&&E[k+1]){
+    var h='';
+    for(var j=k+1;j<Math.min(k+3,E.length);j++){h+='<div class="it"><b>'+E[j].t+'</b><span>'+E[j].w+'</span></div>';}
+    nx.innerHTML=h;
+  }
+  if(k<0){document.getElementById('nm').textContent='خلصت كل الامتحانات';document.getElementById('cd').style.display='none';return;}
+  document.getElementById('nm').textContent=E[k].t;
+  document.getElementById('wh').textContent=E[k].w;
+  var T=new Date(E[k].d).getTime();
+  function p2(n){return n<10?'0'+n:''+n;}
+  function tick(){
+    var left=T-Date.now(); if(left<0)left=0;
+    var s=Math.floor(left/1000),d=Math.floor(s/86400); s-=d*86400;
+    var h=Math.floor(s/3600); s-=h*3600;
+    var m=Math.floor(s/60); s-=m*60;
+    document.getElementById('dD').textContent=d;
+    document.getElementById('dH').textContent=p2(h);
+    document.getElementById('dM').textContent=p2(m);
+    document.getElementById('dS').textContent=p2(s);
+  }
+  tick(); setInterval(tick,1000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});
+})();
+</script>
+</body>
+</html>
