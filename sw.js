@@ -1,15 +1,15 @@
-/* LNU Tools service worker
+/* AM service worker
    - الصفحات: الشبكة الأول (علشان أي تحديث يوصل على طول)، ولو مفيش نت يرجع من الكاش
    - الملفات الكبيرة (PDF): من الشبكة بس، مش بتتخزن
    - أي حاجة تانية على نفس الموقع: الكاش الأول ويتحدث في الخلفية
    غيّر رقم النسخة مع كل نشر علشان الكاش القديم يتمسح. */
-const VERSION = '2026-12-23.3';
-const CACHE = 'ahmoda-' + VERSION;
+const VERSION = '2026-12-23.4';
+const CACHE = 'am-' + VERSION;
 
 /* العنوان القديم lnu-tools.github.io اتقفل. أي فتحة عليه من أيقونة متسطبة
-   على التليفون تروح على العنوان الجديد ahmoda.github.io. */
+   على التليفون تروح على العنوان الجديد am-eg.github.io. */
 const OLD_HOST = 'lnu-tools.github.io';
-const NEW_ORIGIN = 'https://ahmoda.github.io';
+const NEW_ORIGIN = 'https://am-eg.github.io';
 
 const PRECACHE = [
   '/',
