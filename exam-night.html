@@ -8,6 +8,11 @@
 <meta name="theme-color" content="#07080a">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="LNU Tools">
 <meta name="description" content="جدول الامتحانات وعداد تنازلي لأقرب امتحان، وتحتهم ملفات كل مادة — بتوقيت القاهرة.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LNU Tools">
@@ -286,6 +291,9 @@ h3:before{content:'';flex:none;width:14px;height:2px;border-radius:2px;backgroun
   tick(); setInterval(tick,1000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});
 })();
+</script>
+<script>
+if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){})})}
 </script>
 <script data-goatcounter="https://lnutools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
