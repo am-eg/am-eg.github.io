@@ -339,9 +339,17 @@ window.QUIZ.push(
     quizWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
+  var confirmStage = false;
   finishBtn.addEventListener('click', function(){
     var left = Q.length - answered();
-    if(left > 0 && !confirm('فاضل ' + left + ' سؤال مش مجاوب. تحب تصحّح برضه؟')) return;
+    if(left > 0 && !confirmStage){
+      confirmStage = true;
+      finishBtn.textContent = 'فاضل ' + ar(left) + ' — اضغط تاني للتصحيح';
+      setTimeout(function(){
+        if(!graded){ confirmStage = false; finishBtn.textContent = 'صحّح'; }
+      }, 6000);
+      return;
+    }
     grade();
   });
 
