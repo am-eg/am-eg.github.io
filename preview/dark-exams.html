@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الامتحانات والمواد | AM</title>
+<meta name="theme-color" content="#0e0f12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AM">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0f12;--surface:#171a20;--ink:#eceef2;--ink2:#a9b0bd;--meta:#8d95a3;
+  --accent:#8ea3f2;--accent-soft:rgba(142,163,242,.14);
+  --sh:inset 0 1px 0 rgba(255,255,255,.045),0 14px 34px -20px rgba(0,0,0,.85);
+  --sh-tap:inset 0 1px 0 rgba(255,255,255,.03),0 6px 16px -14px rgba(0,0,0,.9);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:440px;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+
+.bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;background:rgba(14,15,18,.86);backdrop-filter:blur(14px)}
+.back{flex:none;width:40px;height:40px;border-radius:12px;background:#1a1d24;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);display:grid;place-items:center;text-decoration:none;transition:background .18s var(--ease)}
+.back svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.back:active{background:#23272f}
+.bar .mark{margin-inline-start:auto;font-size:13px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--meta)}
+
+.pad{padding:0 16px}
+h1{font-size:21px;font-weight:800;line-height:1.5;padding:6px 4px 0}
+.sub{font-size:12px;font-weight:600;color:var(--meta);padding:2px 4px 0}
+
+.strip{display:flex;align-items:center;gap:10px;margin-top:16px;padding:13px 15px;border-radius:14px;background:var(--surface);box-shadow:var(--sh)}
+.strip .t{font-size:12.5px;font-weight:700}
+.strip .t span{display:block;font-size:10.5px;font-weight:600;color:var(--meta);margin-top:1px}
+.strip .v{margin-inline-start:auto;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:9px;padding:5px 9px;font-variant-numeric:tabular-nums}
+
+.list{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+.subj{background:var(--surface);border-radius:16px;padding:14px 14px 12px;box-shadow:var(--sh)}
+.subj.next{box-shadow:0 0 0 1.5px rgba(142,163,242,.5),var(--sh)}
+.shead{display:flex;align-items:flex-start;gap:10px}
+.shead .chip{flex:none;width:5px;height:34px;border-radius:3px;margin-top:2px}
+.shead b{display:block;font-size:13.5px;font-weight:700;line-height:1.6}
+.shead .d{display:block;font-size:11px;font-weight:600;color:var(--meta);margin-top:1px}
+.tag{flex:none;margin-inline-start:auto;font-size:9.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:7px;padding:2px 7px;line-height:1.6}
+
+.files{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+.fblock{border-top:1px solid rgba(255,255,255,.06);padding-top:9px}
+.flabel{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--meta)}
+.flabel svg{width:12px;height:12px;stroke:#8d95a3;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border-radius:11px;font-size:12.5px;font-weight:700;text-decoration:none;transition:background .18s var(--ease),transform .18s var(--ease)}
+.btn.read{background:var(--accent-soft);color:#aab9fb}
+.btn.read:active{background:rgba(142,163,242,.22);transform:scale(.98)}
+.btn.dl{background:#22262e;color:#c3cad6}
+.btn.dl:active{background:#2b303a;transform:scale(.98)}
+
+.foot{margin-top:22px;text-align:center;font-size:10.5px;font-weight:600;color:#6f7784}
+@media(min-width:680px){.app{max-width:620px}}
+
+.now,.tile,.rows,.subj,.strip{background-image:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0))}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar">
+    <a class="back" href="final.html" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></a>
+    <span class="mark">AM</span>
+  </div>
+
+  <div class="pad">
+    <h1>الامتحانات والمواد</h1>
+    <div class="sub">٩ مواد مرتبة بمواعيد امتحاناتها · بتوقيت القاهرة</div>
+
+    <div class="strip">
+      <div class="t">أقرب امتحان<span id="nm">—</span></div>
+      <div class="v" id="left">—</div>
+    </div>
+
+    <div class="list" id="list"></div>
+    <div class="foot">الملفات بتفتح جوه الصفحة، و«نزّل» بيحفظها على تليفونك.</div>
+  </div>
+</div>
+<script>
+(function(){
+  var E=[
+    {d:'2026-12-26T13:00:00+02:00',t:'التموين الجوي',s:'السبت ٢٦ ديسمبر · ١–٣ م',c:'#7d8fb6',f:[['الملف','1-air-catering.pdf']]},
+    {d:'2026-12-28T13:00:00+02:00',t:'إدارة خدمات الضيافة الجوية',s:'الاثنين ٢٨ ديسمبر · ١–٣ م',c:'#868cb6',f:[['الملف','air-hospitality-services.pdf']]},
+    {d:'2026-12-30T13:00:00+02:00',t:'فن الاتيكيت وأساسيات المراسم والبروتوكول',s:'الأربعاء ٣٠ ديسمبر · ١–٣ م',c:'#9a8cb6',f:[['الملف','etiquette-protocol.pdf'],['الأسئلة','etiquette-protocol-questions.pdf']]},
+    {d:'2027-01-02T13:00:00+02:00',t:'الاتجاهات الحديثة في صناعة الضيافة الجوية',s:'السبت ٢ يناير · ١–٣ م',c:'#b18cae',f:[['الملف','modern-trends.pdf'],['الأسئلة','modern-trends-questions.pdf']]},
+    {d:'2027-01-04T13:00:00+02:00',t:'لغة أجنبية ثانية متخصصة (٢) — ألماني',s:'الاثنين ٤ يناير · ١–٣ م',c:'#b98c96',f:[['الملف','german.pdf']]},
+    {d:'2027-01-09T13:00:00+02:00',t:'إدارة تجربة المسافرين',s:'السبت ٩ يناير · ١–٣ م',c:'#b8968a',f:[['الملف','passenger-experience.pdf']]},
+    {d:'2027-01-11T13:00:00+02:00',t:'خدمة العملاء في الضيافة الجوية',s:'الاثنين ١١ يناير · ١–٣ م',c:'#b3a084',f:[['الملف','customer-service.pdf']]},
+    {d:'2027-01-13T13:00:00+02:00',t:'لغة أجنبية أولى متخصصة',s:'الأربعاء ١٣ يناير · ١–٣ م',c:'#8b9aa8',f:[['الملف','foreign-language-1.pdf']]},
+    {d:'2027-01-16T13:00:00+02:00',t:'الطيران المستدام وتقليل البصمة الكربونية',s:'السبت ١٦ يناير · ١–٣ م',c:'#8f9bb8',f:[['الملف','sustainable-aviation.pdf']]}
+  ];
+  var now=Date.now(),k=-1;
+  for(var i=0;i<E.length;i++){if(now<new Date(E[i].d).getTime()){k=i;break;}}
+  var h='';
+  for(var i=0;i<E.length;i++){
+    var e=E[i],files='';
+    for(var j=0;j<e.f.length;j++){
+      var u='../files/'+e.f[j][1];
+      files+='<div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>'+e.f[j][0]+' (PDF)</span><div class="fbtns">'
+        +'<a class="btn read" href="'+u+'" target="_blank" rel="noopener">اقرأ في الموقع</a>'
+        +'<a class="btn dl" href="'+u+'" download>نزّل</a></div></div>';
+    }
+    h+='<article class="subj'+(i===k?' next':'')+'">'
+      +'<div class="shead"><span class="chip" style="background:'+e.c+'"></span>'
+      +'<div><b>'+e.t+'</b><span class="d">'+e.s+'</span></div>'
+      +(i===k?'<span class="tag">الأقرب</span>':'')+'</div>'
+      +'<div class="files">'+files+'</div></article>';
+  }
+  document.getElementById('list').innerHTML=h;
+  if(k>=0){
+    document.getElementById('nm').textContent=E[k].t+' · '+E[k].s.split(' · ')[0];
+    var left=new Date(E[k].d).getTime()-now,d=Math.floor(left/86400000),hh=Math.floor((left%86400000)/3600000);
+    var ad=function(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});};
+    document.getElementById('left').textContent=(d>0?'باقي '+ad(d)+(d===1?' يوم':' أيام'):'باقي '+ad(hh)+' ساعة');
+  }
+})();
+</script>
+</body>
+</html>
