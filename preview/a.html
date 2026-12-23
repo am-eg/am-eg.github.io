@@ -125,7 +125,7 @@ var S=[
 var X=[["اللغة الأجنبية الثانية (٢) – إسباني","مش من مواد امتحانك · ملف المحاضرات · ١٧ صفحة · د. هند سعيد","#7f8a9c",[["الملف (PDF)","/files/spanish.pdf"]]]];
 function cta(h){return h.indexOf('/quiz')===0?'ابدأ الامتحان':'افتح المادة';}
 function card(d,i,delay){
-  var files=d[4].map(function(f){return '<div class="fb"><span class="fl">'+f[0]+'</span><a class="btn" href="'+f[1]+'"'+(f[1].indexOf('/quiz')===0?'':' target="_blank" rel="noopener"')+'>'+cta(f[1])+'</a></div>';}).join('');
+  var files=(d[4]||d[3]||[]).map(function(f){return '<div class="fb"><span class="fl">'+f[0]+'</span><a class="btn" href="'+f[1]+'"'+(f[1].indexOf('/quiz')===0?'':' target="_blank" rel="noopener"')+'>'+cta(f[1])+'</a></div>';}).join('');
   return '<article class="card" data-d="'+(d[1]||'')+'" style="--c:'+d[3]+';animation-delay:'+delay+'s"><button class="head" type="button" aria-expanded="false"><span class="dot"></span><span class="t"><b>'+d[0]+'</b><span class="d">'+(d[2]||d[1])+'</span></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="body"><div><div class="files">'+files+'</div></div></div></article>';
 }
 var list=document.getElementById('list'),extras=document.getElementById('extras'),h='';
