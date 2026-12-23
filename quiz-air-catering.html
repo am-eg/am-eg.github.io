@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>امتحان التموين الجوي | سطر</title>
+<meta name="theme-color" content="#0e0f12">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://satr-eg.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0f12;--surface:#171a20;--surface2:#1c2028;--ink:#eceef2;--ink2:#a9b0bd;--meta:#8d95a3;
+  --accent:#8ea3f2;--accent-soft:rgba(142,163,242,.14);--ok:#6fcf97;--ok-soft:rgba(111,207,151,.13);
+  --bad:#ef8f8f;--bad-soft:rgba(239,143,143,.12);
+  --sh:inset 0 1px 0 rgba(255,255,255,.045),0 14px 34px -20px rgba(0,0,0,.85);
+  --r:16px;--ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:440px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 20px 12px;background:rgba(14,15,18,.88);backdrop-filter:blur(14px)}
+.bar a{color:var(--meta);text-decoration:none;font-size:18px;line-height:1}
+.mark{font-size:15px;font-weight:800;line-height:1}
+.bar .ttl{margin-inline-start:auto;font-size:11.5px;font-weight:600;color:var(--ink2);background:#1a1d24;border-radius:999px;padding:7px 12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.pad{padding:0 20px}
+.intro{background:var(--surface);border-radius:20px;padding:20px;box-shadow:var(--sh);margin-top:8px}
+.intro h1{font-size:18px;font-weight:800;line-height:1.6}
+.intro .sub{font-size:12.5px;font-weight:600;color:var(--ink2);margin-top:4px}
+.intro ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.intro li{font-size:12.5px;font-weight:600;color:var(--ink2);padding-inline-start:16px;position:relative;line-height:1.8}
+.intro li::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.start{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:18px;border:0;border-radius:13px;background:var(--accent);color:#0e0f12;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.start:active{transform:scale(.99)}
+.wkhead{margin:22px 4px 9px;font-size:12px;font-weight:700;color:#7f8794;display:flex;align-items:center;gap:8px}
+.wkhead span{font-size:10px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:7px;padding:2px 8px;line-height:1.6}
+.q{background:var(--surface);border-radius:16px;padding:15px 15px 13px;box-shadow:var(--sh);margin-bottom:10px;background-image:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0))}
+.qn{font-size:10.5px;font-weight:700;color:var(--meta);letter-spacing:.4px}
+.qt{font-size:13.5px;font-weight:600;line-height:1.75;margin-top:6px;color:var(--ink);direction:ltr;text-align:left}
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:11px}
+.opt{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:start;background:var(--surface2);border:1px solid transparent;border-radius:11px;padding:10px 11px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;transition:background .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease);line-height:1.6;direction:ltr;text-align:left}
+.opt .k{flex:none;width:18px;height:18px;border-radius:6px;background:rgba(255,255,255,.06);display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--meta)}
+.opt.sel{background:var(--accent-soft);border-color:rgba(142,163,242,.55);color:#dfe6ff}
+.opt.sel .k{background:rgba(142,163,242,.3);color:#dfe6ff}
+.opt.right{background:var(--ok-soft);border-color:rgba(111,207,151,.5);color:#d7f5e3}
+.opt.right .k{background:rgba(111,207,151,.28);color:#d7f5e3}
+.opt.wrong{background:var(--bad-soft);border-color:rgba(239,143,143,.45);color:#f6dada}
+.opt.wrong .k{background:rgba(239,143,143,.26);color:#f6dada}
+.ex{margin-top:9px;font-size:12px;font-weight:600;line-height:1.9;color:#b9c2d0;background:rgba(255,255,255,.03);border-radius:10px;padding:9px 11px}
+.ex b{color:var(--ok);font-weight:700}
+.finish{position:fixed;inset-inline:0;bottom:0;z-index:20;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:rgba(14,15,18,.94);backdrop-filter:blur(14px);box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+.finish .inner{max-width:440px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.prog{font-size:12px;font-weight:700;color:var(--ink2)}
+.prog b{color:var(--ink)}
+.fbtn{margin-inline-start:auto;min-height:46px;padding:0 22px;border:0;border-radius:12px;background:var(--accent);color:#0e0f12;font-family:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.fbtn:disabled{background:#242a34;color:#6f7784;cursor:default}
+.score{background:var(--surface);border-radius:20px;padding:22px 20px;box-shadow:var(--sh);text-align:center;margin-top:8px}
+.score .pct{font-size:40px;font-weight:800;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}
+.score .of{font-size:12.5px;font-weight:700;color:var(--ink2);margin-top:2px}
+.score .msg{font-size:13px;font-weight:700;margin-top:10px;color:var(--ink)}
+.score .row2{display:flex;gap:9px;margin-top:16px}
+.score .row2 div{flex:1;background:var(--surface2);border-radius:12px;padding:10px 8px}
+.score .row2 b{display:block;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.score .row2 span{font-size:10.5px;font-weight:700;color:var(--meta)}
+.sech{margin:22px 4px 9px;font-size:12px;font-weight:700;color:#7f8794}
+.foot{margin-top:22px;text-align:center;font-size:10.5px;font-weight:600;color:#6f7784}
+@media(min-width:680px){.app{max-width:620px}.finish .inner{max-width:620px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar">
+    <a href="/" aria-label="رجوع">&#8249;</a>
+    <span class="mark">سطر</span>
+    <span class="ttl">التموين الجوي</span>
+  </div>
+
+  <div class="pad" id="top">
+    <div class="intro" id="intro">
+      <h1>امتحان التموين الجوي</h1>
+      <div class="sub">١٠٠ سؤال اختيار من متعدد · من المحاضرات ١–١٠</div>
+      <ul>
+        <li>أربع اختيارات لكل سؤال، اختيار واحد صح.</li>
+        <li>الأسئلة بالإنجليزي زي الامتحان، والشرح بالعربي تحت الإجابة.</li>
+        <li>التركيز الأكبر على المحاضرات الأخيرة (٦–١٠).</li>
+        <li>جاوب كل الأسئلة وبعدين دوس «صحّح» عشان تشوف درجتك والأخطاء.</li>
+      </ul>
+      <button class="start" id="startBtn" type="button">ابدأ الامتحان</button>
+    </div>
+  </div>
+
+  <div class="pad" id="quizWrap" hidden>
+    <div id="quiz"></div>
+  </div>
+
+  <div class="pad" id="resWrap" hidden></div>
+
+  <div class="foot">سطر · التموين الجوي</div>
+</div>
+
+<div class="finish" id="finishBar" hidden>
+  <div class="inner">
+    <div class="prog"><b id="pnum">0</b> من 100</div>
+    <button class="fbtn" id="finishBtn" type="button">صحّح</button>
+  </div>
+</div>
+<script>
+window.QUIZ = [
+{w:1,q:"Travel catering is distinguished from all other food service by one condition. What is it?",o:["The food is always cooked on board","The customer is captive and mobile","The price is fixed by the airline","The menu never changes"],a:1,ex:"العميل محبوس ومتحرك: ما يقدرش ينزل ولا يختار مورد تاني، والمورد ما يقدرش يوصله تاني بعد ما الرحلة تبدأ."},
+{w:1,q:"The course says three terms mean exactly the same thing. Which set is correct?",o:["Flight catering, airline catering, in-flight catering","Travel catering, flight catering, airport catering","Airline catering, ground catering, cabin catering","In-flight catering, onboard retail, travel catering"],a:0,ex:"التلاتة اسم واحد لنفس الحاجة، والطالب اللي يفرّق بينهم بيخسر درجات."},
+{w:1,q:"What is the term for the act of loading catering onto an aircraft, and also the quantity loaded?",o:["Rotable","Tray-set","Uplift","Bonded goods"],a:2,ex:"Uplift = تحميل التموين على الطيارة، وكمان الكمية نفسها اللي اتحملت."},
+{w:1,q:"Equipment that goes out on an aircraft and must come back, such as trolleys, ovens and crockery, is called:",o:["Consumables","Rotable equipment","Bonded goods","Documentation"],a:1,ex:"Rotable = معدات بتخرج وترجع تاني، عكس الحاجات اللي بتتستهلك مرة واحدة."},
+{w:1,q:"The flight catering product has four components. Which one does NOT belong to them?",o:["Consumables","Equipment","Documentation","Passengers"],a:3,ex:"المكونات الأربعة: مستهلكات، معدات، بضائع بوندد وتجارية، ومستندات. الركاب مش مكوّن من المنتج."},
+{w:1,q:"Production and consumption can be twelve to twenty-four hours apart, so food is manufactured, chilled and held. Which separation is this?",o:["Separation in space","Separation of control","Separation in time","Separation of brand"],a:2,ex:"فصل الزمن: الأكل بيتعمل ويتبرد ويتخزن، وبعد ١٢–٢٤ ساعة بيتاكل."},
+{w:1,q:"Every flight meal carries five burdens at the same time. Which list is correct?",o:["Safety, cost, weight, waste, brand","Safety, taste, colour, weight, price","Cost, speed, brand, hygiene, volume","Weight, waste, service, safety, speed"],a:0,ex:"خمسة أحمال: السلامة، التكلفة، الوزن، الهدر، والبراند. وكلهم بيشدوا في اتجاهات متضادة."},
+{w:1,q:"Flight catering is best described as:",o:["A restaurant that happens to fly","A manufacturing and logistics industry that happens to involve cooking","A hotel kitchen moved to an airport","A retail business selling snacks"],a:1,ex:"صناعة تصنيع ولوجيستيك بالصدفة فيها طبخ، مش مطعم بيطير."},
+{w:2,q:"According to Freeman, a stakeholder is:",o:["Any customer who buys a ticket","An individual or group who affects or is affected by the company's activities","A supplier under contract only","A government regulator only"],a:1,ex:"Stakeholder = أي فرد أو جماعة بتأثر في نشاط الشركة أو بتتأثر بيه."},
+{w:2,q:"Jones's five-stakeholder model of the industry consists of:",o:["Passengers, airlines, providers, suppliers, distributors","Passengers, crew, caterers, airports, regulators","Airlines, caterers, hotels, suppliers, banks","Passengers, airlines, government, unions, media"],a:0,ex:"الموديل خمس أطراف: الركاب، شركات الطيران، الموردين (الكاترز)، الموردين، والموزعين."},
+{w:2,q:"In Jones's model, which party is always responsible for strategy?",o:["The caterer","The distributor","The airline","The passenger"],a:2,ex:"شركة الطيران هي الوحيدة المسؤولة دايمًا عن الاستراتيجية؛ الكاتر بينفذ."},
+{w:2,q:"Research at the University of Surrey found that the onboard meal is:",o:["The main reason passengers choose an airline","Not significant at all","A highly significant post-purchase factor and the most remembered part of the trip","Only important in business class"],a:2,ex:"الأكل مش بيأثر في قرار الحجز، لكنه بيبقى من أهم حاجات بعد الرحلة وأكتر حاجة بتتفتكر."},
+{w:2,q:"Reheating a chilled meal to serving temperature in the aircraft galley oven is called:",o:["Blast chilling","Rethermalisation","Reinjection","Regeneration of the trolley"],a:1,ex:"Rethermalisation = تسخين الوجبة المبردة في فرن الجالي على الطيارة."},
+{w:2,q:"Which set describes the four characteristics that define a flight caterer?",o:["Small scale, flexible, unregulated, judged by taste","Industrial scale, time-critical, regulated on several fronts, measured not judged","Seasonal, local, cheap, slow","Creative, premium, independent, unmeasured"],a:1,ex:"كاتر الطيران: حجم صناعي، مرتبط بجدول رحلات، منظم من كذا جهة، وأداؤه بيتقاس بالعقد مش بالذوق."},
+{w:2,q:"Jones gives two, and only two, reasons why some items are made outside the flight kitchen. They are:",o:["The cost of space near an airport and the cost of labour","Lack of chefs and lack of ovens","Security rules and customs rules","Passenger demand and brand image"],a:0,ex:"السببين بس: تكلفة المساحة جنب المطار، وتكلفة العمالة."}
+];
+window.QUIZ = window.QUIZ || [];
+window.QUIZ.push(
+{w:3,q:"Which role monitors Critical Control Points, checks temperatures at every stage and keeps the inspection records?",o:["Tray-line operative","Food safety officer","Equipment controller","Unit manager"],a:1,ex:"ضابط سلامة الغذاء هو اللي بيراقب الـCCPs ودرجات الحرارة والتنظيف ويسجل كل حاجة."},
+{w:3,q:"Which role predicts how many meals and beverages each upcoming flight will need, using bookings, capacity, load factor and history?",o:["Forecaster","Airside driver","Food safety officer","Tray-line operative"],a:0,ex:"الـForecaster بيتوقع عدد الوجبات من الحجوزات ونسبة الإشغال والبيانات التاريخية."},
+{w:3,q:"Twenty meal trays were sent to a flight but only eighteen came back. Which role investigates and records the shortage?",o:["Unit manager","Equipment controller","Forecaster","Food safety officer"],a:1,ex:"مراقب المعدات هو اللي بيعد ويسجل الصادر والعائد ويحقق في النواقص والتلف."},
+{w:3,q:"Which role drives the catering truck on the restricted airside area and positions the high-loader next to the aircraft door?",o:["Airside driver","Tray-line operative","Forecaster","Equipment controller"],a:0,ex:"سواق الإيرسايد هو اللي بيحرك عربية التموين جوه المنطقة الممنوعة ويوقفها صح جنب باب الطيارة."},
+{w:3,q:"Which role assembles the passenger meal trays on a production line, following the airline's tray setup?",o:["Food safety officer","Tray-line operative","Unit manager","Airside driver"],a:1,ex:"عامل خط الصواني بيركب مكونات الوجبة على الصينية بالترتيب حسب مواصفات شركة الطيران."},
+{w:3,q:"A flight is suddenly moved forward by 30 minutes. Who coordinates forecasting, production, tray assembly, equipment and truck loading so the catering still arrives on time?",o:["The food safety officer","The unit manager","The equipment controller","The distributor"],a:1,ex:"مدير الوحدة هو اللي بينسق كل الفرق مع بعض عشان التموين يوصل قبل الإقلاع."},
+{w:3,q:"Porter's five forces claims that profitability is determined by:",o:["The quality of the management team","The structure of the industry the firms sit in","The size of the advertising budget","The age of the aircraft fleet"],a:1,ex:"بورتر: الربحية بتتحدد بشكل الصناعة نفسها، مش بكفاءة الشركات."},
+{w:3,q:"According to Porter, an industry is attractive when:",o:["Rivalry is high and buyers are weak","All five forces are weak together","Suppliers are powerful","New entry is easy"],a:1,ex:"الصناعة جاذبة لما الخمس قوى يكونوا ضعاف كلهم مع بعض، مش قوة واحدة."},
+{w:4,q:"What is the correct order of the seven stages of the flight catering system?",o:["Production, Procurement, Assembly, Transport, Uplift, Return, Onboard service","Procurement, Production, Assembly, Transport, Uplift, Onboard service, Return","Procurement, Assembly, Production, Uplift, Transport, Onboard service, Return","Procurement, Production, Transport, Assembly, Uplift, Return, Onboard service"],a:1,ex:"الترتيب: توريد، إنتاج، تجميع، نقل، تحميل، خدمة على الطيارة، ثم الرجوع."},
+{w:4,q:"Four concerns press on every one of the seven stages at the same time. They are:",o:["Marketing, pricing, branding, advertising","International logistics, food safety, security, and cost/staffing/contracts","Weather, traffic, fuel, noise","Menu, wine, service, entertainment"],a:1,ex:"أربع قضايا بتشمل النظام كله: اللوجيستيك الدولي، سلامة الغذاء، الأمن، والتكلفة والعمالة والعقود."},
+{w:4,q:"The production method of cooking food, chilling it rapidly, holding it cold and reheating it before service is called:",o:["Cook-chill","Assemble-to-order","Dead heading","Dine on demand"],a:0,ex:"Cook-chill هو أسلوب الإنتاج الأساسي في تموين الطيران: طبخ ثم تبريد سريع ثم تخزين بارد ثم تسخين."},
+{w:4,q:"Why is blast chilling the step that makes the whole industry possible?",o:["It freezes the meal for months","It moves food quickly through the temperature range where bacteria grow fastest","It adds flavour to the dish","It reduces the weight of the tray"],a:1,ex:"التبريد الصادم بيعدّي الأكل بسرعة على المنطقة الخطرة اللي البكتيريا بتتكاثر فيها."},
+{w:4,q:"A written document stating exactly what the caterer will accept from a supplier, including microbiological and packaging criteria, is a:",o:["Purchase specification","Galley plan","Loading instruction","Service level agreement"],a:0,ex:"مواصفة الشراء بتحدد كل خصائص الصنف المقبول، مش الاسم بس."},
+{w:4,q:"The diagram specifying the stowage position of every trolley and container in every galley of a specific aircraft is the:",o:["Tray-set","Galley plan","Shipset","Flow diagram"],a:1,ex:"خطة الجالي بتقول كل ترولي يتحط فين في أنهي جالي على أنهي طيارة."},
+{w:4,q:"The defined window inside the aircraft turnaround allocated to catering, shared with cleaning, fuelling and boarding, is the:",o:["Block time","Catering slot","Lead time","Ordering window"],a:1,ex:"سلوت التموين نافذة محددة في التيرن أروند، وممكن تكون ٢٠–٣٠ دقيقة على الرحلات القصيرة."},
+{w:4,q:"A change in the catering requirement after the load has already been prepared, usually a late passenger count or a special meal added, is called:",o:["Short shipment","Last-minute change (LMC)","Dead heading","Aircraft swap"],a:1,ex:"الـLMC أي تعديل بعد تجهيز التحميل، غالبًا بسبب عدد ركاب أو وجبة خاصة اتضافت متأخر."},
+{w:4,q:"Waste from international flights that is legally restricted because of the risk of transmitting animal disease across borders is:",o:["Cleaning waste","International catering waste (ICW)","Bonded waste","Rotable waste"],a:1,ex:"مخلفات الرحلات الدولية (ICW) بتتصنف عالية الخطورة وبتقيد إعادة الاستخدام والتدوير."},
+{w:5,q:"A catering specification is best defined as:",o:["The menu the passenger reads","A contract-grade written instruction defining exactly what is produced, in what quantity, in what equipment and where it is stowed","A list of suppliers approved by the airport","The price list agreed with the airline"],a:1,ex:"المواصفة تعليمات هندسية ولوجيستيكية مكتوبة تتنفذ بنفس الشكل آلاف المرات، ومش منيو."},
+{w:5,q:"Which set lists the five things a catering specification typically contains?",o:["Service concept, product build, equipment, stowage plan, uplift weight","Menu, price, supplier, aircraft, crew","Recipe, cost, calories, packaging, brand","Schedule, gate, crew, fuel, load"],a:0,ex:"خمسة محتويات: مفهوم الخدمة، بناء المنتج، المعدات، خطة التخزين، ووزن التحميل."},
+{w:5,q:"Quantities on the loading instruction come from two numbers. They are:",o:["Load factor and take-up rate","Block time and sector length","Aircraft type and cabin class","Uplift weight and trolley count"],a:0,ex:"نسبة الإشغال (load factor) ونسبة اللي بياخدوا الوجبة فعلًا (take-up rate) — والتانية أصعب في التوقع."},
+{w:5,q:"Which five drivers shape a flight catering specification?",o:["Brand positioning, route length, time of day, cabin class, aircraft type and configuration","Price, promotion, place, product, people","Safety, cost, weight, waste, brand","Weather, season, airport, crew, fuel"],a:0,ex:"الخمس محركات: البراند، طول الرحلة، وقت اليوم، درجة الكابينة، ونوع الطيارة وتكوينها."},
+{w:5,q:"Block time, the figure catering plans against, is:",o:["The time the aircraft spends in the air only","The scheduled time from leaving the departure gate to arriving at the destination gate","The time between two meal services","The turnaround time on the ground"],a:1,ex:"Block time من البوابة للبوابة، وهو اللي التموين بيخطط عليه مش زمن الطيران بس."},
+{w:5,q:"Why does the caterer load to the aircraft registration rather than to the flight number?",o:["Because the registration is cheaper to print","Because the registration fixes the configuration, and the configuration fixes the galley and trolley positions","Because the airline requires it by law","Because the crew is assigned to the registration"],a:1,ex:"الكاتر بيحمّل على الريجستريشن لأنها هي اللي بتحدد التكوين وبالتالي الجاليز والتروليز."},
+{w:5,q:"Substituting a different aircraft for a scheduled flight at short notice, a common source of last-minute catering changes, is called:",o:["Aircraft swap","Dead heading","Sub-fleet loading","Galley monument"],a:0,ex:"تبديل الطيارة (aircraft swap) بيغيّر التكوين فبيغيّر التحميل، وده سبب شائع للتعديلات المتأخرة."},
+{w:5,q:"Lufthansa's published thresholds are used in the course as an example of:",o:["How airlines price the meal","How route length decides the service level offered","How caterers set wages","How airports allocate slots"],a:1,ex:"مثال لوفتهانزا بيوضح إن طول الرحلة هو اللي بيحدد مستوى الخدمة (خدمة كاملة من ٣٥ دقيقة، بيع على الطيارة فوق ٤٥ دقيقة)."}
+);
+window.QUIZ = window.QUIZ || [];
+window.QUIZ.push(
+{w:6,q:"Which statement about the aircraft galley is correct?",o:["It is a small kitchen where meals are cooked from scratch","It is a fixed structural unit for storing, reheating, chilling and dispensing food produced on the ground","It is a storage room for duty-free goods only","It is the area where trays are assembled"],a:1,ex:"الجالي مش مطبخ: مفيش طبخ على الطيارة، بس تخزين وتسخين وتبريد وتقديم."},
+{w:6,q:"What are the three zones of a galley, from top to bottom?",o:["Trolley bays, beverage equipment, powered inserts","Powered inserts (ovens and chillers), beverage equipment, trolley bays","Ovens, trolley bays, wash-up","Chillers, bonded store, trolley bays"],a:1,ex:"من فوق: إنزيرتات كهربائية (أفران وتشيلر)، في النص معدات المشروبات، وتحت بيوت التروليز."},
+{w:6,q:"A passenger jet may allocate how much electrical generation to its galleys?",o:["5 to 10 kVA","20 to 30 kVA","90 to 100 kVA","500 kVA"],a:2,ex:"من ٩٠ لـ١٠٠ كيلو فولت أمبير للجاليز، وده حمل صناعي كبير مخصص لتسخين الأكل وعمل القهوة."},
+{w:6,q:"Which statement about the two trolley standards is correct?",o:["ATLAS was founded in 1969 and about 80% of airlines use it; KSSU was founded in 1970","KSSU is the newer and more widely used standard","Both were created by IATA regulators","ATLAS was founded in 1970 and KSSU in 1969"],a:0,ex:"ATLAS اتأسس مارس ١٩٦٩ وحوالي ٨٠٪ من الشركات بتستخدمه، وKSSU في فبراير ١٩٧٠."},
+{w:6,q:"A full-size ATLAS cart holds how many meal trays?",o:["14 trays","20 trays","28 trays","40 trays"],a:2,ex:"الترولي الكامل بيشيل ٢٨ صينية أو ١٤ درج، ووزنه حوالي ١٨.٦ كجم فاضي."},
+{w:6,q:"Why is the trolley called the industry's unit of account?",o:["Because it is the most expensive item on board","Because almost everything is counted and planned in trolleys, not in meals","Because it is the only item the airline owns","Because it is standard across all airlines"],a:1,ex:"كل حاجة بتتحسب بالتروليز: الجالي بيشيل كام ترولي، والعربية بتحمل كام، والمواصفة بتخصص كام."},
+{w:6,q:"ATLAS and KSSU carts share height and width. Why can their drawers and containers not be exchanged?",o:["Because they are made of different metals","Because they differ in depth and internal fittings","Because one is metric and the other imperial","Because airlines forbid it by contract"],a:1,ex:"الارتفاع والعرض واحد، لكن العمق والتجهيزات الداخلية مختلفة، فمش قابلين للتبادل."},
+{w:6,q:"A single assembled tray carrying a complete meal, produced on a line and served from a trolley, is the:",o:["Shipset","Tray-set","Galley monument","Standard unit (SU)"],a:1,ex:"الـtray-set هو وحدة المنتج الأساسية في الدرجة الاقتصادية."},
+{w:6,q:"Which pair correctly contrasts pre-select and dine on demand?",o:["Pre-select increases waste; dine on demand reduces it","Pre-select reduces uncertainty and waste; dine on demand increases both deliberately","Both reduce waste equally","Both are only offered in economy class"],a:1,ex:"الاختيار المسبق بيقلل عدم اليقين والهدر، أما الأكل وقت الطلب فبينتج هدر أكتر بشكل مقصود كجزء من الخدمة."},
+{w:6,q:"Two mains are offered to 300 economy passengers, and about 180 of each are loaded. This is an example of:",o:["Dead heading","Over-catering to protect against an uneven split","Reinjection","Short shipment"],a:1,ex:"بتحمّل زيادة عشان تحمي نفسك من التوزيع غير المتساوي، والزيادة غالبًا بتترمي."},
+{w:7,q:"Menu planning involves four decisions. Which set is correct?",o:["What, to whom, in what combination, over what period","Price, place, promotion, product","Buy, cook, plate, sell","Breakfast, lunch, dinner, snack"],a:0,ex:"إيه الأطباق، لمين، في أي تركيبة، وعلى أي فترة (الدورة)."},
+{w:7,q:"A long-haul menu cycle typically runs:",o:["One week","Two to three weeks","Four to six weeks and changes with the season","Twelve months"],a:2,ex:"دورة المنيو للرحلات الطويلة ٤–٦ أسابيع، والقيد الحقيقي هو المسافر الدائم اللي مايقابلش نفس الطبق."},
+{w:7,q:"Menus are written for route bands. Which set matches the course?",o:["Under 2 hours, 2–4 hours, 4–8 hours, over 8 hours","Under 1 hour, 1–3 hours, 3–6 hours, over 6 hours","Short, medium, long","Domestic, regional, international"],a:0,ex:"المنيو بيتكتب لشرائح زمن الطيران: أقل من ساعتين، ٢–٤، ٤–٨، وأكتر من ٨ ساعات."},
+{w:7,q:"The meal occasion on a flight is set by:",o:["The passenger's body clock","The local departure time","The cabin class","The aircraft type"],a:1,ex:"وقت الإقلاع المحلي هو اللي بيحدد الوجبة (فطار، غدا، عشا...)، وده مصدر خلاف حقيقي في تصميم المنيو."},
+{w:7,q:"For dishes that must be reheated on board, which cooking methods are recommended?",o:["Grill and fry","Braise, poach, stew and steam","Deep-fry and roast","Raw preparation only"],a:1,ex:"اختر طريقة الطبخ على أساس التسخين التاني: البرايز والسوتيه والطهي بالبخار بتستحمل، الشوي والقلي لأ."},
+{w:7,q:"Why does tomato juice taste better in the cabin than on the ground?",o:["Because it is served colder","Because pressure suppresses the earthy aromas while noise enhances umami","Because it is a different product on board","Because sugar is added on board"],a:1,ex:"الضغط بيخفي الروائح الترابية والضوضاء بتقوي طعم الأومامي، والعصير نفسه ما اتغيرش."},
+{w:7,q:"A flight departs before sunset and lands after it during Ramadan. What must the crew do?",o:["Serve the iftar at departure time","Carry iftar and serve it at the moment of sunset at the aircraft's position","Skip the meal until arrival","Serve suhoor instead"],a:1,ex:"الإفطار بيتقدم في لحظة الغروب في مكان الطيارة، والطاقم هو اللي بيحسبها، مش غروب مدينة الإقلاع أو الوصول."},
+{w:7,q:"Which special meal code means a gluten-free meal?",o:["DBML","GFML","LSML","BBML"],a:1,ex:"GFML = gluten-free، وDBML للسكري، وLSML قليل الملح، وBBML للرضع."},
+{w:7,q:"Which statement about special meal codes is correct?",o:["VGML is identical on every airline","The code is standard but the content is not; the caterer works to the airline's specification","Codes are set by each airport","Codes are only used for medical meals"],a:1,ex:"الكود موحد، لكن محتواه مش واحد من شركة للتانية؛ الكاتر بيشتغل على مواصفة الشركة مش على الكود لوحده."},
+{w:7,q:"How many allergens must always be declared under EU Regulation 1169/2011 Annex II?",o:["Eight","Ten","Fourteen","Twenty"],a:2,ex:"أربعتاشر مادة مسببة للحساسية، وأغلب شركات الطيران بتشتغل على القائمة دي لأنها الأصرم."},
+{w:8,q:"Food safety culture, added by Codex as a formal requirement in the 2022 revision, means:",o:["The written manual the unit follows","The shared values, beliefs and norms that affect how people actually behave about food safety","The number of inspections per year","The training certificate each employee holds"],a:1,ex:"ثقافة سلامة الغذاء هي القيم والسلوك الفعلي للناس، مش اللي مكتوب في الدليل."},
+{w:8,q:"Which statement distinguishes a hazard from a risk?",o:["They are synonyms","A hazard is the agent that can cause harm; risk is the likelihood of harm combined with its severity","A hazard is the accident; risk is the insurance","A risk is a biological agent only"],a:1,ex:"الهازارد هو العامل نفسه (ميكروبي/كيميائي/فيزيائي)، والريسك احتمال الضرر مع شدته."},
+{w:8,q:"A step at which a control measure is essential and can be applied, measured and corrected is a:",o:["Prerequisite programme","Critical control point (CCP)","Flow diagram step","Verification record"],a:1,ex:"نقطة التحكم الحرجة: خطوة لازم فيها إجراء وقائي قابل للقياس والتصحيح."},
+{w:8,q:"Which statement about HACCP is correct?",o:["It is an inspection of the finished product","It is a paperwork exercise","It is a preventive system that sits on top of prerequisite programmes and is specific to one process in one plant","It can be bought as a ready-made plan"],a:2,ex:"HACCP نظام وقائي مش تفتيش ولا ورق، وبيتبني لكل عملية في كل مصنع لوحده."},
+{w:8,q:"HACCP runs as 12 steps. Which of them are the seven principles?",o:["Steps 1 to 7","Steps 4 to 10","Steps 6 to 12","Steps 8 to 12"],a:2,ex:"الخطوات ١–٥ تحضيرية، والخطوات ٦–١٢ هي المبادئ السبعة."},
+{w:8,q:"In the preparatory steps of HACCP, what must happen to the flow diagram?",o:["It is drawn once by management and filed","It is confirmed on site, during all stages and hours of operation, by someone who knows the process","It is copied from a previous plan","It is approved by the airline only"],a:1,ex:"الخطوة ٥: تتأكد من مخطط التدفق على الأرض في كل المراحل وكل ساعات العمل."},
+{w:8,q:"In the Japan Air Lines case of February 1975, the organism and the mechanism were:",o:["Salmonella, from raw chicken","Staphylococcus aureus, a preformed heat-stable enterotoxin","E. coli, from water","Listeria, from cheese"],a:1,ex:"المسبب كان ستافيلوكوكس أوريوس وسم معوي اتكوّن قبل التسخين ومقاوم للحرارة."},
+{w:8,q:"Why would reheating the omelette not have made the Japan Air Lines passengers safe?",o:["Because the oven was too weak","Because cooking controls the organism but not the heat-stable toxin it has already produced","Because the meal was served cold","Because the passengers had allergies"],a:1,ex:"الطبخ بيقتل البكتيريا، لكن مش بيبطل السم اللي اتكوّن قبل كده — والسم ده مقاوم للحرارة."},
+{w:8,q:"Which of these was a control the Japan Air Lines case established as standard in airline catering?",o:["Banning all egg dishes on board","Separate catering for flight crew so one contaminated batch cannot disable the people flying the aircraft","Serving meals only on long-haul flights","Replacing ovens with microwaves"],a:1,ex:"من نتايج الحادثة: فصل تموين طاقم الطيارة، التحقق من التبريد، ومراقبة الحرارة عند كل تسليم."},
+{w:8,q:"What is the difference between verification and compliance?",o:["Verification checks that the system works; compliance is whether people follow it when nobody is checking","They are the same thing","Compliance checks the system; verification is the audit","Verification is done by the airline only"],a:0,ex:"التحقق بيثبت إن النظام شغال، أما الالتزام فهو سلوك الناس لما محدش بيراقب — وده مشكلة ثقافة."}
+);
+window.QUIZ = window.QUIZ || [];
+window.QUIZ.push(
+{w:9,q:"A supply chain is:",o:["Only the trucks that move goods","The network of organisations, people, activities, information and resources that moves a product from source to final consumer","The list of approved suppliers","The contract between airline and caterer"],a:1,ex:"سلسلة التوريد شبكة كاملة من المنظمات والأنشطة والمعلومات، مش النقل بس."},
+{w:9,q:"Which set lists the three flows every supply chain carries?",o:["Product, information, financial","Food, water, equipment","Orders, invoices, complaints","Production, transport, waste"],a:0,ex:"تلات تدفقات: المنتج (لتحت وبيرجع كمان)، المعلومة (لفوق)، والفلوس (لفوق)."},
+{w:9,q:"A supplier you have no contract with, but whose failure still stops your line, is a:",o:["Tier 1 supplier","Tier 2 supplier","Approved supplier","Distributor"],a:1,ex:"مورد المستوى التاني هو مورد موردك: مفيش عقد معاك، لكن فشله بيوقف خطك."},
+{w:9,q:"Lead time is:",o:["The time the truck spends on the apron","The time from placing an order to having usable goods on your shelf","The time between two flights","The shelf life of a product"],a:1,ex:"مهلة التوريد من لحظة الطلب لحد ما البضاعة تبقى جاهزة للاستخدام، مش وقت التسليم بس."},
+{w:9,q:"Purchasing and procurement are not the same. Which statement is correct?",o:["Purchasing is the transactional act of ordering and paying; procurement is the whole management process around it","Procurement is only about prices","Purchasing includes supplier strategy","They are identical terms"],a:0,ex:"الشراء عملية تنفيذية، والتوريد إدارة كاملة: تحديد الحاجة، التأهيل، المناقصة، التعاقد، وقياس الأداء."},
+{w:9,q:"Jones lists eight delivery variables measured in an airline's catering contract. Which belongs to that list?",o:["Accuracy of uplift","Aircraft fuel burn","Cabin crew uniform","Seat pitch"],a:0,ex:"من الثمانية: ثبات المنتج، دقة التحميل، الالتزام بالوقت، القيمة، العلاقة، الصحة والنظافة، الابتكار، والأداء العام."},
+{w:9,q:"What test shows whether a purchase specification is really a specification?",o:["It is signed by the airline","Two different people in two different companies could measure the same item and reach the same accept-or-reject decision","It is longer than one page","It lists the price"],a:1,ex:"لو اتنين مختلفين ماوصلوش لنفس قرار القبول أو الرفض، يبقى ده وصف مش مواصفة."},
+{w:9,q:"According to the President of KLM Catering, quoted by Jones, flight catering is:",o:["50 per cent logistics and 50 per cent cooking","70 per cent logistics and 30 per cent cooking","90 per cent cooking","30 per cent logistics and 70 per cent cooking"],a:1,ex:"٧٠٪ لوجيستيك و٣٠٪ طبخ، والمطبخ الساخن نفسه حوالي ١٠٪ من مساحة الوحدة."},
+{w:9,q:"One long-haul Boeing 747 is loaded with roughly:",o:["4,000 items weighing 600 kg","40,000 individual items, about 6 tonnes and 60 cubic metres","400 meals only","40,000 meals"],a:1,ex:"٤٠ ألف صنف مش ٤٠ ألف وجبة: صواني وأكواب وشوك وبطاطين وسِتات وأكل، حوالي ٦ طن و٦٠ متر مكعب."},
+{w:9,q:"Which statement correctly separates logistics from supply chain management?",o:["SCM is the execution of movement; logistics designs the network","SCM designs the network of who supplies whom on what terms; logistics executes movement and storage inside it","They are the same discipline","Logistics is only transport"],a:1,ex:"SCM بيصمم الشبكة، واللوجيستيك بينفذ الحركة والتخزين جواها. والنقل نشاط واحد جوه اللوجيستيك مش هو."},
+{w:9,q:"Why is reverse logistics roughly half the work in flight catering?",o:["Because aircraft fly back empty","Because every trolley, oven rack and drawer that goes out has to come back","Because waste is sold","Because suppliers deliver twice"],a:1,ex:"كل ترولي ورف فرن ودرج بيخرج لازم يرجع، وده شغل ضخم في الاتجاه العكسي."},
+{w:9,q:"Which pair belongs to the work of the logistics function as the course lists it?",o:["Stock balancing across the network and dwell time","Menu design and recipe testing","Cabin service and plating","Recruitment and training"],a:0,ex:"من مهام اللوجيستيك: موازنة المخزون بين المحطات، وزمن التوقف (dwell time) اللي البضاعة بتقعد فيه بدون استخدام."},
+{w:10,q:"Cost control is defined by four words. Which set is correct?",o:["Standard, actual, variance, action","Budget, spend, profit, loss","Price, cost, margin, tax","Plan, buy, cook, sell"],a:0,ex:"معيار، فعلي، فرق، وإجراء: تحدد المفروض، تقيس اللي حصل، تشرح الفرق، وتتصرف."},
+{w:10,q:"Which statement about cost control is correct?",o:["Cost control means cutting costs wherever possible","Cost control is setting a standard, measuring actual, explaining the variance and acting on it","Cost control is only the finance department's job","Cost control is the same as pricing"],a:1,ex:"ضبط التكلفة مش تقليلها؛ هو نظام قياس وتفسير وتصحيح."},
+{w:10,q:"Food cost came in 8% under standard. Why can a favourable variance be alarming?",o:["Because it always means better buying","Because it may mean under-portioning, so the passenger gets less than the specification promises","Because it reduces the airline's profit","Because it is illegal"],a:1,ex:"الفرق في صالحك ممكن يكون شراء أحسن، أو ممكن يكون تقليل كمية الطبق — والراكب بياخد أقل من المواصفة."},
+{w:10,q:"What is the unit of control in catering cost?",o:["The monthly invoice","The standard recipe with stated quantities and a stated yield","The number of passengers","The trolley count"],a:1,ex:"من غير وصفة مكتوبة بكميات ومردود محدد، مفيش معيار ولا فرق ولا ضبط."},
+{w:10,q:"Which is the correct order of the six catering cost components, roughly by size?",o:["Food, labour, packaging and equipment, transport, overhead, waste","Waste, food, labour, transport, overhead, packaging","Labour, food, transport, waste, packaging, overhead","Overhead, food, labour, waste, transport, packaging"],a:0,ex:"الأكل، العمالة، التغليف والمعدات، النقل، المصاريف العامة، والهدر."},
+{w:10,q:"Why is the waste line said to be paid for twice?",o:["Because it is taxed twice","Because you pay once to make the food and again to dispose of it","Because two departments share the cost","Because it is bought and returned"],a:1,ex:"بتدفع تمن إنتاجه ومرة تانية تمن التخلص منه."},
+{w:10,q:"Sustainable development is defined as:",o:["Using only local suppliers","Development that meets the needs of the present without jeopardising the needs of future generations","Recycling everything on board","Reducing the number of flights"],a:1,ex:"تعريف برونتلاند: تلبي احتياجات الحاضر من غير ما تعرّض احتياجات الأجيال القادمة للخطر."},
+{w:10,q:"The three dimensions of a sustainable caterer are:",o:["Environmental, social and economic","Safety, hygiene, profit","Food, water, waste","Cost, quality, speed"],a:0,ex:"بيئي واجتماعي واقتصادي."},
+{w:10,q:"The circular economy replaces the linear make-use-dispose model with:",o:["Buy-cheap-throw-away","Reduction, reuse, recycling and recovery of materials","Import and export","Central storage only"],a:1,ex:"الاقتصاد الدائري بيعتمد على تقليل وإعادة استخدام وتدوير واسترجاع المواد."},
+{w:10,q:"Waste is defined as:",o:["Only food left on the tray","Any substance or object which the producer or holder discards, or intends or is required to discard","Only material that can be recycled","Only international catering waste"],a:1,ex:"الهدر أي مادة أو شيء يتخلص منه صاحبه أو ينوي أو يُلزم بالتخلص منه."},
+{w:10,q:"Cabin waste consists of:",o:["Catering waste only","Cleaning waste and catering/galley waste, and it may include items brought on board by passengers","Rotable equipment only","Bonded goods only"],a:1,ex:"مخلفات الكابينة = مخلفات النظافة + مخلفات التموين والجالي، وممكن تشمل حاجات الركاب نفسهم."},
+{w:10,q:"Which pair correctly separates the two kinds of cabin waste?",o:["Catering/galley waste comes from the food and drinks service; cleaning waste comes from cleaning operations in the aircraft","Catering waste comes from cleaning; cleaning waste comes from the galley","Both come from the flight kitchen","Cleaning waste is only from the toilets"],a:0,ex:"مخلفات التموين من خدمة الأكل والشرب، ومخلفات النظافة من عمليات التنظيف وإعادة ترتيب الكابينة."},
+{w:10,q:"In the waste hierarchy, prevention means:",o:["Sorting waste correctly","The meal is never loaded, so nothing is bought, cooked, chilled, driven, flown or destroyed","Sending food to donation","Burning waste for energy"],a:1,ex:"المنع هو إن الوجبة ماتتحملش من الأساس، فمفيش شراء ولا طبخ ولا نقل ولا إتلاف."},
+{w:10,q:"Reinjection (salvage) is:",o:["Throwing away unopened food","The transfer of packaged, safe-to-eat food and drink back into in-flight service","Recycling packaging into new trays","Donating food to staff"],a:1,ex:"إعادة حقن الأكل المعلب الآمن في خدمة الطيارة تاني."},
+{w:10,q:"Re-use means:",o:["Using an item again without treatment or processing, such as cups, trays and plates","Melting plastic into new products","Selling items to passengers","Storing items for a year"],a:0,ex:"إعادة الاستخدام من غير معالجة أو تصنيع، زي الأكواب والصواني والأطباق."},
+{w:10,q:"Under the IATA cabin waste handbook, pre-flight food ordering belongs to which area of action?",o:["Recycling","Reduction","Disposal","Monitoring and measuring"],a:1,ex:"الطلب المسبق للأكل قبل الرحلة جزء من Reduction، لأنه بيقلل الهدر من أصله."},
+{w:10,q:"Under the same handbook, food donation belongs to:",o:["Re-use and reinjection (R&R)","Recycling","Strategy and corporate","Disposal"],a:0,ex:"التبرع بالأكل جزء من إعادة الاستخدام والحقن (R&R)."},
+{w:10,q:"Airport material reclamation facilities (MRFs) for cleaning waste are listed under:",o:["Disposal","Recycling","Reduction","Strategy and corporate"],a:1,ex:"مرافق استرجاع المواد في المطار بتندرج تحت إعادة التدوير."}
+);
+</script>
+<script>
+(function(){
+  var Q = window.QUIZ || [];
+  var picked = new Array(Q.length).fill(-1);
+  var graded = false;
+  var quiz = document.getElementById('quiz');
+  var quizWrap = document.getElementById('quizWrap');
+  var resWrap = document.getElementById('resWrap');
+  var finishBar = document.getElementById('finishBar');
+  var pnum = document.getElementById('pnum');
+  var finishBtn = document.getElementById('finishBtn');
+  var intro = document.getElementById('intro');
+
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function render(){
+    var html = '', lastWeek = 0;
+    Q.forEach(function(item, i){
+      if(item.w !== lastWeek){
+        lastWeek = item.w;
+        html += '<div class="wkhead">المحاضرة ' + ar(item.w) + '<span>أسبوع ' + ar(item.w) + '</span></div>';
+      }
+      html += '<div class="q" id="q' + i + '">';
+      html += '<div class="qn">سؤال ' + ar(i + 1) + '</div>';
+      html += '<div class="qt">' + esc(item.q) + '</div>';
+      html += '<div class="opts">';
+      item.o.forEach(function(opt, j){
+        html += '<button class="opt" type="button" data-q="' + i + '" data-o="' + j + '"><span class="k">' + 'ABCD'[j] + '</span><span>' + esc(opt) + '</span></button>';
+      });
+      html += '</div>';
+      html += '<div class="ex" id="ex' + i + '" hidden></div>';
+      html += '</div>';
+    });
+    quiz.innerHTML = html;
+    quiz.addEventListener('click', function(e){
+      var b = e.target.closest('.opt');
+      if(!b || graded) return;
+      var qi = +b.dataset.q, oi = +b.dataset.o;
+      picked[qi] = oi;
+      var card = document.getElementById('q' + qi);
+      card.querySelectorAll('.opt').forEach(function(x){ x.classList.toggle('sel', +x.dataset.o === oi); });
+      updateProg();
+    });
+  }
+
+  function answered(){ return picked.filter(function(p){ return p > -1; }).length; }
+  function updateProg(){
+    pnum.textContent = ar(answered());
+    finishBtn.disabled = answered() === 0;
+  }
+
+  function grade(){
+    graded = true;
+    var right = 0, wrongList = [];
+    Q.forEach(function(item, i){
+      var card = document.getElementById('q' + i);
+      var opts = card.querySelectorAll('.opt');
+      opts.forEach(function(o){
+        var oi = +o.dataset.o;
+        o.classList.remove('sel');
+        if(oi === item.a) o.classList.add('right');
+        if(oi === picked[i] && picked[i] !== item.a) o.classList.add('wrong');
+      });
+      var ex = document.getElementById('ex' + i);
+      ex.hidden = false;
+      ex.innerHTML = '<b>الإجابة: ' + 'ABCD'[item.a] + '</b> · ' + esc(item.ex);
+      if(picked[i] === item.a){ right++; } else { wrongList.push(i); }
+    });
+    var pct = Math.round(right / Q.length * 100);
+    var msg = pct >= 85 ? 'ممتاز، انت جاهز.' : pct >= 70 ? 'كويس، راجع الأخطاء وتبقى جاهز.' : pct >= 50 ? 'محتاج مراجعة للأخطاء قبل الامتحان.' : 'راجع الملخص تاني وبعدها عيد الامتحان.';
+    var h = '';
+    h += '<div class="score"><div class="pct">' + ar(pct) + '%</div><div class="of">' + ar(right) + ' صح من ' + ar(Q.length) + '</div>';
+    h += '<div class="msg">' + msg + '</div>';
+    h += '<div class="row2"><div><b style="color:var(--ok)">' + ar(right) + '</b><span>صح</span></div><div><b style="color:var(--bad)">' + ar(wrongList.length) + '</b><span>غلط</span></div><div><b>' + ar(Q.length - answered()) + '</b><span>متروك</span></div></div>';
+    h += '<button class="start" id="againBtn" type="button">امتحان جديد</button></div>';
+    h += '<div class="sech">راجع الأخطاء</div>';
+    if(!wrongList.length){
+      h += '<div class="intro"><div class="sub">مفيش أخطاء. كل الإجابات صح.</div></div>';
+    } else {
+      wrongList.forEach(function(i){
+        var item = Q[i];
+        h += '<div class="q"><div class="qn">سؤال ' + ar(i + 1) + ' · محاضرة ' + ar(item.w) + '</div>';
+        h += '<div class="qt">' + esc(item.q) + '</div>';
+        h += '<div class="opts">';
+        h += '<button class="opt wrong" type="button" disabled><span class="k">✕</span><span>' + (picked[i] > -1 ? esc(item.o[picked[i]]) : 'متروك') + '</span></button>';
+        h += '<button class="opt right" type="button" disabled><span class="k">✓</span><span>' + esc(item.o[item.a]) + '</span></button>';
+        h += '</div>';
+        h += '<div class="ex"><b>ليه:</b> ' + esc(item.ex) + '</div>';
+        h += '</div>';
+      });
+    }
+    resWrap.innerHTML = h;
+    resWrap.hidden = false;
+    finishBar.hidden = true;
+    document.getElementById('againBtn').addEventListener('click', function(){
+      picked = new Array(Q.length).fill(-1);
+      graded = false;
+      resWrap.hidden = true;
+      render();
+      updateProg();
+      finishBar.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function(){
+    intro.hidden = true;
+    quizWrap.hidden = false;
+    finishBar.hidden = false;
+    render();
+    updateProg();
+    quizWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  finishBtn.addEventListener('click', function(){
+    var left = Q.length - answered();
+    if(left > 0 && !confirm('فاضل ' + left + ' سؤال مش مجاوب. تحب تصحّح برضه؟')) return;
+    grade();
+  });
+
+  pnum.textContent = ar(0);
+})();
+</script>
+<script data-goatcounter="https://lnutools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

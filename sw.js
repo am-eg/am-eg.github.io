@@ -3,7 +3,7 @@
    - الملفات الكبيرة (PDF): من الشبكة بس، مش بتتخزن
    - أي حاجة تانية على نفس الموقع: الكاش الأول ويتحدث في الخلفية
    غيّر رقم النسخة مع كل نشر علشان الكاش القديم يتمسح. */
-const VERSION = '2026-12-23.11';
+const VERSION = '2026-12-23.12';
 const CACHE = 'am-' + VERSION;
 
 /* العنوان القديم lnu-tools.github.io اتقفل. أي فتحة عليه من أيقونة متسطبة
@@ -15,6 +15,7 @@ const PRECACHE = [
   '/',
   '/index.html',
   '/exam-night.html',
+  '/quiz-air-catering.html',
   '/materials.html',
   '/exams.html',
   '/manifest.json',
