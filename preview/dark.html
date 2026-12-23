@@ -40,10 +40,15 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
 .now .lbl{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:5px 10px;line-height:1.4}
 .now h2{font-size:17.5px;font-weight:700;line-height:1.6;margin-top:12px}
 .now .when{font-size:12.5px;font-weight:600;color:var(--ink2);margin-top:2px}
-.cd{display:flex;gap:8px;margin-top:16px}
-.cd div{flex:1;text-align:center;background:#1e222a;border-radius:12px;padding:9px 4px 8px}
-.cd b{display:block;font-size:18px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--ink)}
-.cd span{display:block;font-size:10px;font-weight:600;color:var(--meta);margin-top:3px}
+.cd{display:flex;align-items:baseline;gap:12px;margin-top:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cd .u{display:inline-flex;align-items:baseline;gap:4px}
+.cd .u b{font-weight:700;line-height:1;color:var(--ink)}
+.cd .u i{font-style:normal;font-size:10px;font-weight:600;color:var(--meta)}
+.cd .u.d b{font-size:31px}
+.cd .u.h b{font-size:21px}
+.cd .u.m b{font-size:18px}
+.cd .u.s b{font-size:16px}
+.cd .u.m i,.cd .u.s i{color:#7b828f}
 .enter{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;min-height:46px;border-radius:13px;background:var(--accent);color:#0e0f12;text-decoration:none;font-size:14px;font-weight:700;transition:background .18s var(--ease),transform .18s var(--ease)}
 .enter:active{background:#7b90e0;transform:scale(.99)}
 
@@ -87,20 +92,20 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
 
   <div class="pad">
     <div class="now">
-      <span class="lbl">أقرب امتحان</span>
+      <span class="lbl">المادة القادمة</span>
       <h2 id="nm">—</h2>
       <div class="when" id="wh"></div>
       <div class="cd" id="cd">
-        <div><b id="dD">0</b><span>يوم</span></div>
-        <div><b id="dH">00</b><span>ساعة</span></div>
-        <div><b id="dM">00</b><span>دقيقة</span></div>
-        <div><b id="dS">00</b><span>ثانية</span></div>
+        <span class="u d"><b id="dD">0</b><i>يوم</i></span>
+        <span class="u h"><b id="dH">00</b><i>ساعة</i></span>
+        <span class="u m"><b id="dM">00</b><i>دقيقة</i></span>
+        <span class="u s"><b id="dS">00</b><i>ثانية</i></span>
       </div>
-      <a class="enter" href="final-exams.html">الامتحانات والمواد &#8592;</a>
+      <a class="enter" href="dark-exams.html">الامتحانات والمواد &#8592;</a>
     </div>
 
     <div class="sec">
-      <div class="head"><b>المواد</b><em>٩</em><a href="final-exams.html">عرض الكل</a></div>
+      <div class="head"><b>المواد</b><em>٩</em><a href="dark-exams.html">عرض الكل</a></div>
       <div class="grid" id="grid"></div>
     </div>
 
@@ -143,7 +148,7 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
   for(var i=0;i<E.length;i++){if(now<new Date(E[i].d).getTime()){k=i;break;}}
   var g=document.getElementById('grid'),h='';
   for(var i=0;i<E.length;i++){
-    h+='<a class="tile'+(i===k?' next':'')+'" href="final-exams.html"><span class="chip" style="background:'+E[i].c+'"></span><b>'+E[i].t+'</b><span class="d">'+E[i].s+'</span></a>';
+    h+='<a class="tile'+(i===k?' next':'')+'" href="dark-exams.html"><span class="chip" style="background:'+E[i].c+'"></span><b>'+E[i].t+'</b><span class="d">'+E[i].s+'</span></a>';
   }
   g.innerHTML=h;
   if(k<0){document.getElementById('nm').textContent='خلصت كل الامتحانات';document.getElementById('cd').style.display='none';return;}

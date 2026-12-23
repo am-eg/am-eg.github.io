@@ -45,13 +45,21 @@ h1{font-size:21px;font-weight:800;line-height:1.5;padding:6px 4px 0}
 .list{margin-top:14px;display:flex;flex-direction:column;gap:9px}
 .subj{background:var(--surface);border-radius:16px;padding:14px 14px 12px;box-shadow:var(--sh)}
 .subj.next{box-shadow:0 0 0 1.5px rgba(142,163,242,.5),var(--sh)}
-.shead{display:flex;align-items:flex-start;gap:10px}
-.shead .chip{flex:none;width:5px;height:34px;border-radius:3px;margin-top:2px}
+.shead{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:0;background:none;border:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.shead .chip{flex:none;width:5px;height:34px;border-radius:3px}
+.shead .txt{flex:1;min-width:0}
 .shead b{display:block;font-size:13.5px;font-weight:700;line-height:1.6}
 .shead .d{display:block;font-size:11px;font-weight:600;color:var(--meta);margin-top:1px}
-.tag{flex:none;margin-inline-start:auto;font-size:9.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:7px;padding:2px 7px;line-height:1.6}
+.tag{flex:none;font-size:9.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:7px;padding:2px 7px;line-height:1.6}
+.chev{flex:none;width:16px;height:16px;stroke:#6f7784;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .34s var(--ease),stroke .2s var(--ease)}
+.subj.open .chev{transform:rotate(180deg);stroke:var(--accent)}
+.subj{padding:8px 14px;transition:box-shadow .24s var(--ease)}
+.subj.open{padding-bottom:14px}
 
-.files{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+.sfiles{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .34s var(--ease),opacity .26s var(--ease)}
+.sfiles>div{overflow:hidden;min-height:0}
+.subj.open .sfiles{grid-template-rows:1fr;opacity:1}
+.files{padding-top:11px;display:flex;flex-direction:column;gap:10px}
 .fblock{border-top:1px solid rgba(255,255,255,.06);padding-top:9px}
 .flabel{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--meta)}
 .flabel svg{width:12px;height:12px;stroke:#8d95a3;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -71,7 +79,7 @@ h1{font-size:21px;font-weight:800;line-height:1.5;padding:6px 4px 0}
 <body>
 <div class="app">
   <div class="bar">
-    <a class="back" href="final.html" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></a>
+    <a class="back" href="dark.html" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></a>
     <span class="mark">AM</span>
   </div>
 
@@ -80,7 +88,7 @@ h1{font-size:21px;font-weight:800;line-height:1.5;padding:6px 4px 0}
     <div class="sub">٩ مواد مرتبة بمواعيد امتحاناتها · بتوقيت القاهرة</div>
 
     <div class="strip">
-      <div class="t">أقرب امتحان<span id="nm">—</span></div>
+      <div class="t">المادة القادمة<span id="nm">—</span></div>
       <div class="v" id="left">—</div>
     </div>
 
@@ -112,13 +120,26 @@ h1{font-size:21px;font-weight:800;line-height:1.5;padding:6px 4px 0}
         +'<a class="btn read" href="'+u+'" target="_blank" rel="noopener">اقرأ في الموقع</a>'
         +'<a class="btn dl" href="'+u+'" download>نزّل</a></div></div>';
     }
-    h+='<article class="subj'+(i===k?' next':'')+'">'
-      +'<div class="shead"><span class="chip" style="background:'+e.c+'"></span>'
-      +'<div><b>'+e.t+'</b><span class="d">'+e.s+'</span></div>'
-      +(i===k?'<span class="tag">الأقرب</span>':'')+'</div>'
-      +'<div class="files">'+files+'</div></article>';
+    h+='<article class="subj'+(i===k?' next':'')+'" data-i="'+i+'">'
+      +'<button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:'+e.c+'"></span>'
+      +'<span class="txt"><b>'+e.t+'</b><span class="d">'+e.s+'</span></span>'
+      +(i===k?'<span class="tag">الأقرب</span>':'')
+      +'<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>'
+      +'<div class="sfiles"><div><div class="files">'+files+'</div></div></div></article>';
   }
   document.getElementById('list').innerHTML=h;
+
+  var list=document.getElementById('list');
+  list.addEventListener('click',function(ev){
+    var btn=ev.target.closest('.shead'); if(!btn) return;
+    var card=btn.parentNode, open=card.classList.contains('open');
+    var all=list.querySelectorAll('.subj.open');
+    for(var z=0;z<all.length;z++){
+      all[z].classList.remove('open');
+      all[z].querySelector('.shead').setAttribute('aria-expanded','false');
+    }
+    if(!open){card.classList.add('open');btn.setAttribute('aria-expanded','true');}
+  });
   if(k>=0){
     document.getElementById('nm').textContent=E[k].t+' · '+E[k].s.split(' · ')[0];
     var left=new Date(E[k].d).getTime()-now,d=Math.floor(left/86400000),hh=Math.floor((left%86400000)/3600000);
