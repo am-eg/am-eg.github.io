@@ -62,7 +62,7 @@ h1{font-size:21px;font-weight:800;line-height:1.5;padding:6px 4px 0}
 .tag{flex:none;font-size:9.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:7px;padding:2px 7px;line-height:1.6}
 .chev{flex:none;width:16px;height:16px;stroke:#6f7784;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .34s var(--ease),stroke .2s var(--ease)}
 .subj.open .chev{transform:rotate(180deg);stroke:var(--accent)}
-.subj{padding:8px 14px;transition:box-shadow .24s var(--ease)}
+.subj{padding:8px 14px;transition:box-shadow .24s var(--ease);scroll-margin-top:78px}
 .subj.open{padding-bottom:14px}
 
 .sfiles{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .34s var(--ease),opacity .26s var(--ease)}
@@ -168,6 +168,22 @@ h1{font-size:21px;font-weight:800;line-height:1.5;padding:6px 4px 0}
       var b=open[i].querySelector('.shead'); if(b) b.setAttribute('aria-expanded','false');
     }
   }
+  function openCard(el){
+    if(!el) return;
+    closeAll();
+    el.classList.add('open');
+    var b=el.querySelector('.shead'); if(b) b.setAttribute('aria-expanded','true');
+  }
+  function fromHash(){
+    var h=location.hash.replace('#','');
+    if(!h) return;
+    var el=document.getElementById(h);
+    if(el&&el.classList&&el.classList.contains('subj')){
+      openCard(el);
+      setTimeout(function(){ el.scrollIntoView({block:'start'}); },80);
+    }
+  }
+  window.addEventListener('hashchange',fromHash);
   document.addEventListener('click',function(ev){
     var btn=ev.target.closest ? ev.target.closest('.shead') : null;
     if(!btn) return;
@@ -196,6 +212,7 @@ h1{font-size:21px;font-weight:800;line-height:1.5;padding:6px 4px 0}
     left.textContent = d>0 ? ('باقي '+ad(d)+(d===1||d===2?' يوم':' أيام')) : ('باقي '+ad(h)+(h===1||h===2?' ساعة':' ساعات'));
   }
   tick(); setInterval(tick,60000);
+  fromHash();
 })();
 </script>
 <script>
