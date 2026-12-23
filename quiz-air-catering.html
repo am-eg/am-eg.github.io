@@ -296,7 +296,7 @@ window.QUIZ.push(
     var pct = Math.round(right / Q.length * 100);
     var msg = pct >= 85 ? 'ممتاز، انت جاهز.' : pct >= 70 ? 'كويس، راجع الأخطاء وتبقى جاهز.' : pct >= 50 ? 'محتاج مراجعة للأخطاء قبل الامتحان.' : 'راجع الملخص تاني وبعدها عيد الامتحان.';
     var h = '';
-    h += '<div class="score"><div class="pct">' + ar(pct) + '%</div><div class="of">' + ar(right) + ' صح من ' + ar(Q.length) + '</div>';
+    h += '<div class="score"><div class="pct" dir="ltr">' + ar(pct) + '%</div><div class="of">' + ar(right) + ' صح من ' + ar(Q.length) + '</div>';
     h += '<div class="msg">' + msg + '</div>';
     h += '<div class="row2"><div><b style="color:var(--ok)">' + ar(right) + '</b><span>صح</span></div><div><b style="color:var(--bad)">' + ar(wrongList.length) + '</b><span>غلط</span></div><div><b>' + ar(Q.length - answered()) + '</b><span>متروك</span></div></div>';
     h += '<button class="start" id="againBtn" type="button">امتحان جديد</button></div>';
