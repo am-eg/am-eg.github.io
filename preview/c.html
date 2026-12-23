@@ -95,8 +95,8 @@ var X=[["اللغة الأجنبية الثانية (٢) – إسباني","مش
 function num(n){try{return n.toLocaleString('ar-EG')}catch(e){return ''+n}}
 function p2(n){return n<10?'0'+n:''+n}
 function entry(d,i){
-  var files=d[3].map(function(f){return '<div class="fb"><span class="fl">'+f[0]+'</span><a class="lk" href="'+f[1]+'"'+(f[1].indexOf('/quiz')===0?'':' target="_blank" rel="noopener"')+'>'+(f[1].indexOf('/quiz')===0?'ابدأ':'افتح')+'</a></div>';}).join('');
-  return '<article class="entry" data-d="'+(d[1]||'')+'"><button class="head" type="button" aria-expanded="false"><span class="num">'+num(('0'+(i+1)).slice(-2))+'</span><span class="mid"><span class="nm">'+d[0]+'</span><span class="dt">'+(d[2]||d[1])+'</span></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="body"><div><div class="files">'+files+'</div></div></div></article>';
+  var files=(d[3]||[]).map(function(f){return '<div class="fb"><span class="fl">'+f[0]+'</span><a class="lk" href="'+f[1]+'"'+(f[1].indexOf('/quiz')===0?'':' target="_blank" rel="noopener"')+'>'+(f[1].indexOf('/quiz')===0?'ابدأ':'افتح')+'</a></div>';}).join('');
+  return '<article class="entry" data-d="'+(d[1]||'')+'"><button class="head" type="button" aria-expanded="false"><span class="num">'+num(('٠'+(i+1)).slice(-2))+'</span><span class="mid"><span class="nm">'+d[0]+'</span><span class="dt">'+(d[2]||d[1])+'</span></span><svg class="chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="body"><div><div class="files">'+files+'</div></div></div></article>';
 }
 var h='';for(var i=0;i<S.length;i++)h+=entry(S[i],i);
 document.getElementById('list').innerHTML=h;h='';
