@@ -113,10 +113,10 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
       <h2 id="nm">—</h2>
       <div class="when" id="wh"></div>
       <div class="cd" id="cd">
-        <span class="u d"><b id="dD">0</b><i>يوم</i></span>
-        <span class="u h"><b id="dH">00</b><i>ساعة</i></span>
-        <span class="u m"><b id="dM">00</b><i>دقيقة</i></span>
-        <span class="u s"><b id="dS">00</b><i>ثانية</i></span>
+        <span class="u d"><b id="dD">٠</b><i id="dDl">يوم</i></span>
+        <span class="u h"><b id="dH">٠</b><i id="dHl">ساعة</i></span>
+        <span class="u m"><b id="dM">٠</b><i id="dMl">دقيقة</i></span>
+        <span class="u s"><b id="dS">٠</b><i id="dSl">ثانية</i></span>
       </div>
       <a class="enter" href="exam-night.html">الامتحانات والمواد &#8592;</a>
     </div>
@@ -152,15 +152,15 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
 <script>
 (function(){
   var E=[
-    {d:'2026-12-26T13:00:00+02:00',t:'التموين الجوي',s:'٢٦ ديسمبر',w:'السبت ٢٦ ديسمبر · ١–٣ م',c:'#7d8fb6'},
-    {d:'2026-12-28T13:00:00+02:00',t:'إدارة خدمات الضيافة الجوية',s:'٢٨ ديسمبر',w:'الاثنين ٢٨ ديسمبر · ١–٣ م',c:'#868cb6'},
-    {d:'2026-12-30T13:00:00+02:00',t:'فن الاتيكيت وأساسيات المراسم والبروتوكول',s:'٣٠ ديسمبر',w:'الأربعاء ٣٠ ديسمبر · ١–٣ م',c:'#9a8cb6'},
-    {d:'2027-01-02T13:00:00+02:00',t:'الاتجاهات الحديثة في صناعة الضيافة الجوية',s:'٢ يناير',w:'السبت ٢ يناير · ١–٣ م',c:'#b18cae'},
-    {d:'2027-01-04T13:00:00+02:00',t:'لغة أجنبية ثانية متخصصة (٢) — ألماني',s:'٤ يناير',w:'الاثنين ٤ يناير · ١–٣ م',c:'#b98c96'},
-    {d:'2027-01-09T13:00:00+02:00',t:'إدارة تجربة المسافرين',s:'٩ يناير',w:'السبت ٩ يناير · ١–٣ م',c:'#b8968a'},
-    {d:'2027-01-11T13:00:00+02:00',t:'خدمة العملاء في الضيافة الجوية',s:'١١ يناير',w:'الاثنين ١١ يناير · ١–٣ م',c:'#b3a084'},
-    {d:'2027-01-13T13:00:00+02:00',t:'لغة أجنبية أولى متخصصة',s:'١٣ يناير',w:'الأربعاء ١٣ يناير · ١–٣ م',c:'#8b9aa8'},
-    {d:'2027-01-16T13:00:00+02:00',t:'الطيران المستدام وتقليل البصمة الكربونية',s:'١٦ يناير',w:'السبت ١٦ يناير · ١–٣ م',c:'#8f9bb8'}
+    {a:'catering',d:'2026-12-26T13:00:00+02:00',t:'التموين الجوي',s:'٢٦ ديسمبر',w:'السبت ٢٦ ديسمبر · ١–٣ م',c:'#7d8fb6'},
+    {a:'hospitality',d:'2026-12-28T13:00:00+02:00',t:'إدارة خدمات الضيافة الجوية',s:'٢٨ ديسمبر',w:'الاثنين ٢٨ ديسمبر · ١–٣ م',c:'#868cb6'},
+    {a:'etiquette',d:'2026-12-30T13:00:00+02:00',t:'فن الاتيكيت وأساسيات المراسم والبروتوكول',s:'٣٠ ديسمبر',w:'الأربعاء ٣٠ ديسمبر · ١–٣ م',c:'#9a8cb6'},
+    {a:'trends',d:'2027-01-02T13:00:00+02:00',t:'الاتجاهات الحديثة في صناعة الضيافة الجوية',s:'٢ يناير',w:'السبت ٢ يناير · ١–٣ م',c:'#b18cae'},
+    {a:'lang2',d:'2027-01-04T13:00:00+02:00',t:'لغة أجنبية ثانية متخصصة (٢) — ألماني',s:'٤ يناير',w:'الاثنين ٤ يناير · ١–٣ م',c:'#b98c96'},
+    {a:'passenger',d:'2027-01-09T13:00:00+02:00',t:'إدارة تجربة المسافرين',s:'٩ يناير',w:'السبت ٩ يناير · ١–٣ م',c:'#b8968a'},
+    {a:'customer',d:'2027-01-11T13:00:00+02:00',t:'خدمة العملاء في الضيافة الجوية',s:'١١ يناير',w:'الاثنين ١١ يناير · ١–٣ م',c:'#b3a084'},
+    {a:'lang1',d:'2027-01-13T13:00:00+02:00',t:'لغة أجنبية أولى متخصصة',s:'١٣ يناير',w:'الأربعاء ١٣ يناير · ١–٣ م',c:'#8b9aa8'},
+    {a:'sustainable',d:'2027-01-16T13:00:00+02:00',t:'الطيران المستدام وتقليل البصمة الكربونية',s:'١٦ يناير',w:'السبت ١٦ يناير · ١–٣ م',c:'#8f9bb8'}
   ];
   try{
     document.getElementById('today').textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
@@ -169,23 +169,35 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
   for(var i=0;i<E.length;i++){if(now<new Date(E[i].d).getTime()){k=i;break;}}
   var g=document.getElementById('grid'),h='';
   for(var i=0;i<E.length;i++){
-    h+='<a class="tile'+(i===k?' next':'')+'" href="exam-night.html"><span class="chip" style="background:'+E[i].c+'"></span><b>'+E[i].t+'</b><span class="d">'+E[i].s+'</span></a>';
+    h+='<a class="tile'+(i===k?' next':'')+'" href="exam-night.html#'+E[i].a+'"><span class="chip" style="background:'+E[i].c+'"></span><b>'+E[i].t+'</b><span class="d">'+E[i].s+'</span></a>';
   }
   g.innerHTML=h;
   if(k<0){document.getElementById('nm').textContent='خلصت كل الامتحانات';document.getElementById('cd').style.display='none';return;}
   document.getElementById('nm').textContent=E[k].t;
   document.getElementById('wh').textContent=E[k].w;
   var T=new Date(E[k].d).getTime();
-  function p2(n){return n<10?'0'+n:''+n;}
+  function ad(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
+  function form(n,one,two,few,many){
+    if(n===1)return one; if(n===2)return two;
+    if(n>=3&&n<=10)return few; return many;
+  }
   function tick(){
     var left=T-Date.now(); if(left<0)left=0;
     var s=Math.floor(left/1000),d=Math.floor(s/86400); s-=d*86400;
     var hh=Math.floor(s/3600); s-=hh*3600;
     var m=Math.floor(s/60); s-=m*60;
-    document.getElementById('dD').textContent=d;
-    document.getElementById('dH').textContent=p2(hh);
-    document.getElementById('dM').textContent=p2(m);
-    document.getElementById('dS').textContent=p2(s);
+    document.getElementById('dD').textContent=ad(d);
+    document.getElementById('dDl').textContent=form(d,'يوم','يومين','أيام','يوم');
+    document.getElementById('dH').textContent=ad(hh);
+    document.getElementById('dHl').textContent=form(hh,'ساعة','ساعتين','ساعات','ساعة');
+    document.getElementById('dM').textContent=ad(m);
+    document.getElementById('dMl').textContent=form(m,'دقيقة','دقيقتين','دقايق','دقيقة');
+    document.getElementById('dS').textContent=ad(s);
+    document.getElementById('dSl').textContent=form(s,'ثانية','ثانيتين','ثواني','ثانية');
+    /* لو فاضل أيام: نعرض أيام/ساعات/دقايق بس، والثواني تظهر لما يبقى أقل من ساعة */
+    var showSec = d===0 && hh===0;
+    document.getElementById('dS').parentNode.style.display = showSec ? '' : 'none';
+    document.getElementById('dM').parentNode.style.display = (d>0 && hh===0 && m===0) ? 'none' : '';
   }
   tick(); setInterval(tick,1000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});
