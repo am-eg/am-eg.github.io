@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>سطر — تصميم B</title>
+<meta name="theme-color" content="#0a0b0e">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0b0e;--ink:#f0f2f6;--ink2:#a2aab9;--meta:#8a92a1;--line:rgba(255,255,255,.07);--hh:60px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:440px;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.pv{display:flex;align-items:center;justify-content:center;gap:8px;height:31px;font-size:10.5px;font-weight:700;color:#5b6373;background:#06070a;border-bottom:1px solid rgba(255,255,255,.05)}
+.pv span{margin-inline-end:4px}
+.pv a{color:#5b6373;text-decoration:none;padding:2px 9px;border-radius:7px}
+.pv a.on{color:#0a0b0e;background:#c9d3ea}
+.hd{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:14px 18px;background:rgba(10,11,14,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);transition:padding .25s ease}
+.hd .mark{font-size:15px;font-weight:800;transition:font-size .25s ease}
+.hd .today{margin-inline-start:auto;font-size:10.5px;font-weight:600;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;transition:opacity .2s,transform .2s}
+.hd.shrink{padding:8px 18px}
+.hd.shrink .mark{font-size:13px}
+.hd.shrink .today{opacity:0;transform:translateY(-4px)}
+.pin{position:sticky;top:var(--hh);z-index:19;display:flex;align-items:center;gap:9px;padding:9px 18px;background:rgba(20,23,30,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.pin .k{flex:none;font-size:9.5px;font-weight:700;color:#0a0b0e;background:#c9d3ea;border-radius:5px;padding:2px 7px}
+.pin .n{flex:1;min-width:0;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pin .c{flex:none;font-size:10.5px;font-weight:700;color:#c9d3ea;font-variant-numeric:tabular-nums}
+.sum{display:flex;gap:10px;padding:16px 18px 4px}
+.stat{flex:1;background:#12151b;border:1px solid var(--line);border-radius:13px;padding:10px 12px}
+.stat b{display:block;font-size:19px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:10px;font-weight:600;color:var(--meta)}
+.sech{display:flex;align-items:baseline;gap:8px;padding:20px 18px 8px;font-size:11px;font-weight:700;color:#79818f}
+.sech em{font-style:normal;font-weight:600;color:#5d6472;font-size:10px}
+.item{margin:0 12px 7px;border-radius:13px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 13%,#12151b),#12151b 72%);border:1px solid var(--line);overflow:hidden;position:relative}
+.item:before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3.5px;background:var(--c);opacity:.85}
+.head{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px 9px 12px;background:none;border:0;font:inherit;color:inherit;text-align:start;cursor:pointer}
+.t{flex:1;min-width:0}
+.t b{display:block;font-size:13px;font-weight:700;line-height:1.55}
+.t .d{display:block;font-size:10.5px;font-weight:600;color:var(--meta);margin-top:1px;font-variant-numeric:tabular-nums}
+.dl{flex:none;font-size:10px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);border-radius:6px;padding:3px 7px;font-variant-numeric:tabular-nums}
+.chev{flex:none;width:14px;height:14px;stroke:#6b7382;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s ease}
+.item.open .chev{transform:rotate(180deg)}
+.pline{height:2px;margin:0 14px 10px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden}
+.pline i{display:block;height:100%;background:var(--c);border-radius:2px}
+.body{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s ease,opacity .24s ease}
+.body>div{overflow:hidden;min-height:0}
+.item.open .body{grid-template-rows:1fr;opacity:1}
+.files{padding:0 14px 12px}
+.fb{display:flex;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.fb .fl{flex:1;font-size:11px;font-weight:600;color:var(--ink2)}
+.btn{flex:none;font-size:11px;font-weight:700;text-decoration:none;color:#0a0b0e;background:#c9d3ea;border-radius:8px;padding:6px 11px}
+.rows{margin:0 12px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#12151b}
+.row{display:flex;align-items:center;gap:10px;padding:12px 14px;text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:600}
+.row+.row{border-top:1px solid var(--line)}
+.row .ar{margin-inline-start:auto;color:#5d6472;font-size:14px}
+.foot{padding:20px 18px 0;text-align:center;font-size:10.5px;font-weight:600;color:#6b7382;line-height:2}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="pv"><span>معاينة تصميم</span><a href="a.html">A</a><a class="on" href="b.html">B</a><a href="c.html">C</a></div>
+  <div class="hd" id="hd"><span class="mark">سطر</span><span class="today" id="today">—</span></div>
+  <div class="pin"><span class="k">الأقرب</span><span class="n" id="pn">—</span><span class="c" id="pc"></span></div>
+  <div class="sum">
+    <div class="stat"><b id="s1">—</b><span>مادة باقية</span></div>
+    <div class="stat"><b id="s2">—</b><span>يوم على أول امتحان</span></div>
+  </div>
+  <div class="sech">المواد وملفاتها <em>بالترتيب</em></div>
+  <div id="list"></div>
+  <div class="sech">ملفات زيادة</div>
+  <div id="extras"></div>
+  <div class="sech">روابط</div>
+  <div class="rows">
+    <a class="row" href="https://lms.lnu.luxor.edu.eg/my/courses.php" target="_blank" rel="noopener">منصة الجامعة<span class="ar">&#8249;</span></a>
+    <a class="row" href="https://portal.lnu.edu.eg" target="_blank" rel="noopener">بوابة ابن الهيثم<span class="ar">&#8249;</span></a>
+  </div>
+  <div class="foot">الملفات بتفتح في تاب جديد في المتصفح.<br>سطر · بتوقيت القاهرة</div>
+</div>
+<script>
+var S=[
+["التموين الجوي","2026-12-26T13:00:00+02:00","السبت ٢٦ ديسمبر ٢٠٢٦ · ١–٣ م","#7d8fb6",[["الملف (PDF)","/files/1-air-catering.pdf"],["مقالي","/files/air-catering-essay.pdf"],["التلخيص","/files/air-catering-summary.pdf"],["امتحان","/quiz-air-catering.html"]]],
+["إدارة خدمات الضيافة الجوية","2026-12-28T13:00:00+02:00","الاثنين ٢٨ ديسمبر ٢٠٢٦ · ١–٣ م","#868cb6",[["الملف (PDF)","/files/air-hospitality-services.pdf"]]],
+["فن الاتيكيت وأساسيات المراسم والبروتوكول","2026-12-30T13:00:00+02:00","الأربعاء ٣٠ ديسمبر ٢٠٢٦ · ١–٣ م","#9a8cb6",[["الملف (PDF)","/files/etiquette-protocol.pdf"],["الأسئلة (PDF)","/files/etiquette-protocol-questions.pdf"]]],
+["الاتجاهات الحديثة في صناعة الضيافة الجوية","2027-01-02T13:00:00+02:00","السبت ٢ يناير ٢٠٢٧ · ١–٣ م","#b18cae",[["الملف (PDF)","/files/modern-trends.pdf"],["الأسئلة (PDF)","/files/modern-trends-questions.pdf"]]],
+["لغة أجنبية ثانية متخصصة (٢) — ألماني","2027-01-04T13:00:00+02:00","الاثنين ٤ يناير ٢٠٢٧ · ١–٣ م","#b98c96",[["الملف (PDF)","/files/german.pdf"]]],
+["إدارة تجربة المسافرين","2027-01-09T13:00:00+02:00","السبت ٩ يناير ٢٠٢٧ · ١–٣ م","#b8968a",[["الملف (PDF)","/files/passenger-experience.pdf"]]],
+["خدمة العملاء في الضيافة الجوية","2027-01-11T13:00:00+02:00","الاثنين ١١ يناير ٢٠٢٧ · ١–٣ م","#b3a084",[["الملف (PDF)","/files/customer-service.pdf"]]],
+["لغة أجنبية أولى متخصصة","2027-01-13T13:00:00+02:00","الأربعاء ١٣ يناير ٢٠٢٧ · ١–٣ م","#8b9aa8",[["الملف (PDF)","/files/foreign-language-1.pdf"]]],
+["الطيران المستدام وتقليل البصمة الكربونية","2027-01-16T13:00:00+02:00","السبت ١٦ يناير ٢٠٢٧ · ١–٣ م","#8f9bb8",[["الملف (PDF)","/files/sustainable-aviation.pdf"]]]
+];
+var X=[["اللغة الأجنبية الثانية (٢) – إسباني","مش من مواد امتحانك · ١٧ صفحة · د. هند سعيد","#7f8a9c",[["الملف (PDF)","/files/spanish.pdf"]]]];
+function num(n){try{return n.toLocaleString('ar-EG')}catch(e){return ''+n}}
+function cta(h){return h.indexOf('/quiz')===0?'ابدأ':'افتح';}
+function daysLeft(iso){return Math.ceil((new Date(iso).getTime()-Date.now())/86400000);}
+function dlText(d){if(d<=0)return 'النهاردة';if(d===1)return 'بكرة';if(d===2)return 'بعد يومين';if(d<=10)return 'بعد '+num(d)+' أيام';return 'بعد '+num(d)+' يوم';}
+function item(d){
+  var files=d[4].map(function(f){return '<div class="fb"><span class="fl">'+f[0]+'</span><a class="btn" href="'+f[1]+'"'+(f[1].indexOf('/quiz')===0?'':' target="_blank" rel="noopener"')+'>'+cta(f[1])+'</a></div>';}).join('');
+  var dl=d[1]?'<span class="dl">'+dlText(daysLeft(d[1]))+'</span>':'';
+  return '<article class="item" data-d="'+(d[1]||'')+'" style="--c:'+d[3]+'"><button class="head" type="button" aria-expanded="false"><span class="t"><b>'+d[0]+'</b><span class="d">'+(d[2]||d[1])+'</span></span>'+dl+'<svg class="chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="pline"><i style="width:0%"></i></div><div class="body"><div><div class="files">'+files+'</div></div></div></article>';
+}
+var h='';for(var i=0;i<S.length;i++)h+=item(S[i]);
+document.getElementById('list').innerHTML=h;h='';
+for(var j=0;j<X.length;j++)h+=item(X[j]);
+document.getElementById('extras').innerHTML=h;
+try{document.getElementById('today').textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'}).format(new Date());}catch(e){}
+/* progress: من الامتحان اللي قبله (أو ١٩ ديسمبر) للامتحان ده */
+var START0=new Date('2026-12-19T13:00:00+02:00').getTime();
+var all=[].slice.call(document.querySelectorAll('.item[data-d]'));
+for(var k=0;k<all.length;k++){
+  var t=new Date(all[k].getAttribute('data-d')).getTime();
+  var from=k>0?new Date(all[k-1].getAttribute('data-d')).getTime():START0;
+  var p=Math.max(0,Math.min(1,(Date.now()-from)/Math.max(1,(t-from))));
+  all[k].querySelector('.pline i').style.width=(p*100).toFixed(1)+'%';
+}
+/* الهيدر بيصغر مع السكرول */
+var hd=document.getElementById('hd');
+function onScroll(){
+  var s=window.scrollY>30;
+  if(s!==hd.classList.contains('shrink')){hd.classList.toggle('shrink',s);document.documentElement.style.setProperty('--hh',s?'44px':'60px');}
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* الأقرب */
+var next=null;
+for(var q=0;q<all.length;q++){if(new Date(all[q].getAttribute('data-d')).getTime()>Date.now()){next=all[q];break;}}
+if(next){
+  document.getElementById('pn').textContent=next.querySelector('.t b').textContent;
+  document.getElementById('pc').textContent=dlText(daysLeft(next.getAttribute('data-d')));
+  document.getElementById('s1').textContent=num(all.filter(function(a){return new Date(a.getAttribute('data-d')).getTime()>Date.now();}).length);
+  document.getElementById('s2').textContent=num(Math.max(0,daysLeft(next.getAttribute('data-d'))));
+}
+document.addEventListener('click',function(ev){
+  var btn=ev.target.closest?ev.target.closest('.head'):null;if(!btn)return;
+  var c=btn.parentNode,open=c.classList.contains('open');
+  var o=document.querySelectorAll('.item.open');for(var i=0;i<o.length;i++){o[i].classList.remove('open');o[i].querySelector('.head').setAttribute('aria-expanded','false');}
+  if(!open){c.classList.add('open');btn.setAttribute('aria-expanded','true');}
+});
+</script>
+</body>
+</html>
