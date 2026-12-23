@@ -82,13 +82,11 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
 .fblock{border-top:1px solid rgba(255,255,255,.06);padding-top:9px}
 .flabel{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--meta)}
 .flabel svg{width:12px;height:12px;stroke:#8d95a3;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
+.fbtns{display:grid;grid-template-columns:1fr;gap:8px;margin-top:7px}
 .btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 10px;border-radius:11px;font-size:12.5px;font-weight:700;text-decoration:none;font-family:inherit;border:0;cursor:pointer;transition:background .18s var(--ease),transform .18s var(--ease)}
 .btn .ic{width:14px;height:14px;flex:none}
-.btn.read{background:var(--accent-soft);color:#aab9fb}
-.btn.read:active{background:rgba(142,163,242,.22);transform:scale(.98)}
-.btn.dl{background:#22262e;color:#c3cad6}
-.btn.dl:active{background:#2b303a;transform:scale(.98)}
+.btn.open{background:var(--accent-soft);color:#aab9fb}
+.btn.open:active{background:rgba(142,163,242,.22);transform:scale(.98)}
 
 /* روابط */
 .sec{margin-top:26px}
@@ -109,22 +107,6 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
 .foot{margin-top:24px;text-align:center;font-size:10.5px;font-weight:600;color:#6f7784}
 @media(min-width:680px){.app{max-width:620px}}
 
-/* قارئ الملف جوه الصفحة */
-.rdr{position:fixed;inset:0;z-index:99;background:#07080a;display:flex;flex-direction:column;font-family:'Cairo',sans-serif}
-.rdr[hidden]{display:none}
-.rdrBar{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px;background:rgba(10,12,16,.96);border-bottom:1px solid rgba(205,215,230,.18);padding-top:calc(10px + env(safe-area-inset-top))}
-.rdrBar .x{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid rgba(205,215,230,.34);background:rgba(255,255,255,.05);color:#eef2f8;font-size:18px;font-weight:900;line-height:1;cursor:pointer;font-family:inherit}
-.rdrBar .ttl{flex:1;min-width:0;font-size:13px;font-weight:900;line-height:1.4;color:#eef2f8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rdrBar .dlb .ic{width:16px;height:16px;flex:none}
-.rdrBar .dlb{flex:none;font-size:12px;font-weight:900;color:#eef2f8;text-decoration:none;border:1.5px solid rgba(205,215,230,.5);border-radius:11px;padding:10px 12px;background:rgba(255,255,255,.04);min-height:42px;display:flex;align-items:center;gap:5px}
-.rdrStage{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#0a0c10;padding:8px;display:flex;align-items:flex-start;justify-content:center}
-.rdrStage.zoom{justify-content:flex-start}
-.rdrStage canvas{display:block;max-width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.9)}
-.rdrMsg{color:#98a2b3;font-size:13.5px;font-weight:700;text-align:center;padding:30px 18px;line-height:1.9}
-.rdrFoot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(10,12,16,.96);border-top:1px solid rgba(205,215,230,.18)}
-.rdrFoot button{flex:1;min-height:46px;font-family:inherit;font-size:13.5px;font-weight:900;color:#eef2f8;background:rgba(255,255,255,.06);border:1.5px solid rgba(205,215,230,.44);border-radius:12px;cursor:pointer}
-.rdrFoot button:disabled{opacity:.35}
-.rdrFoot .pg{flex:none;min-width:110px;text-align:center;font-size:12.5px;font-weight:900;color:#a9b3c2;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -149,20 +131,20 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
 
     <div class="sech">المواد وملفاتها</div>
     <div class="list" id="list">
-<article class="subj" id="catering" data-d="2026-12-26T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#7d8fb6"></span><span class="txt"><b>التموين الجوي</b><span class="d">السبت ٢٦ ديسمبر ٢٠٢٦ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><button type="button" class="btn read act" data-pdf="files/1-air-catering.pdf" data-nm="التموين الجوي"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button><a class="btn dl act down" href="files/1-air-catering.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل</a></div></div></div></div></div></article>
-<article class="subj" id="hospitality" data-d="2026-12-28T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#868cb6"></span><span class="txt"><b>إدارة خدمات الضيافة الجوية</b><span class="d">الاثنين ٢٨ ديسمبر ٢٠٢٦ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><button type="button" class="btn read act" data-pdf="files/air-hospitality-services.pdf" data-nm="إدارة خدمات الضيافة الجوية"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button><a class="btn dl act down" href="files/air-hospitality-services.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل</a></div></div></div></div></div></article>
-<article class="subj" id="etiquette" data-d="2026-12-30T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#9a8cb6"></span><span class="txt"><b>فن الاتيكيت وأساسيات المراسم والبروتوكول</b><span class="d">الأربعاء ٣٠ ديسمبر ٢٠٢٦ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><button type="button" class="btn read act" data-pdf="files/etiquette-protocol.pdf" data-nm="فن الاتيكيت — الملف"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button><a class="btn dl act down" href="files/etiquette-protocol.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل</a></div></div><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الأسئلة (PDF)</span><div class="fbtns"><button type="button" class="btn read act" data-pdf="files/etiquette-protocol-questions.pdf" data-nm="فن الاتيكيت — أسئلة الدكتور"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button><a class="btn dl act down" href="files/etiquette-protocol-questions.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل</a></div></div></div></div></div></article>
-<article class="subj" id="trends" data-d="2027-01-02T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#b18cae"></span><span class="txt"><b>الاتجاهات الحديثة في صناعة الضيافة الجوية</b><span class="d">السبت ٢ يناير ٢٠٢٧ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><button type="button" class="btn read act" data-pdf="files/modern-trends.pdf" data-nm="الاتجاهات الحديثة — الملف"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button><a class="btn dl act down" href="files/modern-trends.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل</a></div></div><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الأسئلة (PDF)</span><div class="fbtns"><button type="button" class="btn read act" data-pdf="files/modern-trends-questions.pdf" data-nm="الاتجاهات الحديثة — أسئلة الدكتور"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button><a class="btn dl act down" href="files/modern-trends-questions.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل</a></div></div></div></div></div></article>
-<article class="subj" id="lang2" data-d="2027-01-04T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#b98c96"></span><span class="txt"><b>لغة أجنبية ثانية متخصصة (٢) — ألماني</b><span class="d">الاثنين ٤ يناير ٢٠٢٧ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><button type="button" class="btn read act" data-pdf="files/german.pdf" data-nm="لغة أجنبية ثانية (٢) — ألماني"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button><a class="btn dl act down" href="files/german.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل</a></div></div></div></div></div></article>
-<article class="subj" id="passenger" data-d="2027-01-09T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#b8968a"></span><span class="txt"><b>إدارة تجربة المسافرين</b><span class="d">السبت ٩ يناير ٢٠٢٧ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><button type="button" class="btn read act" data-pdf="files/passenger-experience.pdf" data-nm="إدارة تجربة المسافرين"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button><a class="btn dl act down" href="files/passenger-experience.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل</a></div></div></div></div></div></article>
-<article class="subj" id="customer" data-d="2027-01-11T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#b3a084"></span><span class="txt"><b>خدمة العملاء في الضيافة الجوية</b><span class="d">الاثنين ١١ يناير ٢٠٢٧ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><button type="button" class="btn read act" data-pdf="files/customer-service.pdf" data-nm="خدمة العملاء في الضيافة الجوية"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button><a class="btn dl act down" href="files/customer-service.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل</a></div></div></div></div></div></article>
-<article class="subj" id="lang1" data-d="2027-01-13T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#8b9aa8"></span><span class="txt"><b>لغة أجنبية أولى متخصصة</b><span class="d">الأربعاء ١٣ يناير ٢٠٢٧ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><button type="button" class="btn read act" data-pdf="files/foreign-language-1.pdf" data-nm="لغة أجنبية أولى متخصصة"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button><a class="btn dl act down" href="files/foreign-language-1.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل</a></div></div></div></div></div></article>
-<article class="subj" id="sustainable" data-d="2027-01-16T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#8f9bb8"></span><span class="txt"><b>الطيران المستدام وتقليل البصمة الكربونية</b><span class="d">السبت ١٦ يناير ٢٠٢٧ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><button type="button" class="btn read act" data-pdf="files/sustainable-aviation.pdf" data-nm="الطيران المستدام وتقليل البصمة الكربونية"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button><a class="btn dl act down" href="files/sustainable-aviation.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل</a></div></div></div></div></div></article>
+<article class="subj" id="catering" data-d="2026-12-26T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#7d8fb6"></span><span class="txt"><b>التموين الجوي</b><span class="d">السبت ٢٦ ديسمبر ٢٠٢٦ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><a class="btn open act" href="files/1-air-catering.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>افتح المادة</a></div></div><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>مقالي</span><div class="fbtns"><a class="btn open act" href="files/air-catering-essay.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>افتح المادة</a></div></div></div></div></div></article>
+<article class="subj" id="hospitality" data-d="2026-12-28T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#868cb6"></span><span class="txt"><b>إدارة خدمات الضيافة الجوية</b><span class="d">الاثنين ٢٨ ديسمبر ٢٠٢٦ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><a class="btn open act" href="files/air-hospitality-services.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>افتح المادة</a></div></div></div></div></div></article>
+<article class="subj" id="etiquette" data-d="2026-12-30T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#9a8cb6"></span><span class="txt"><b>فن الاتيكيت وأساسيات المراسم والبروتوكول</b><span class="d">الأربعاء ٣٠ ديسمبر ٢٠٢٦ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><a class="btn open act" href="files/etiquette-protocol.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>افتح المادة</a></div></div><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الأسئلة (PDF)</span><div class="fbtns"><a class="btn open act" href="files/etiquette-protocol-questions.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>افتح المادة</a></div></div></div></div></div></article>
+<article class="subj" id="trends" data-d="2027-01-02T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#b18cae"></span><span class="txt"><b>الاتجاهات الحديثة في صناعة الضيافة الجوية</b><span class="d">السبت ٢ يناير ٢٠٢٧ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><a class="btn open act" href="files/modern-trends.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>افتح المادة</a></div></div><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الأسئلة (PDF)</span><div class="fbtns"><a class="btn open act" href="files/modern-trends-questions.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>افتح المادة</a></div></div></div></div></div></article>
+<article class="subj" id="lang2" data-d="2027-01-04T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#b98c96"></span><span class="txt"><b>لغة أجنبية ثانية متخصصة (٢) — ألماني</b><span class="d">الاثنين ٤ يناير ٢٠٢٧ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><a class="btn open act" href="files/german.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>افتح المادة</a></div></div></div></div></div></article>
+<article class="subj" id="passenger" data-d="2027-01-09T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#b8968a"></span><span class="txt"><b>إدارة تجربة المسافرين</b><span class="d">السبت ٩ يناير ٢٠٢٧ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><a class="btn open act" href="files/passenger-experience.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>افتح المادة</a></div></div></div></div></div></article>
+<article class="subj" id="customer" data-d="2027-01-11T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#b3a084"></span><span class="txt"><b>خدمة العملاء في الضيافة الجوية</b><span class="d">الاثنين ١١ يناير ٢٠٢٧ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><a class="btn open act" href="files/customer-service.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>افتح المادة</a></div></div></div></div></div></article>
+<article class="subj" id="lang1" data-d="2027-01-13T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#8b9aa8"></span><span class="txt"><b>لغة أجنبية أولى متخصصة</b><span class="d">الأربعاء ١٣ يناير ٢٠٢٧ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><a class="btn open act" href="files/foreign-language-1.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>افتح المادة</a></div></div></div></div></div></article>
+<article class="subj" id="sustainable" data-d="2027-01-16T13:00:00+02:00"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#8f9bb8"></span><span class="txt"><b>الطيران المستدام وتقليل البصمة الكربونية</b><span class="d">السبت ١٦ يناير ٢٠٢٧ · ١–٣ م</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><a class="btn open act" href="files/sustainable-aviation.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>افتح المادة</a></div></div></div></div></div></article>
     </div>
 
     <div class="sech">ملفات زيادة</div>
     <div class="list" id="extras">
-<article class="subj" id="spanish"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#7f8a9c"></span><span class="txt"><b>اللغة الأجنبية الثانية (٢) – إسباني</b><span class="d">مش من مواد امتحانك · ملف المحاضرات · ١٧ صفحة · د. هند سعيد</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><button type="button" class="btn read act" data-pdf="files/spanish.pdf" data-nm="اللغة الأجنبية الثانية (٢) – إسباني"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg>اقرأ في الموقع</button><a class="btn dl act down" href="files/spanish.pdf" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل</a></div></div></div></div></div></article>
+<article class="subj" id="spanish"><button class="shead" type="button" aria-expanded="false"><span class="chip" style="background:#7f8a9c"></span><span class="txt"><b>اللغة الأجنبية الثانية (٢) – إسباني</b><span class="d">مش من مواد امتحانك · ملف المحاضرات · ١٧ صفحة · د. هند سعيد</span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button><div class="sfiles"><div><div class="files"><div class="fblock"><span class="flabel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5V8h4"/></svg>الملف (PDF)</span><div class="fbtns"><a class="btn open act" href="files/spanish.pdf" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M21 3l-9 9"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>افتح المادة</a></div></div></div></div></div></article>
     </div>
 
     <div class="sec">
@@ -181,27 +163,13 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
       </div>
     </div>
 
-    <div class="foot" style="margin-top:18px">الملفات بتفتح جوه الصفحة، و«نزّل» بيحفظها على تليفونك.</div>
+    <div class="foot" style="margin-top:18px">الملفات بتفتح في تاب جديد في المتصفح.</div>
 
     <p class="ioshint" id="iosHint" hidden>
       <span>على الآيفون: من Safari دوس زر المشاركة واختار «إضافة إلى الشاشة الرئيسية» عشان يبقى تطبيق على تليفونك.</span>
       <button type="button" id="iosHintX" aria-label="إخفاء">&#215;</button>
     </p>
     <div class="foot">سطر · بتوقيت القاهرة</div>
-  </div>
-</div>
-
-<div class="rdr" id="rdr" hidden>
-  <div class="rdrBar">
-    <button type="button" class="x" id="rdrX" aria-label="اقفل">&times;</button>
-    <div class="ttl" id="rdrTtl"></div>
-    <a class="dlb" id="rdrDl" href="#" download><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>نزّل</a>
-  </div>
-  <div class="rdrStage" id="rdrStage"><div class="rdrMsg" id="rdrMsg">بيفتح…</div></div>
-  <div class="rdrFoot">
-    <button type="button" id="rdrPrev">&#8594; السابق</button>
-    <span class="pg" id="rdrPg"></span>
-    <button type="button" id="rdrNext">التالي &#8592;</button>
   </div>
 </div>
 
@@ -283,108 +251,6 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
   tick(); setInterval(tick,1000);
   document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});
   fromHash();
-})();
-</script>
-<script>
-/* ===== قارئ الـPDF جوه الصفحة (pdf.js) ===== */
-(function(){
-  var rdr=document.getElementById('rdr'),stage=document.getElementById('rdrStage'),
-      ttl=document.getElementById('rdrTtl'),dl=document.getElementById('rdrDl'),
-      pg=document.getElementById('rdrPg'),msg=document.getElementById('rdrMsg'),
-      prev=document.getElementById('rdrPrev'),next=document.getElementById('rdrNext'),
-      cv=null,doc=null,page=1,libP=null,docs={},busy=false,zoom=false;
-
-  function ad(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
-  function loadLib(){
-    if(libP) return libP;
-    libP=new Promise(function(res,rej){
-      var s=document.createElement('script');
-      s.src='pdfjs.min.js';
-      s.onload=function(){
-        try{ pdfjsLib.GlobalWorkerOptions.workerSrc='pdfjs.worker.min.js'; }catch(e){}
-        res(window.pdfjsLib);
-      };
-      s.onerror=function(){ rej(new Error('nolib')); };
-      document.head.appendChild(s);
-    });
-    return libP;
-  }
-  function setMsg(t){ if(cv){cv.style.display='none';} msg.style.display='block'; msg.textContent=t; }
-  function canvas(){
-    if(!cv){ cv=document.createElement('canvas'); cv.id='rdrCv'; stage.appendChild(cv); }
-    return cv;
-  }
-  function draw(){
-    if(!doc) return;
-    busy=true;
-    var c=canvas(); c.style.display='block'; msg.style.display='none';
-    stage.classList.toggle('zoom', zoom);
-    var avail=Math.max(200, stage.clientWidth-16)*(zoom?2:1);
-    var dpr=Math.min(window.devicePixelRatio||1,2);
-    doc.getPage(page).then(function(p){
-      var v1=p.getViewport({scale:1});
-      var vp=p.getViewport({scale:(avail/v1.width)*dpr});
-      c.width=Math.floor(vp.width); c.height=Math.floor(vp.height);
-      c.style.width=(vp.width/dpr)+'px';
-      c.style.maxWidth=zoom?'none':'100%';
-      return p.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
-    }).then(function(){
-      pg.textContent='صفحة '+ad(page)+' من '+ad(doc.numPages);
-      prev.disabled=(page<=1); next.disabled=(page>=doc.numPages);
-      stage.scrollTop=0; busy=false;
-    }).catch(function(){ setMsg('مش عارف أعرض الصفحة دي.'); busy=false; });
-  }
-  function open(url,name){
-    rdr.hidden=false;
-    if(!(history.state&&history.state.rdr)){ try{history.pushState({rdr:1},'');}catch(e){} }
-    document.documentElement.style.overflow='hidden';
-    ttl.textContent=name||'';
-    dl.setAttribute('href',url);
-    pg.textContent=''; prev.disabled=true; next.disabled=true;
-    setMsg('بيفتح…');
-    var go=function(lib){
-      if(docs[url]){ doc=docs[url]; page=1; draw(); return; }
-      lib.getDocument({url:url}).promise.then(function(d){
-        docs[url]=d; doc=d; page=1; draw();
-      }).catch(function(){ setMsg('الملف مش راضي يفتح. جرّب «نزّل» أو اتأكد إن فيه نت.'); });
-    };
-    if(docs[url]){ doc=docs[url]; page=1; draw(); return; }
-    loadLib().then(go).catch(function(){ setMsg('مش عارف أحمّل قارئ الملفات. اتأكد إن فيه نت.'); });
-  }
-  function hide(){
-    rdr.hidden=true;
-    document.documentElement.style.overflow='';
-    doc=null; page=1; zoom=false;
-    if(cv){ cv.width=0; cv.height=0; cv.remove(); cv=null; }
-  }
-  function close(){
-    var pushed=(history.state&&history.state.rdr);
-    hide();
-    if(pushed){ try{history.back();}catch(e){} }
-  }
-  window.addEventListener('popstate',function(){ if(!rdr.hidden) hide(); });
-  document.querySelectorAll('.act.read').forEach(function(b){
-    b.addEventListener('click',function(){ open(b.getAttribute('data-pdf'), b.getAttribute('data-nm')); });
-  });
-  document.getElementById('rdrX').addEventListener('click',close);
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!rdr.hidden) close(); });
-  prev.addEventListener('click',function(){ if(doc&&page>1){page--;draw();} });
-  next.addEventListener('click',function(){ if(doc&&page<doc.numPages){page++;draw();} });
-  stage.addEventListener('click',function(e){
-    if(!doc||!cv||e.target!==cv) return;
-    zoom=!zoom; draw();
-  });
-  var sx=0,sy=0;
-  stage.addEventListener('touchstart',function(e){ if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY;} },{passive:true});
-  stage.addEventListener('touchend',function(e){
-    if(!e.changedTouches.length) return;
-    var dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
-    if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)) return;
-    if(dx<0&&page<doc.numPages){page++;draw();}
-    if(dx>0&&page>1){page--;draw();}
-  },{passive:true});
-  var rt;
-  window.addEventListener('resize',function(){ if(rdr.hidden||!doc) return; clearTimeout(rt); rt=setTimeout(draw,250); });
 })();
 </script>
 <script>
