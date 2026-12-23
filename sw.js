@@ -3,13 +3,13 @@
    - الملفات الكبيرة (PDF): من الشبكة بس، مش بتتخزن
    - أي حاجة تانية على نفس الموقع: الكاش الأول ويتحدث في الخلفية
    غيّر رقم النسخة مع كل نشر علشان الكاش القديم يتمسح. */
-const VERSION = '2026-12-23.6';
+const VERSION = '2026-12-23.7';
 const CACHE = 'am-' + VERSION;
 
 /* العنوان القديم lnu-tools.github.io اتقفل. أي فتحة عليه من أيقونة متسطبة
    على التليفون تروح على العنوان الجديد am-eg.github.io. */
-const OLD_HOST = 'lnu-tools.github.io';
-const NEW_ORIGIN = 'https://am-eg.github.io';
+const OLD_HOSTS = ['lnu-tools.github.io', 'am-eg.github.io'];
+const NEW_ORIGIN = 'https://satr-eg.github.io';
 
 const PRECACHE = [
   '/',
@@ -56,7 +56,7 @@ self.addEventListener('fetch', event => {
 
   let url;
   try { url = new URL(req.url); } catch (e) { return; }
-  if (self.location.hostname === OLD_HOST) {                 // العنوان القديم: تحويل للجديد
+  if (OLD_HOSTS.indexOf(self.location.hostname) !== -1) {    // العناوين القديمة: تحويل للجديد
     if (req.mode === 'navigate') {
       event.respondWith(Response.redirect(NEW_ORIGIN + url.pathname + url.search, 302));
     }
