@@ -277,6 +277,7 @@ window.QUIZ.push(
 
   function grade(){
     graded = true;
+    quizWrap.hidden = true;
     var right = 0, wrongList = [];
     Q.forEach(function(item, i){
       var card = document.getElementById('q' + i);
@@ -322,6 +323,7 @@ window.QUIZ.push(
       picked = new Array(Q.length).fill(-1);
       graded = false;
       resWrap.hidden = true;
+      quizWrap.hidden = false;
       render();
       updateProg();
       finishBar.hidden = false;
