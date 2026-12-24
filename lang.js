@@ -46,12 +46,11 @@
     if (document.getElementById('langStyle')) return;
     var st = document.createElement('style');
     st.id = 'langStyle';
-    st.textContent = '.langbtn{width:38px;height:38px;flex:none;border-radius:50%;border:1px solid rgba(143,178,247,.42);background:#16233a;color:#8fb2f7;font-family:inherit;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1;margin-inline-start:6px}';
+    st.textContent = '.langbtn{position:fixed;right:14px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid rgba(143,178,247,.5);background:rgba(22,35,58,.95);color:#8fb2f7;font-family:inherit;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1;box-shadow:0 10px 24px -12px rgba(0,0,0,.95);backdrop-filter:blur(10px)}body.lang-bar .langbtn{bottom:calc(88px + env(safe-area-inset-bottom))}';
     document.head.appendChild(st);
   }
   function inject() {
-    var bar = document.querySelector('.bar');
-    if (!bar || document.getElementById('langBtn')) return;
+    if (document.getElementById('langBtn')) return;
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'langbtn'; b.id = 'langBtn';
     b.setAttribute('aria-label', 'Language');
@@ -61,8 +60,8 @@
       try { localStorage.setItem(KEY, cur); } catch (e) {}
       sync(); translate();
     });
-    var ttl = bar.querySelector('.ttl');
-    if (ttl) bar.insertBefore(b, ttl); else bar.appendChild(b);
+    document.body.appendChild(b);
+    if (document.querySelector('.finish')) document.body.classList.add('lang-bar');
   }
   function run() {
     style(); collect(); inject(); sync();
