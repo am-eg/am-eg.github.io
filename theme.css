@@ -188,3 +188,11 @@ body[data-mode="quick"] .box > .bl,
 body[data-mode="quick"] .box > .ex,
 body[data-mode="quick"] .box > details.why{display:none}
 body[data-mode="quick"] .box > .xa{display:block;margin-top:10px}
+
+/* the map strip stays on one row at 390px: chips shrink to their text, the row scrolls if it must */
+.map{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:2px}
+.map::-webkit-scrollbar{display:none}
+.map .mstep{flex:0 0 auto;white-space:nowrap;padding:5px 9px;font-size:11px}
+.map .marw{flex:0 0 auto}
+
+@media (max-width:430px){.map .mstep{font-size:10.5px;padding:5px 8px}.map{gap:4px}}
