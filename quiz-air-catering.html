@@ -106,7 +106,7 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
 
 <div class="finish" id="finishBar" hidden>
   <div class="inner">
-    <div class="prog"><b id="pnum">٠</b> من ١٠٠</div>
+    <div class="prog"><b id="pnum">٠</b> من <span id="ptot">١٠٠</span></div>
     <button class="fbtn" id="finishBtn" type="button">صحّح</button>
   </div>
 </div>
@@ -225,7 +225,10 @@ window.QUIZ.push(
 </script>
 <script>
 (function(){
-  var Q = window.QUIZ || [];
+  var ALL = window.QUIZ || [];
+  var wm = /[?&]w=(\d+)/.exec(location.search);
+  var W = wm ? +wm[1] : 0;
+  var Q = W ? ALL.filter(function(x){ return x.w === W; }) : ALL;
   var picked = new Array(Q.length).fill(-1);
   var graded = false;
   var quiz = document.getElementById('quiz');
@@ -235,6 +238,21 @@ window.QUIZ.push(
   var pnum = document.getElementById('pnum');
   var finishBtn = document.getElementById('finishBtn');
   var intro = document.getElementById('intro');
+  if(W){
+    var NAMES={1:'المقدمة والمنتج الجوي',2:'أصحاب المصلحة',3:'الأدوار والميزة التنافسية',4:'نظام التموين الجوي',5:'مواصفات التموين والورشة',6:'عمليات الجالي',7:'تخطيط المنيو',8:'سلامة الغذاء',9:'سلاسل الإمداد واللوجستيات',10:'التكلفة والهدر'};
+    var ar2=function(n){ return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];}); };
+    document.title='امتحان المحاضرة '+ar2(W)+' | سطر';
+    var h1=intro.querySelector('h1');
+    if(h1) h1.textContent='امتحان المحاضرة '+ar2(W)+' — '+(NAMES[W]||'');
+    var sb=intro.querySelector('.sub');
+    if(sb) sb.textContent=ar2(Q.length)+' أسئلة اختيار من متعدد · المحاضرة '+ar2(W)+' من ١٠';
+    var lis=intro.querySelectorAll('li');
+    if(lis.length>2 && lis[2].parentNode) lis[2].parentNode.removeChild(lis[2]);
+    var back=document.querySelector('.bar a');
+    if(back) back.href='air-catering-exams.html';
+    var pt=document.getElementById('ptot');
+    if(pt) pt.textContent=ar2(Q.length);
+  }
 
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
