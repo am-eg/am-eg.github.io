@@ -22,7 +22,7 @@
     var root = document.documentElement;
     root.setAttribute('data-lang', cur);
     root.setAttribute('lang', cur);
-    if (DEF === 'en') root.setAttribute('dir', cur === 'ar' ? 'rtl' : 'ltr');
+    root.setAttribute('dir', cur === 'ar' ? 'rtl' : 'ltr');
     if (document.body) document.body.setAttribute('data-lang', cur);
     var b = document.getElementById('langBtn');
     if (b) { b.textContent = label(); b.style.fontSize = cur === 'ar' ? '10px' : '12px'; }

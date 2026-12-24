@@ -69,7 +69,7 @@ body[data-lang="ar"] .it .ar{display:block}
 .lect .go{margin-inline-start:auto;color:var(--accent);font-size:16px;font-weight:800}
 .intro ul li{list-style:none}
 </style>
-<script id="langEarly">try{document.documentElement.setAttribute('data-lang',(localStorage.getItem('satr:lang')==='en')?'en':'ar')}catch(e){document.documentElement.setAttribute('data-lang','ar')}</script>
+<script id="langEarly">(function(){var l='ar';try{l=(localStorage.getItem('satr:lang')==='en')?'en':'ar'}catch(e){}var d=document.documentElement;d.setAttribute('data-lang',l);d.setAttribute('dir',l==='ar'?'rtl':'ltr')})()</script>
 </head>
 <body data-lang="ar">
 <div class="app">

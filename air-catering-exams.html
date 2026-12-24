@@ -92,7 +92,7 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
 .all .papers a b{font-size:11px;font-weight:800;white-space:nowrap}
 .all .papers a span{font-size:10px;font-weight:600;color:var(--ink2);white-space:nowrap}
 </style>
-<script id="langEarly">try{document.documentElement.setAttribute('data-lang',(localStorage.getItem('satr:lang')==='en')?'en':'ar')}catch(e){document.documentElement.setAttribute('data-lang','ar')}</script>
+<script id="langEarly">(function(){var l='ar';try{l=(localStorage.getItem('satr:lang')==='en')?'en':'ar'}catch(e){}var d=document.documentElement;d.setAttribute('data-lang',l);d.setAttribute('dir',l==='ar'?'rtl':'ltr')})()</script>
 </head>
 <body>
 <div class="app">

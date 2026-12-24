@@ -111,7 +111,7 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
 @media(min-width:680px){.app{max-width:620px}}
 
 </style>
-<script id="langEarly">try{document.documentElement.setAttribute('data-lang',(localStorage.getItem('satr:lang')==='en')?'en':'ar')}catch(e){document.documentElement.setAttribute('data-lang','ar')}</script>
+<script id="langEarly">(function(){var l='ar';try{l=(localStorage.getItem('satr:lang')==='en')?'en':'ar'}catch(e){}var d=document.documentElement;d.setAttribute('data-lang',l);d.setAttribute('dir',l==='ar'?'rtl':'ltr')})()</script>
 </head>
 <body>
 <div class="app">
