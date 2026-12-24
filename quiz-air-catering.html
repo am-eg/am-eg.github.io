@@ -217,7 +217,7 @@ window.QUIZ = [{"w": 1, "q": "Travel catering is distinguished from all other fo
       var ex = document.getElementById('ex' + i);
       ex.hidden = false;
       ex.innerHTML = '<b>الإجابة: ' + 'ABCD'[item.a] + '</b> · ' + esc(item.ex);
-      if(picked[i] === item.a){ right++; } else { wrongList.push(i); }
+      if(picked[i] === item.a){ right++; } else if(picked[i] > -1){ wrongList.push(i); }
     });
     var pct = Math.round(right / Q.length * 100);
     var msg = pct >= 85 ? 'ممتاز، انت جاهز.' : pct >= 70 ? 'كويس، راجع الأخطاء وتبقى جاهز.' : pct >= 50 ? 'محتاج مراجعة للأخطاء قبل الامتحان.' : 'راجع الملخص تاني وبعدها عيد الامتحان.';
