@@ -72,8 +72,12 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
 .foot{margin-top:22px;text-align:center;font-size:10.5px;font-weight:600;color:#77839a}
 @media(min-width:680px){.app{max-width:620px}.bar{max-width:620px}.finish .inner{max-width:620px}}
 #quizWrap{scroll-margin-top:calc(74px + env(safe-area-inset-top))}
+.q{content-visibility:auto;contain-intrinsic-size:auto 310px}
+html[data-lang="ar"] .en{display:none}
+html[data-lang="en"] .ar{display:none}
 .langbtn{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid rgba(143,178,247,.5);background:rgba(22,35,58,.95);color:var(--accent);font-family:inherit;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1;box-shadow:0 10px 24px -12px rgba(0,0,0,.95);backdrop-filter:blur(10px)}
 </style>
+<script id="langEarly">try{document.documentElement.setAttribute('data-lang',(localStorage.getItem('satr:lang')==='ar')?'ar':'en')}catch(e){document.documentElement.setAttribute('data-lang','en')}</script>
 </head>
 <body>
 <div class="app">
@@ -140,8 +144,11 @@ window.QUIZ = [{"w": 1, "q": "Travel catering is distinguished from all other fo
   var langBtn = document.getElementById('langBtn');
   var LANG = 'en';
   try{ if(localStorage.getItem('satr:lang') === 'ar') LANG = 'ar'; }catch(e){}
-  function qtxt(item){ return (LANG === 'ar' && item.qa) ? item.qa : item.q; }
-  function otxt(item, j){ return (LANG === 'ar' && item.oa && item.oa[j]) ? item.oa[j] : item.o[j]; }
+  /* Both languages are printed into the card once; the toggle only flips a
+     class on <html>, so nothing is rebuilt on a tap. */
+  function dual(en, ar){ return '<span class="en">' + esc(en) + '</span><span class="ar">' + esc(ar || en) + '</span>'; }
+  function qhtml(item){ return dual(item.q, item.qa); }
+  function ohtml(item, j){ return dual(item.o[j], item.oa && item.oa[j]); }
   var pt0=document.getElementById('ptot');
   if(pt0) pt0.textContent=ar2(Q.length);
   var back=document.querySelector('.bar a');
@@ -182,10 +189,10 @@ window.QUIZ = [{"w": 1, "q": "Travel catering is distinguished from all other fo
       }
       html += '<div class="q" id="q' + i + '">';
       html += '<div class="qn">سؤال ' + ar(i + 1) + '</div>';
-      html += '<div class="qt">' + esc(qtxt(item)) + '</div>';
+      html += '<div class="qt">' + qhtml(item) + '</div>';
       html += '<div class="opts">';
       item.o.forEach(function(opt, j){
-        html += '<button class="opt" type="button" data-q="' + i + '" data-o="' + j + '"><span class="k">' + 'ABCD'[j] + '</span><span>' + esc(otxt(item, j)) + '</span></button>';
+        html += '<button class="opt" type="button" data-q="' + i + '" data-o="' + j + '"><span class="k">' + 'ABCD'[j] + '</span><span>' + ohtml(item, j) + '</span></button>';
       });
       html += '</div>';
       html += '<div class="ex" id="ex' + i + '" hidden></div>';
@@ -239,15 +246,15 @@ window.QUIZ = [{"w": 1, "q": "Travel catering is distinguished from all other fo
     Q.forEach(function(item, i){
       var mine = picked[i], ok = mine === item.a;
       h += '<div class="q"><div class="qn">سؤال ' + ar(i + 1) + ' · محاضرة ' + ar(item.w) + '</div>';
-      h += '<div class="qt">' + esc(qtxt(item)) + '</div>';
+      h += '<div class="qt">' + qhtml(item) + '</div>';
       h += '<div class="opts">';
       if(mine > -1){
-        h += '<button class="opt ' + (ok ? 'right' : 'wrong') + '" type="button" disabled><span class="k">' + (ok ? '✓' : '✕') + '</span><span>' + esc(otxt(item, mine)) + '</span></button>';
+        h += '<button class="opt ' + (ok ? 'right' : 'wrong') + '" type="button" disabled><span class="k">' + (ok ? '✓' : '✕') + '</span><span>' + ohtml(item, mine) + '</span></button>';
       } else {
         h += '<button class="opt wrong" type="button" disabled><span class="k">✕</span><span>متروك</span></button>';
       }
       if(!ok){
-        h += '<button class="opt right" type="button" disabled><span class="k">✓</span><span>' + esc(otxt(item, item.a)) + '</span></button>';
+        h += '<button class="opt right" type="button" disabled><span class="k">✓</span><span>' + ohtml(item, item.a) + '</span></button>';
       }
       h += '</div>';
       h += '<div class="ex"><b>الإجابة: ' + 'ABCD'[item.a] + '</b>' + (item.p ? ' · <b style="color:var(--accent)">صفحة ' + ar(item.p) + '</b>' : '') + ' · ' + esc(item.ex) + '</div>';
@@ -297,19 +304,16 @@ window.QUIZ = [{"w": 1, "q": "Travel catering is distinguished from all other fo
   });
 
   pnum.textContent = ar(0);
-  function syncLangBtn(){ if(langBtn){ langBtn.textContent = (LANG === 'en') ? 'EN' : 'عربي'; langBtn.style.fontSize = (LANG === 'en') ? '12px' : '10px'; } }
+  function syncLangBtn(){
+    document.documentElement.setAttribute('data-lang', LANG);
+    document.documentElement.setAttribute('lang', LANG);
+    if(langBtn){ langBtn.textContent = (LANG === 'en') ? 'EN' : 'عربي'; langBtn.style.fontSize = (LANG === 'en') ? '12px' : '10px'; }
+  }
   syncLangBtn();
   if(langBtn) langBtn.addEventListener('click', function(){
     LANG = (LANG === 'en') ? 'ar' : 'en';
+    syncLangBtn();                                 /* label and class flip in this frame */
     try{ localStorage.setItem('satr:lang', LANG); }catch(e){}
-    syncLangBtn();
-    if(graded){ grade(true); return; }
-    if(!quizWrap.hidden){
-      var keep = picked.slice();
-      render();
-      keep.forEach(function(p, i){ if(p > -1){ var b = document.querySelectorAll('#q' + i + ' .opt')[p]; if(b) b.classList.add('sel'); } });
-      updateProg();
-    }
   });
   var savedAttempt = loadAttempt();
   if(savedAttempt){
