@@ -196,3 +196,23 @@ body[data-mode="quick"] .box > .xa{display:block;margin-top:10px}
 .map .marw{flex:0 0 auto}
 
 @media (max-width:430px){.map .mstep{font-size:10.5px;padding:5px 8px}.map{gap:4px}}
+
+/* per-idea self-test and the lecture exam card */
+.box > details.pq{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.box > details.pq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--accent)}
+.box > details.pq summary::-webkit-details-marker{display:none}
+.box > details.pq summary::after{content:'+';margin-inline-start:auto;font-size:15px;font-weight:700;color:var(--accent)}
+.box > details.pq[open] summary::after{content:'–'}
+.pq-q{font-size:13px;font-weight:700;line-height:1.6;color:var(--ink);margin-top:10px}
+.pq-o{display:grid;gap:7px;margin-top:10px}
+.pq-o button{width:100%;text-align:start;font-family:inherit;font-size:12.5px;font-weight:600;line-height:1.5;color:var(--ink2);background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:9px 11px;cursor:pointer}
+.pq-o button.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.pq-o button.no{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
+.pq-w{display:none;margin-top:10px;font-size:12px;font-weight:600;line-height:1.6;color:var(--ink2);background:var(--surface2);border-radius:11px;padding:9px 11px}
+.pq-w.on{display:block}
+.pq-w b{color:var(--accent);font-weight:800;margin-inline-end:4px}
+.examcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh);padding:16px;margin-top:16px}
+.examcard h2{font-size:13px;font-weight:800;color:var(--accent);margin-bottom:8px}
+.examcard p{font-size:12.5px;font-weight:600;line-height:1.65;color:var(--ink2)}
+.examcard .papers{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.examcard .papers a{flex:1 1 auto;min-width:96px;text-align:center;background:var(--accent);color:var(--btn-ink);border-radius:11px;padding:10px 8px;font-size:12.5px;font-weight:800;text-decoration:none}
