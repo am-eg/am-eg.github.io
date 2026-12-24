@@ -122,3 +122,9 @@ body.lang-bar .themebtn{bottom:calc(144px + env(safe-area-inset-bottom))}
   html[data-lang="en"] .all .papers a{flex:1 1 calc(33.33% - 6px);min-width:0}
   html[data-lang="en"] .all .papers a b{white-space:normal;text-align:center;line-height:1.2}
 }
+
+/* hero card: exactly two ways in */
+.nowacts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+.nowacts a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 8px;border-radius:14px;font-size:14px;font-weight:800;text-decoration:none;border:1px solid var(--line);text-align:center;line-height:1.2}
+.nowacts a.primary{background:var(--accent);color:var(--btn-ink);border-color:transparent;box-shadow:0 12px 24px -16px rgba(0,0,0,.65)}
+.nowacts a.ghost{background:var(--surface2);color:var(--ink)}
