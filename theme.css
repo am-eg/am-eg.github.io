@@ -217,3 +217,34 @@ body[data-mode="quick"] .box > .xa{display:block;margin-top:10px}
 .examcard .papers{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .examcard .papers a{flex:1 1 auto;min-width:96px;text-align:center;background:var(--accent);color:var(--btn-ink);border-radius:11px;padding:10px 8px;font-size:12.5px;font-weight:800;text-decoration:none}
 @media (max-width:430px){.map .mstep{font-size:10px;padding:4px 7px}}
+
+/* print: a static question bank. Everything reads on paper; controls disappear. */
+@media print{
+  @page{size:A4;margin:14mm}
+  .bar,.modebar,.dl,.langbtn,.themebtn,.examcard .papers{display:none!important}
+  body{background:#fff!important;background-image:none!important;color:#111!important}
+  .app{max-width:none!important;width:100%!important;padding:0!important}
+  .pad{padding:0!important}
+  .intro,.box,.conf,.examcard{background:#fff!important;border:1px solid #d8d2c8!important;box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
+  .box{margin-top:10px!important;padding:11px 12px!important}
+  body[data-mode] .box > .bl,
+  body[data-mode] .box > .ex,
+  body[data-mode] .box > .xa,
+  body[data-mode] .box > .pq,
+  body[data-mode] .box > details.why{display:block!important}
+  .box > .lead{font-size:15pt!important;line-height:1.35!important;color:#111!important}
+  .box > .bl li{color:#222!important;font-size:10pt!important}
+  .box > .ex,.box > .xa{background:#f6f2ea!important;color:#222!important;font-size:9.5pt!important}
+  .box > details.pq summary,.box > details.why summary{display:none!important}
+  details.pq .pq-q{display:block!important;font-size:10.5pt!important;color:#111!important}
+  details.pq .pq-o{display:block!important}
+  details.pq .pq-o button{display:block!important;width:100%!important;text-align:start!important;background:#fff!important;border:1px solid #d8d2c8!important;color:#222!important;font-size:9.5pt!important;margin-bottom:3px!important;padding:5px 8px!important}
+  details.pq .pq-o button[data-ok]{border-color:#1F7A4D!important;font-weight:800!important}
+  details.pq .pq-o button[data-ok]::after{content:'  ✓';color:#1F7A4D!important;font-weight:800}
+  details.pq .pq-w{display:block!important;background:#f2f6f2!important;border:1px solid #cfe0d4!important;color:#222!important;font-size:9pt!important}
+  details.why p{display:block!important;color:#222!important}
+  .conf li,.conf h2,.examcard h2,.examcard p{color:#222!important}
+  .conf li::before{background:#111!important}
+  .map .mstep{background:#f1e7dd!important;color:#111!important}
+  .foot{color:#666!important}
+}
