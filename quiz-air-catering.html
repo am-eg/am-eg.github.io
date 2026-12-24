@@ -212,7 +212,7 @@ window.QUIZ = [{"w": 1, "q": "Travel catering is distinguished from all other fo
       });
       var ex = document.getElementById('ex' + i);
       ex.hidden = false;
-      ex.innerHTML = '<b>الإجابة: ' + 'ABCD'[item.a] + '</b> · ' + esc(item.ex);
+      ex.innerHTML = '<b>الإجابة: ' + 'ABCD'[item.a] + '</b>' + (item.p ? ' · صفحة ' + ar(item.p) : '') + ' · ' + esc(item.ex);
       if(picked[i] === item.a){ right++; } else { wrongList.push(i); }
     });
     var pct = Math.round(right / Q.length * 100);
@@ -234,7 +234,7 @@ window.QUIZ = [{"w": 1, "q": "Travel catering is distinguished from all other fo
         h += '<button class="opt wrong" type="button" disabled><span class="k">✕</span><span>' + (picked[i] > -1 ? esc(item.o[picked[i]]) : 'متروك') + '</span></button>';
         h += '<button class="opt right" type="button" disabled><span class="k">✓</span><span>' + esc(item.o[item.a]) + '</span></button>';
         h += '</div>';
-        h += '<div class="ex"><b>ليه:</b> ' + esc(item.ex) + '</div>';
+        h += '<div class="ex"><b>ليه:</b> ' + esc(item.ex) + (item.p ? ' <b style="color:var(--accent)">· صفحة ' + ar(item.p) + '</b>' : '') + '</div>';
         h += '</div>';
       });
     }
