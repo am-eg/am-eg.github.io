@@ -1,0 +1,124 @@
+/* Satr design system — two modes, one set of tokens.
+   Light = Paper, dark = Aurora. The <html data-theme> attribute is set before
+   paint by themeEarly (in each page's head) and flipped by the round button
+   that theme.js adds beside the translate button. */
+
+html[data-theme="light"]{
+  --bg:#FAF6F0; --page:#FAF6F0;
+  --surface:#FFFFFF; --surface2:#F6EFE7;
+  --ink:#211D19; --ink2:#4A423B; --meta:#6E635A;
+  --accent:#A65C3B; --accent-soft:#F7E9E0;
+  --line:rgba(33,29,25,.09); --chip:#F1E7DD; --bar:rgba(250,246,240,.94);
+  --ok:#1F7A4D; --ok-soft:rgba(31,122,77,.12);
+  --bad:#B3402F; --bad-soft:rgba(179,64,47,.10);
+  --r-card:22px; --r-chip:13px; --btn-ink:#FFFFFF;
+  --sh:0 1px 2px rgba(33,29,25,.05),0 16px 34px -22px rgba(33,29,25,.45);
+  --glow:none;
+}
+html[data-theme="dark"]{
+  --bg:#150F2B; --page:#150F2B;
+  --surface:rgba(255,255,255,.075); --surface2:rgba(255,255,255,.055);
+  --ink:#F4F1FF; --ink2:#CFC7EA; --meta:#A79ECB;
+  --accent:#9A8CFF; --accent-soft:rgba(139,124,255,.22);
+  --line:rgba(255,255,255,.13); --chip:rgba(255,255,255,.09); --bar:rgba(21,15,43,.86);
+  --ok:#6FD3A1; --ok-soft:rgba(111,211,161,.16);
+  --bad:#F09A9A; --bad-soft:rgba(240,154,154,.14);
+  --r-card:24px; --r-chip:14px; --btn-ink:#120C26;
+  --sh:0 20px 40px -26px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.14);
+  --glow:radial-gradient(circle,rgba(139,124,255,.55),rgba(139,124,255,0) 66%);
+}
+
+/* page */
+html{background:var(--page)}
+body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] body{background:#150F2B;background-image:linear-gradient(180deg,#2B2058 0%,#1E1740 22%,#150F2B 52%,#191136 78%,#241A4A 100%)}
+html[data-theme="dark"] body::before{content:'';position:fixed;top:-240px;left:50%;transform:translateX(-50%);width:560px;height:560px;background:var(--glow);pointer-events:none;z-index:0}
+html[data-theme="dark"] .app{position:relative;z-index:1}
+
+/* top bar and footer */
+.bar{background:var(--bar);border-bottom:1px solid var(--line)}
+.bar a,.chev,.arw,.flabel svg{color:var(--meta);stroke:var(--meta)}
+.mark{color:var(--ink)}
+.bar .ttl,.ttl,.today{background:var(--chip);color:var(--ink2);box-shadow:none;border:1px solid var(--line)}
+.foot,.sech,.wkhead,.sec .head b,.row .ar{color:var(--meta)}
+.wkhead span{background:var(--accent-soft);color:var(--accent)}
+
+/* cards */
+.intro,.now,.subj,.lect,.all,.box,.q,.score,.rows{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);
+  box-shadow:var(--sh);background-image:none}
+html[data-theme="dark"] .intro,html[data-theme="dark"] .now,html[data-theme="dark"] .subj,
+html[data-theme="dark"] .lect,html[data-theme="dark"] .all,html[data-theme="dark"] .box,
+html[data-theme="dark"] .q,html[data-theme="dark"] .score,html[data-theme="dark"] .rows{
+  backdrop-filter:blur(16px)}
+.intro h1,.now h2,.shead b,.lect .tx b,.all b{color:var(--ink)}
+.intro .sub,.intro li,.now .when,.shead .d,.lect .tx span,.all span.s,.it .m,.figs .v,.tbl div{color:var(--ink2)}
+.intro li::before{background:var(--accent)}
+.now .lbl{background:var(--accent-soft);color:var(--accent)}
+.cd .u b{color:var(--ink)}
+.cd .u.d b{color:var(--accent)}
+.cd .u i,.cd .u.m i,.cd .u.s i{color:var(--meta)}
+
+/* subject rows and buttons */
+.subj.next{box-shadow:0 0 0 1.5px var(--accent),var(--sh)}
+.shead .chip{background:var(--accent)!important}
+.btn.open{background:var(--accent-soft);color:var(--accent)}
+.btn.dl{background:var(--chip);color:var(--ink2)}
+.fblock{border-top:1px solid var(--line)}
+.row+.row{box-shadow:inset 0 1px 0 var(--line)}
+.row:active{background:var(--accent-soft)}
+.rows{overflow:hidden}
+.ioshint{background:var(--surface2);box-shadow:inset 0 0 0 1px var(--line)}
+.ioshint button{color:var(--meta)}
+
+/* exams list */
+.lect .num{background:var(--accent-soft);color:var(--accent)}
+.lect .papers a,.all .papers a{background:var(--chip);color:var(--accent)}
+.lect .papers a span,.all .papers a span{color:var(--ink2)}
+.all .papers a b,.lect .papers a b{color:var(--accent)}
+
+/* rescue sheets */
+.box h3,.figs .k{color:var(--accent)}
+.step{background:var(--accent-soft);border:1px solid var(--line);color:var(--ink)}
+.tbl{background:var(--line)}
+.tbl div{background:var(--surface2);color:var(--ink2)}
+.tbl div.h{background:var(--chip);color:var(--accent)}
+.figs .row{border-bottom:1px solid var(--line)}
+.it{background:var(--surface2)}
+.it .t{color:var(--ink)}
+.it .ar{color:var(--ink)}
+.dl{background:var(--accent-soft);color:var(--accent)}
+
+/* exam page */
+.start,.fbtn{background:var(--accent);color:var(--btn-ink)}
+.fbtn:disabled{background:var(--surface2);color:var(--meta)}
+.q{background:var(--surface)}
+.qn,.qt{color:var(--ink)}
+.opt{background:var(--surface2);color:var(--ink2);border:1px solid transparent}
+.opt .k{background:var(--chip);color:var(--meta)}
+.opt.sel{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
+.opt.sel .k{background:var(--accent-soft);color:var(--accent)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.opt.right .k{background:var(--ok-soft);color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
+.opt.wrong .k{background:var(--bad-soft);color:var(--bad)}
+.ex{background:var(--surface2);color:var(--ink2)}
+.finish{background:var(--bar);box-shadow:0 -1px 0 var(--line)}
+.prog b{color:var(--ink)}
+
+/* the two round buttons */
+.langbtn,.themebtn{background:var(--chip)!important;color:var(--accent)!important;border:1px solid var(--line)!important;box-shadow:var(--sh)!important}
+.themebtn{position:fixed;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:60;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1}
+body.lang-bar .themebtn{bottom:calc(144px + env(safe-area-inset-bottom))}
+.themebtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* chip flow (rescue sheets): wrap centred so a second line reads as a row, not a stray chip */
+.flow{justify-content:center;gap:6px;row-gap:7px}
+.flow .step{border-radius:999px;padding:7px 11px}
+
+/* comprehensive-exam chips: five long English labels must wrap, not run off the card */
+@media (max-width:560px){
+  .all .papers{flex-wrap:wrap}
+  .all .papers a{flex:1 1 calc(33.33% - 6px);min-width:0}
+  .all .papers a b{white-space:normal;text-align:center;line-height:1.2}
+}

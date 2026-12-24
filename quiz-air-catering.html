@@ -78,6 +78,8 @@ html[data-lang="en"] .ar{display:none}
 .langbtn{position:fixed;right:14px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid rgba(143,178,247,.5);background:rgba(22,35,58,.95);color:var(--accent);font-family:inherit;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1;box-shadow:0 10px 24px -12px rgba(0,0,0,.95);backdrop-filter:blur(10px)}
 </style>
 <script id="langEarly">try{document.documentElement.setAttribute('data-lang',(localStorage.getItem('satr:lang')==='ar')?'ar':'en')}catch(e){document.documentElement.setAttribute('data-lang','en')}</script>
+<link rel="stylesheet" href="theme.css">
+<script id="themeEarly">(function(){var t="light";try{var v=localStorage.getItem("satr:theme");if(v==="light"||v==="dark"){t=v}else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){t="dark"}}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
 </head>
 <body>
 <div class="app">
@@ -326,5 +328,6 @@ window.QUIZ = [{"w": 1, "q": "Travel catering is distinguished from all other fo
 })();
 </script>
 <script data-goatcounter="https://lnutools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="theme.js" defer></script>
 </body>
 </html>

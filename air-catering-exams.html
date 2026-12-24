@@ -93,6 +93,8 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
 .all .papers a span{font-size:10px;font-weight:600;color:var(--ink2);white-space:nowrap}
 </style>
 <script id="langEarly">(function(){var l='ar';try{l=(localStorage.getItem('satr:lang')==='en')?'en':'ar'}catch(e){}var d=document.documentElement;d.setAttribute('data-lang',l);d.setAttribute('dir',l==='ar'?'rtl':'ltr')})()</script>
+<link rel="stylesheet" href="theme.css">
+<script id="themeEarly">(function(){var t="light";try{var v=localStorage.getItem("satr:theme");if(v==="light"||v==="dark"){t=v}else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){t="dark"}}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
 </head>
 <body>
 <div class="app">
@@ -178,5 +180,6 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
 </div>
 <script>window.SATR_LANG={page:"ar"};</script>
 <script src="lang.js" defer></script>
+<script src="theme.js" defer></script>
 </body>
 </html>
