@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>شيت الإنقاذ ٧ — تخطيط المنيو | سطر</title>
+<meta name="theme-color" content="#0b1526">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://satr-eg.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1526;--surface:#122036;--surface2:#17273f;--ink:#e9eef8;--ink2:#a9b8ce;--meta:#8b9ab2;
+--accent:#8fb2f7;--accent-soft:rgba(143,178,247,.16);--ok:#7ad3a6;
+--sh:inset 0 1px 0 rgba(200,218,242,.07),0 14px 34px -20px rgba(3,8,20,.85);--r:16px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:440px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 20px 12px;background:rgba(11,21,38,.88);backdrop-filter:blur(14px)}
+.bar a{color:var(--meta);text-decoration:none;font-size:18px;line-height:1}
+.mark{font-size:15px;font-weight:800;line-height:1}
+.bar .ttl{margin-inline-start:auto;font-size:11.5px;font-weight:600;color:var(--ink2);background:#16233a;border-radius:999px;padding:7px 12px;box-shadow:inset 0 1px 0 rgba(200,218,242,.075)}
+.pad{padding:0 20px}
+.intro{background:var(--surface);border-radius:20px;padding:20px;box-shadow:var(--sh);margin-top:8px}
+.intro h1{font-size:18px;font-weight:800;line-height:1.6}
+.intro .sub{font-size:12.5px;font-weight:600;color:var(--ink2);margin-top:4px}
+.intro ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.intro li{font-size:12.5px;font-weight:600;color:var(--ink2);padding-inline-start:16px;position:relative;line-height:1.8}
+.intro li::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.dl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:16px;border:0;border-radius:13px;background:var(--accent-soft);color:var(--accent);font-family:inherit;font-size:13px;font-weight:800;text-decoration:none}
+.dl svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sech{margin:22px 4px 10px;font-size:12px;font-weight:700;color:#8794ab;display:flex;align-items:center;gap:8px}
+.sech span{font-size:10px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:7px;padding:2px 8px;line-height:1.6}
+.it{background:var(--surface);border-radius:14px;padding:12px 14px;box-shadow:var(--sh);margin-bottom:8px;background-image:linear-gradient(180deg,rgba(200,218,242,.055),rgba(200,218,242,0))}
+.it .en{font-size:13px;font-weight:600;line-height:1.7;color:#dbe4f3;direction:ltr;text-align:left}
+.it .ar{font-size:12.5px;font-weight:600;line-height:1.85;color:#9fb0c9;margin-top:6px;padding-top:6px;border-top:1px solid rgba(200,218,242,.07)}
+.lect{display:block;background:var(--surface);border-radius:16px;padding:15px;box-shadow:var(--sh);margin-bottom:10px;text-decoration:none;color:inherit;background-image:linear-gradient(180deg,rgba(200,218,242,.055),rgba(200,218,242,0))}
+.lect .head{display:flex;align-items:center;gap:12px}
+.lect .num{flex:none;width:34px;height:34px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:13px;font-weight:800}
+.lect b{font-size:14px;font-weight:800;line-height:1.6;display:block}
+.lect .meta{font-size:11px;font-weight:600;color:var(--meta);margin-top:2px}
+.lect .go{margin-inline-start:auto;color:var(--accent);font-size:16px;font-weight:800}
+.foot{margin:26px 0 8px;text-align:center;font-size:11px;font-weight:600;color:#5d6b83}
+@media(min-width:680px){.app{max-width:620px}}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{display:block;background:#0b1526}
+ .app{max-width:none;width:100%;padding:0}
+ .bar,.dl,.foot{display:none}
+ .intro{margin-top:0;break-inside:avoid}
+ .it{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+ .sech{margin-top:16px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="bar">
+    <a href="rescue-sheets.html" aria-label="رجوع">&#8249;</a>
+    <span class="mark">سطر</span>
+    <span class="ttl">شيتات الإنقاذ</span>
+  </div>
+  <div class="pad">
+    <div class="intro">
+      <h1>شيت الإنقاذ ٧ — تخطيط المنيو</h1>
+      <div class="sub">المحاضرة ٧ من ١٠ · صفحات ١٠١–١١٩ · ٤٢ نقطة · إنجليزي وعربي</div>
+      <a class="dl" href="files/rescue-07.pdf" download="rescue-07.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg> نزّل الشيت PDF</a>
+    </div>
+    <div class="sech">تعريف المنيو وأدواته <span>٩</span></div>
+    <div class="it"><div class="en">Menu planning is the systematic process of deciding what dishes an operation will offer, to whom, in what combination, at what cost, and over what period — then specifying them precisely enough to be produced identically every time.</div><div class="ar">تخطيط المنيو هو العملية المنظمة لتحديد الأطباق اللي المكان هيقدمها، ولمين، وبأي تجميع، وبأي تكلفة، وعلى أي فترة — وبعدين توصيفها بدقة تكفي إنها تتعمل زي بعضها كل مرة.</div></div>
+    <div class="it"><div class="en">Four decisions hide in that sentence: what (the dishes), to whom (the segment), in what combination (the meal, not the item), over what period (the cycle).</div><div class="ar">فيه أربع قرارات في الجملة: إيه (الأطباق)، ولمين (الشريحة)، وبأي تجميع (الوجبة مش الصنف)، وعلى أي فترة (الدورة).</div></div>
+    <div class="it"><div class="en">The menu is not a list: it is the operating plan of the business. It decides what you buy, who you employ, what equipment you need, what you can charge and what you will throw away.</div><div class="ar">المنيو مش قائمة: هو خطة تشغيل البيزنس. بيحدد بتشتري إيه، وتوظف مين، وتحتاج معدات إيه، وتقدر تحاسب بكام، وترمي إيه.</div></div>
+    <div class="it"><div class="en">In flight catering the menu carries one extra burden: it is written months before the meal is eaten, for a passenger nobody has met, finished by someone who is not a cook, in a place the planner has never cooked in.</div><div class="ar">في التموين الجوي المنيو عليه حمل زيادة: بيتكتب شهور قبل الأكل، لراكب محدش شافه، وبيخلصه حد مش طباخ، في مكان المخطط ما طبخش فيه.</div></div>
+    <div class="it"><div class="en">Menu cycle: the repeat period — long-haul 4 to 6 weeks; short-haul often longer because passengers repeat less.</div><div class="ar">دورة المنيو: فترة التكرار — الطويل ٤ لـ٦ أسابيع؛ والقصير غالباً أطول لأن الركاب بيتكرروا أقل.</div></div>
+    <div class="it"><div class="en">Route band: a grouping of flights by sector length so one menu can serve many flights — under 2 hours, 2–4, 4–8, over 8.</div><div class="ar">نطاق الخط: تجميع الرحلات بطول القطاع عشان منيو واحد يخدم رحلات كتير — أقل من ساعتين، ٢–٤، ٤–٨، فوق ٨.</div></div>
+    <div class="it"><div class="en">Meal occasion: which meal the service represents, set by local departure time, not the passenger's body clock.</div><div class="ar">مناسبة الأكل: الخدمة بتمثل أنهي وجبة، وبتتحدد بوقت القيام المحلي مش بساعة جسم الراكب.</div></div>
+    <div class="it"><div class="en">Outbound / inbound: the two directions of a rotation, usually catered by different units, so the menus differ.</div><div class="ar">الذهاب والعودة: اتجاهي الروتيشن، وغالباً بيتمونوا من وحدات مختلفة فالمنيوهات بتختلف.</div></div>
+    <div class="it"><div class="en">Menu specification: the controlled document defining one menu for one cabin, band and cycle; the catering specification is built from it.</div><div class="ar">مواصفة المنيو: المستند المتحكم فيه اللي بيحدد منيو واحد لكابينة ونطاق ودورة؛ ومواصفة التموين بتتبني منها.</div></div>
+    <div class="sech">اعتبارات تطوير المنيو <span>٧</span></div>
+    <div class="it"><div class="en">Passenger demographics: meals reflect local tastes, comfort preferences and dietary routines of the age range or culture carried.</div><div class="ar">ديموغرافيا الركاب: الوجبات بتعكس الأذواق المحلية وتفضيلات الراحة والروتين الغذائي للفئة العمرية أو الثقافة على الطيارة.</div></div>
+    <div class="it"><div class="en">Cultural sensitivities: halal, kosher or allergen-free meals may be required on certain routes, so extra planning and separate preparation areas become essential.</div><div class="ar">الحساسيات الثقافية: حلال أو كوشر أو خالي من مسببات الحساسية ممكن يكون مطلوب على خطوط معينة، فالتخطيط الزيادة ومناطق تحضير منفصلة بتبقى ضرورية.</div></div>
+    <div class="it"><div class="en">Logistical feasibility: each dish must survive transport and reheating with texture and flavour intact — packaging innovation and stable recipes.</div><div class="ar">الجدوى اللوجيستية: كل طبق لازم يستحمل النقل وإعادة التسخين ويحافظ على القوام والطعم — تطوير تغليف ووصفات ثابتة.</div></div>
+    <div class="it"><div class="en">Limited kitchen space: galleys are restricted, so items with simplified cooking or plating steps suit better.</div><div class="ar">مساحة المطبخ المحدودة: الجالي ضيق، فالأصناف اللي خطوات طبخها أو تقديمها أبسط أنسب.</div></div>
+    <div class="it"><div class="en">Cost management: bulk purchasing, supplier contracts and strategic ingredient selection prevent overspending and protect margins.</div><div class="ar">إدارة التكلفة: الشراء بالجملة وعقود الموردين واختيار المكونات بذكاء بيمنع الإسراف ويحمي الهامش.</div></div>
+    <div class="it"><div class="en">Presentation factors: attractive plating adds premium feel and makes up for the limits of in-flight dining.</div><div class="ar">عوامل التقديم: التقديم الحلو بيضيف إحساس فاخر وبيكمّل قيود الأكل على الطيارة.</div></div>
+    <div class="it"><div class="en">Supplier collaboration: clear communication with catering partners supports timely delivery, quality control and consistent ingredient availability.</div><div class="ar">التعاون مع الموردين: تواصل واضح مع شركاء التموين بيدعم التسليم في الوقت وضبط الجودة وتوفر المكونات.</div></div>
+    <div class="sech">هندسة الطبق: القرارات الستة <span>٦</span></div>
+    <div class="it"><div class="en">1. Choose the cooking method for the reheat, not the plate: braise, poach, stew and steam tolerate a second heating; grill and fry do not.</div><div class="ar">١. اختار طريقة الطهي على أساس التسخين مش التقديم: التسبيك والسلق على نار هادية والطبيخ بالبخار بيستحملوا تسخين تاني؛ الشوي والقلي لأ.</div></div>
+    <div class="it"><div class="en">2. Undercook deliberately: starches and vegetables are taken off short at production because the reheat will finish them — pasta al dente in the kitchen is mush in the galley.</div><div class="ar">٢. سيب الأكل مش مستوي بالكامل بقصد: النشويات والخضار بتتشال بدري لأن التسخين بيكمّلها — المكرونة al dente في المطبخ تبقى مهلبية في الجالي.</div></div>
+    <div class="it"><div class="en">3. Build in moisture: sauce is not decoration, it is thermal protection — it carries heat evenly and stops the surface drying during the oven cycle.</div><div class="ar">٣. حط رطوبة: الصوص مش زينة، هو حماية حرارية — بيوصّل الحرارة بالتساوي وبيمنع السطح ينشف في دورة الفرن.</div></div>
+    <div class="it"><div class="en">4. Season up, and acidify down: more salt, sugar, herbs and spice than the ground version; less vinegar, citrus and sharpness.</div><div class="ar">٤. زوّد التتبيل وقلل الحمضية: ملح وسكر وأعشاب وتوابل أكتر من نسخة الأرض؛ وخل وحمضيات وحدّة أقل.</div></div>
+    <div class="it"><div class="en">5. Recruit umami: tomato, mushroom, aged cheese, cured meat, soy, fermented pastes — they hold their signal when salt and sweet fade.</div><div class="ar">٥. استخدم الأومامي: طماطم ومشروم وجبنة معتقة ولحوم معالجة وصويا ومعجنات مخمرة — بتحافظ على طعمها لما الملح والحلاوة يخفّوا.</div></div>
+    <div class="it"><div class="en">6. Protect one texture deliberately: if everything is soft the dish reads as baby food — add one component that stays firm, a cold garnish, a seed, a pickle served separately.</div><div class="ar">٦. احمي قوام واحد بقصد: لو كله طري الطبق يبقى زي أكل أطفال — ضيف حاجة تفضل متماسكة: جارنيش بارد، بذور، أو مخلل لوحده.</div></div>
+    <div class="sech">أمثلة وحقائق <span>٤</span></div>
+    <div class="it"><div class="en">Lufthansa serves around 700,000 litres of tomato juice on board every year — a drink people almost never order anywhere else.</div><div class="ar">لوفتهانزا بتقدم حوالي ٧٠٠ ألف لتر عصير طماطم على الطيارة كل سنة — مشروب الناس تقريباً ما بتطلبهوش في أي مكان تاني.</div></div>
+    <div class="it"><div class="en">Two mechanisms explain it: pressure suppresses the aromas behind the earthy note more than the fruity ones, and noise enhances umami — and tomato is one of the most umami-rich things in the trolley.</div><div class="ar">سببين: الضغط بيكتم روائح النوتة الترابية أكتر من الفاكهية، والضجيج بيقوّي الأومامي — والطماطم من أكتر حاجات الترولي أومامي.</div></div>
+    <div class="it"><div class="en">The menu cycle constraint is not the caterer — it is the frequent flyer, who must not meet the same dish twice.</div><div class="ar">قيد دورة المنيو مش الكاترر — هو المسافر الدايم اللي ما يصحش يقابل نفس الطبق مرتين.</div></div>
+    <div class="it"><div class="en">Each cabin gets its own build: economy is a tray-set; premium cabins are plated on board from separate components.</div><div class="ar">كل كابينة ليها تكوينها: الاقتصادية tray-set، والدرجات الفاخرة بتتقدّم على الطيارة من مكونات منفصلة.</div></div>
+    <div class="sech">رمضان والوجبات الخاصة <span>١١</span></div>
+    <div class="it"><div class="en">Ramadan is the clearest example of culture reshaping an operation rather than adding an option to it: for a month the service pattern itself changes.</div><div class="ar">رمضان أوضح مثال على إن الثقافة بتعيد تشكيل التشغيل مش بتضيف أوبشن: لمدة شهر نمط الخدمة نفسه بيتغير.</div></div>
+    <div class="it"><div class="en">Iftar breaks the fast at sunset; suhoor is taken before dawn. Both are tied to solar time, not to the schedule.</div><div class="ar">الإفطار بيفطر عند المغرب، والسحور قبل الفجر. والاتنين مرتبطين بالوقت الشمسي مش بالجدول.</div></div>
+    <div class="it"><div class="en">Sunset moves: a flight departing before sunset and landing after it must carry iftar and serve it at sunset at the aircraft's position, which the crew calculates — not the departure or arrival city's sunset.</div><div class="ar">المغرب بيتحرك: رحلة تقوم قبل المغرب وتوصل بعده لازم تشيل إفطار وتقدمه وقت مغرب مكان الطيارة اللي الطاقم بيحسبه — مش مغرب مدينة القيام ولا الوصول.</div></div>
+    <div class="it"><div class="en">The fast is customarily broken with dates and water or laban before the meal; carriers serving Muslim markets uplift dates as a distinct item, not as part of the tray.</div><div class="ar">السُنة الفطر على تمر ومية أو لبن قبل الوجبة؛ والشركات اللي بتخدم أسواق مسلمة بتحمّل التمر كصنف منفصل مش جزء من الصينية.</div></div>
+    <div class="it"><div class="en">Demand shifts, it does not fall: fasting passengers decline the daytime service and take a full meal after sunset. Load less and you run out; load the same and you throw away a daytime service and are short at iftar.</div><div class="ar">الطلب بيتزحزح مش بيقل: الصايمين بيرفضوا خدمة النهار وياخدوا وجبة كاملة بعد المغرب. تحمّل أقل تخلص؛ تحمّل زي ما هو ترمي خدمة نهار وتنقص في الإفطار.</div></div>
+    <div class="it"><div class="en">And not everyone aboard is fasting: the standard service still runs. Ramadan adds a second pattern; it does not replace the first.</div><div class="ar">ومش كل اللي على الطيارة صايمين: الخدمة العادية شغالة. رمضان بيضيف نمط تاني، مش بيلغي الأول.</div></div>
+    <div class="it"><div class="en">Special meal: a meal produced to a defined standard for a passenger whose religious, medical, dietary or age-related needs the standard menu does not meet.</div><div class="ar">الوجبة الخاصة: وجبة بتتعمل لمعيار محدد لراكب احتياجاته الدينية أو الطبية أو الغذائية أو العمرية مش موجودة في المنيو العادي.</div></div>
+    <div class="it"><div class="en">The industry runs on a shared four-letter IATA code system — the code is the contract: it means the same to the reservation system, the airline, the caterer, the loading team and the crew.</div><div class="ar">الصناعة ماشية على نظام أكواد من أربع حروف تحت اتفاقية إياتا — الكود هو العقد: معناه واحد لنظام الحجز والشركة والكاترر وفريق التحميل والطاقم.</div></div>
+    <div class="it"><div class="en">Religious: MOML Muslim. Dietary and lifestyle: VGML vegetarian (vegan). Medical: DBML diabetic, GFML gluten-free, LSML low salt, LFML low fat, NLML non-lactose. Age: BBML baby, CHML child.</div><div class="ar">ديني: MOML مسلم. غذائي ونمط حياة: VGML نباتي. طبي: DBML سكري، GFML خالي من الجلوتين، LSML قليل الملح، LFML قليل الدهن، NLML خالي اللاكتوز. عمري: BBML رضيع، CHML طفل.</div></div>
+    <div class="it"><div class="en">Codes are not universal in content: VGML on one airline is not identical to VGML on another; only the category is standard, so a caterer works to the airline's specification, not the code alone.</div><div class="ar">الأكواد مش موحدة في المحتوى: VGML عند شركة مش زيها عند تانية؛ الفئة بس هي القياسية، فالكاترر بيشتغل على مواصفة الشركة مش على الكود لوحده.</div></div>
+    <div class="it"><div class="en">Most carriers close special-meal ordering around 24 hours before departure, because the code must reach the caterer in time to be produced separately.</div><div class="ar">معظم الشركات بتقفل طلب الوجبات الخاصة حوالي ٢٤ ساعة قبل القيام، لأن الكود لازم يوصل الكاترر في وقت يسمح بإنتاجه لوحده.</div></div>
+    <div class="sech">الحساسية والملصق <span>٥</span></div>
+    <div class="it"><div class="en">An allergen is a substance that provokes an immune reaction in a susceptible person; unlike a preference, the dose can be tiny and the outcome can be fatal.</div><div class="ar">مسبب الحساسية مادة بتثير رد فعل مناعي عند الشخص الحساس؛ ومش زي التفضيل، الجرعة ممكن تكون ضئيلة والنتيجة قاتلة.</div></div>
+    <div class="it"><div class="en">EU Regulation 1169/2011 Annex II lists fourteen that must always be declared: cereals with gluten, crustaceans, eggs, fish, peanuts, soybeans, milk, nuts, celery, mustard, sesame, sulphur dioxide/sulphites above 10 mg/kg, lupin, molluscs.</div><div class="ar">لائحة الاتحاد الأوروبي ١١٦٩/٢٠١١ الملحق II بتذكر ١٤ لازم يتعلنوا: حبوب فيها جلوتين، قشريات، بيض، سمك، فول سوداني، صويا، لبن، مكسرات، كرفس، خردل، سمسم، ثاني أكسيد الكبريت/كبريتيت فوق ١٠ مجم/كجم، ترمس، رخويات.</div></div>
+    <div class="it"><div class="en">The cabin makes allergy management harder than anywhere else: no hospital, limited medical support, the passenger cannot leave, and diversion costs are enormous.</div><div class="ar">الكابينة بتصعّب إدارة الحساسية أكتر من أي مكان: مفيش مستشفى، ودعم طبي محدود، والراكب ما يقدرش ينزل، وتكلفة الهبوط الاضطراري ضخمة.</div></div>
+    <div class="it"><div class="en">One small label carries three compliance systems: the halal and kosher marks (two certification bodies that audited ingredients, process and segregation), the ingredient declaration for the fourteen allergens, and the storage and shelf-life instruction.</div><div class="ar">ملصق صغير فيه تلات أنظمة التزام: علامة الحلال والكوشر (جهتين اعتماد دققوا على المكونات والعملية والفصل)، وقائمة المكونات للـ١٤ مسبب، وتعليمات التخزين والصلاحية.</div></div>
+    <div class="it"><div class="en">A label is where the supply chain, the food safety system, religious certification and the allergen regime all become visible to the person eating — which is why a wrong label is not a printing error but a failure of all those systems at once.</div><div class="ar">الملصق هو النقطة اللي بيظهر فيها للمستهلك سلسلة الإمداد ونظام سلامة الغذاء والاعتماد الديني ونظام الحساسية — وعشان كده الملصق الغلط مش خطأ طباعة، ده فشل كل الأنظمة دي مرة واحدة.</div></div>
+  </div>
+  <div class="foot">سطر · التموين الجوي · شيتات الإنقاذ</div>
+</div>
+</body>
+</html>
