@@ -158,6 +158,10 @@ window.QUIZ = [{"w": 1, "q": "Travel catering is distinguished from all other fo
     if(lisb.length>2 && lisb[2].parentNode) lisb[2].parentNode.removeChild(lisb[2]);
   }
 
+  var KEY = 'satr:quiz:' + (W ? ('w' + W + 'e' + E) : ('c' + C));
+  function loadAttempt(){ try{ var raw = localStorage.getItem(KEY); if(!raw) return null; var o = JSON.parse(raw); if(!o || !o.p || !Array.isArray(o.p) || o.p.length !== Q.length) return null; return o; }catch(e){ return null; } }
+  function saveAttempt(){ try{ localStorage.setItem(KEY, JSON.stringify({ p: picked, t: Date.now() })); }catch(e){} }
+  function clearAttempt(){ try{ localStorage.removeItem(KEY); }catch(e){} }
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
@@ -212,7 +216,7 @@ window.QUIZ = [{"w": 1, "q": "Travel catering is distinguished from all other fo
       });
       var ex = document.getElementById('ex' + i);
       ex.hidden = false;
-      ex.innerHTML = '<b>الإجابة: ' + 'ABCD'[item.a] + '</b>' + (item.p ? ' · صفحة ' + ar(item.p) : '') + ' · ' + esc(item.ex);
+      ex.innerHTML = '<b>الإجابة: ' + 'ABCD'[item.a] + '</b> · ' + esc(item.ex);
       if(picked[i] === item.a){ right++; } else { wrongList.push(i); }
     });
     var pct = Math.round(right / Q.length * 100);
@@ -221,36 +225,44 @@ window.QUIZ = [{"w": 1, "q": "Travel catering is distinguished from all other fo
     h += '<div class="score"><div class="pct" dir="ltr">' + ar(pct) + '%</div><div class="of">' + ar(right) + ' صح من ' + ar(Q.length) + '</div>';
     h += '<div class="msg">' + msg + '</div>';
     h += '<div class="row2"><div><b style="color:var(--ok)">' + ar(right) + '</b><span>صح</span></div><div><b style="color:var(--bad)">' + ar(wrongList.length) + '</b><span>غلط</span></div><div><b>' + ar(Q.length - answered()) + '</b><span>متروك</span></div></div>';
-    h += '<button class="start" id="againBtn" type="button">امتحان جديد</button></div>';
-    h += '<div class="sech">راجع الأخطاء</div>';
-    if(!wrongList.length){
-      h += '<div class="intro"><div class="sub">مفيش أخطاء. كل الإجابات صح.</div></div>';
-    } else {
-      wrongList.forEach(function(i){
-        var item = Q[i];
-        h += '<div class="q"><div class="qn">سؤال ' + ar(i + 1) + ' · محاضرة ' + ar(item.w) + '</div>';
-        h += '<div class="qt">' + esc(item.q) + '</div>';
-        h += '<div class="opts">';
-        h += '<button class="opt wrong" type="button" disabled><span class="k">✕</span><span>' + (picked[i] > -1 ? esc(item.o[picked[i]]) : 'متروك') + '</span></button>';
+    h += '<div class="of" style="opacity:.72;font-size:12px">محاولتك الأخيرة محفوظة على جهازك</div>';
+    h += '<button class="start" id="againBtn" type="button" data-again="1">امتحان جديد</button></div>';
+    h += '<div class="sech">كل الأسئلة · ' + ar(Q.length) + '</div>';
+    Q.forEach(function(item, i){
+      var mine = picked[i], ok = mine === item.a;
+      h += '<div class="q"><div class="qn">سؤال ' + ar(i + 1) + ' · محاضرة ' + ar(item.w) + '</div>';
+      h += '<div class="qt">' + esc(item.q) + '</div>';
+      h += '<div class="opts">';
+      if(mine > -1){
+        h += '<button class="opt ' + (ok ? 'right' : 'wrong') + '" type="button" disabled><span class="k">' + (ok ? '✓' : '✕') + '</span><span>' + esc(item.o[mine]) + '</span></button>';
+      } else {
+        h += '<button class="opt wrong" type="button" disabled><span class="k">✕</span><span>متروك</span></button>';
+      }
+      if(!ok){
         h += '<button class="opt right" type="button" disabled><span class="k">✓</span><span>' + esc(item.o[item.a]) + '</span></button>';
-        h += '</div>';
-        h += '<div class="ex"><b>ليه:</b> ' + esc(item.ex) + (item.p ? ' <b style="color:var(--accent)">· صفحة ' + ar(item.p) + '</b>' : '') + '</div>';
-        h += '</div>';
-      });
-    }
+      }
+      h += '</div>';
+      h += '<div class="ex"><b>الإجابة: ' + 'ABCD'[item.a] + '</b>' + (item.p ? ' · <b style="color:var(--accent)">صفحة ' + ar(item.p) + '</b>' : '') + ' · ' + esc(item.ex) + '</div>';
+      h += '</div>';
+    });
+    h += '<button class="start" type="button" data-again="1" style="margin-top:14px">امتحان جديد</button>';
     resWrap.innerHTML = h;
     resWrap.hidden = false;
     finishBar.hidden = true;
-    document.getElementById('againBtn').addEventListener('click', function(){
-      picked = new Array(Q.length).fill(-1);
-      graded = false;
-      resWrap.hidden = true;
-      quizWrap.hidden = false;
-      render();
-      updateProg();
-      finishBar.hidden = false;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    Array.prototype.forEach.call(resWrap.querySelectorAll('[data-again]'), function(b){
+      b.addEventListener('click', function(){
+        clearAttempt();
+        picked = new Array(Q.length).fill(-1);
+        graded = false;
+        resWrap.hidden = true;
+        quizWrap.hidden = false;
+        render();
+        updateProg();
+        finishBar.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     });
+    saveAttempt();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -278,6 +290,14 @@ window.QUIZ = [{"w": 1, "q": "Travel catering is distinguished from all other fo
   });
 
   pnum.textContent = ar(0);
+  var savedAttempt = loadAttempt();
+  if(savedAttempt){
+    picked = savedAttempt.p.slice();
+    intro.hidden = true;
+    quizWrap.hidden = false;
+    render();
+    grade();
+  }
 })();
 </script>
 <script data-goatcounter="https://lnutools.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
