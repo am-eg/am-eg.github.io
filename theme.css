@@ -162,3 +162,29 @@ body[data-mode="quick"] .box > h3{font-size:11px;margin-bottom:5px;line-height:1
 body[data-mode="quick"] .box > .lead{font-size:15px;line-height:1.5;margin-top:0}
 body[data-mode="full"] .box{margin-top:16px}
 @media print{body[data-mode="quick"] .box > .bl,body[data-mode="quick"] .box > .ex,body[data-mode="quick"] .box > .xa,body[data-mode="quick"] .box > details.more{display:block}.modebar{display:none}}
+
+/* sheet shape v2: map, numbered ideas, confusions block, self-test */
+.map{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px}
+.map .mstep{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:800;line-height:1.2}
+.map .marw{color:var(--meta);font-size:12px;font-weight:800;line-height:1}
+.box > h3{display:flex;align-items:baseline;gap:7px}
+.box > h3 .num{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;border-radius:7px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:800;line-height:1}
+.conf,.test{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh);padding:16px;margin-top:16px}
+.conf h2,.test h2{font-size:13px;font-weight:800;color:var(--accent);margin-bottom:11px}
+.conf ul{list-style:none;display:grid;gap:10px;padding:0;margin:0}
+.conf li{position:relative;padding-inline-start:15px;font-size:13px;font-weight:600;line-height:1.6;color:var(--ink2)}
+.conf li::before{content:'';position:absolute;inset-inline-start:1px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.test > ol{padding-inline-start:20px;display:grid;gap:10px;margin:0}
+.test > ol > li{font-size:13.5px;font-weight:700;line-height:1.6;color:var(--ink)}
+.test details{margin-top:13px;border-top:1px solid var(--line);padding-top:11px}
+.test summary{list-style:none;cursor:pointer;font-size:12px;font-weight:800;color:var(--accent)}
+.test summary::-webkit-details-marker{display:none}
+.test details ol{padding-inline-start:20px;display:grid;gap:9px;margin-top:9px}
+.test details li{font-size:12.5px;font-weight:600;line-height:1.65;color:var(--ink2)}
+.box > details.why{margin-top:11px;border-top:1px solid var(--line);padding-top:10px}
+.box > details.why summary{list-style:none;cursor:pointer;font-size:11.5px;font-weight:800;color:var(--meta)}
+.box > details.why p{font-size:13px;font-weight:600;line-height:1.7;color:var(--ink2);margin-top:8px}
+body[data-mode="quick"] .box > .bl,
+body[data-mode="quick"] .box > .ex,
+body[data-mode="quick"] .box > details.why{display:none}
+body[data-mode="quick"] .box > .xa{display:block;margin-top:10px}
