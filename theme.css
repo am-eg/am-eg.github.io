@@ -216,3 +216,4 @@ body[data-mode="quick"] .box > .xa{display:block;margin-top:10px}
 .examcard p{font-size:12.5px;font-weight:600;line-height:1.65;color:var(--ink2)}
 .examcard .papers{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .examcard .papers a{flex:1 1 auto;min-width:96px;text-align:center;background:var(--accent);color:var(--btn-ink);border-radius:11px;padding:10px 8px;font-size:12.5px;font-weight:800;text-decoration:none}
+@media (max-width:430px){.map .mstep{font-size:10px;padding:4px 7px}}
