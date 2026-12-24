@@ -78,7 +78,11 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
 .lect .tx{flex:1;min-width:0}
 .lect .tx b{display:block;font-size:13.5px;font-weight:700;line-height:1.5}
 .lect .tx span{display:block;font-size:11.5px;font-weight:600;color:var(--meta);margin-top:3px}
-.lect .go{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:7px 11px}
+.lect .head{display:flex;align-items:center;gap:12px}
+.lect .papers{display:flex;gap:7px;margin-top:11px}
+.lect .papers a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;background:var(--accent-soft);color:var(--accent);border-radius:11px;padding:8px 4px}
+.lect .papers a b{font-size:11.5px;font-weight:800;white-space:nowrap}
+.lect .papers a span{font-size:10.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
 .all{display:block;text-decoration:none;background:var(--surface);border:1px solid rgba(143,178,247,.32);border-radius:18px;padding:16px;margin-top:16px;box-shadow:var(--sh)}
 .all b{display:block;font-size:14.5px;font-weight:800}
 .all span.s{display:block;font-size:11.5px;font-weight:600;color:var(--meta);margin-top:4px}
@@ -96,9 +100,9 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
   <div class="pad">
     <div class="intro">
       <h1>امتحانات التموين الجوي</h1>
-      <div class="sub">١٠ محاضرات · كل محاضرة امتحانها لوحدها</div>
+      <div class="sub">١٠ محاضرات · ٢٨ امتحان · كل محاضرة امتحاناتها</div>
       <ul>
-        <li>خلّصت محاضرة؟ افتح امتحانها على طول تشوف فهمك.</li>
+        <li>خلّصت جزء من المحاضرة؟ افتح امتحان من امتحاناتها على طول.</li>
         <li>الأسئلة بالإنجليزي زي الامتحان، والشرح بالعربي تحت الإجابة.</li>
         <li>التصحيح فوري ودرجتك بتظهر آخر الامتحان.</li>
       </ul>
@@ -110,58 +114,58 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
       <span class="btn2">ابدأ الامتحان الشامل</span>
     </a>
 
-    <div class="wkhead">امتحان كل محاضرة<span>١٠ امتحانات</span></div>
+    <div class="wkhead">امتحانات كل محاضرة<span>٢٨ امتحان</span></div>
     <div class="lects">
-      <a class="lect" href="quiz-air-catering.html?w=1">
-        <span class="num">١</span>
-        <span class="tx"><b>المقدمة والمنتج الجوي</b><span>صفحات ١–١٥ · ٢٣ سؤال</span></span>
-        <span class="go">ابدأ</span>
-      </a>
-      <a class="lect" href="quiz-air-catering.html?w=2">
-        <span class="num">٢</span>
-        <span class="tx"><b>أصحاب المصلحة</b><span>صفحات ١٦–٣٠ · ٢٣ سؤال</span></span>
-        <span class="go">ابدأ</span>
-      </a>
-      <a class="lect" href="quiz-air-catering.html?w=3">
-        <span class="num">٣</span>
-        <span class="tx"><b>الأدوار والميزة التنافسية</b><span>صفحات ٣١–٥٣ · ٢٥ سؤال</span></span>
-        <span class="go">ابدأ</span>
-      </a>
-      <a class="lect" href="quiz-air-catering.html?w=4">
-        <span class="num">٤</span>
-        <span class="tx"><b>نظام التموين الجوي</b><span>صفحات ٥٤–٧١ · ٢٦ سؤال</span></span>
-        <span class="go">ابدأ</span>
-      </a>
-      <a class="lect" href="quiz-air-catering.html?w=5">
-        <span class="num">٥</span>
-        <span class="tx"><b>مواصفات التموين والورشة</b><span>صفحات ٧٢–٨٢ · ٢٥ سؤال</span></span>
-        <span class="go">ابدأ</span>
-      </a>
-      <a class="lect" href="quiz-air-catering.html?w=6">
-        <span class="num">٦</span>
-        <span class="tx"><b>عمليات الجالي</b><span>صفحات ٨٣–١٠٠ · ٢٦ سؤال</span></span>
-        <span class="go">ابدأ</span>
-      </a>
-      <a class="lect" href="quiz-air-catering.html?w=7">
-        <span class="num">٧</span>
-        <span class="tx"><b>تخطيط المنيو</b><span>صفحات ١٠١–١١٩ · ٢٦ سؤال</span></span>
-        <span class="go">ابدأ</span>
-      </a>
-      <a class="lect" href="quiz-air-catering.html?w=8">
-        <span class="num">٨</span>
-        <span class="tx"><b>سلامة الغذاء</b><span>صفحات ١٢٠–١٣٥ · ٢٥ سؤال</span></span>
-        <span class="go">ابدأ</span>
-      </a>
-      <a class="lect" href="quiz-air-catering.html?w=9">
-        <span class="num">٩</span>
-        <span class="tx"><b>سلاسل الإمداد واللوجستيات</b><span>صفحات ١٣٦–١٥٠ · ٢٥ سؤال</span></span>
-        <span class="go">ابدأ</span>
-      </a>
-      <a class="lect" href="quiz-air-catering.html?w=10">
-        <span class="num">١٠</span>
-        <span class="tx"><b>التكلفة والهدر</b><span>صفحات ١٥١–١٦٧ · ٢٤ سؤال</span></span>
-        <span class="go">ابدأ</span>
-      </a>
+      <div class="lect">
+        <div class="head"><span class="num">١</span>
+        <span class="tx"><b>المقدمة والمنتج الجوي</b><span>صفحات ١–١٥ · ٢٣ سؤال في ٣ امتحانات</span></span></div>
+        <div class="papers"><a href="quiz-air-catering.html?w=1&amp;e=1"><b>امتحان ١</b><span>٨ أسئلة</span></a><a href="quiz-air-catering.html?w=1&amp;e=2"><b>امتحان ٢</b><span>٨ أسئلة</span></a><a href="quiz-air-catering.html?w=1&amp;e=3"><b>امتحان ٣</b><span>٧ أسئلة</span></a></div>
+      </div>
+      <div class="lect">
+        <div class="head"><span class="num">٢</span>
+        <span class="tx"><b>أصحاب المصلحة</b><span>صفحات ١٦–٣٠ · ٢٣ سؤال في ٣ امتحانات</span></span></div>
+        <div class="papers"><a href="quiz-air-catering.html?w=2&amp;e=1"><b>امتحان ١</b><span>٧ أسئلة</span></a><a href="quiz-air-catering.html?w=2&amp;e=2"><b>امتحان ٢</b><span>٨ أسئلة</span></a><a href="quiz-air-catering.html?w=2&amp;e=3"><b>امتحان ٣</b><span>٨ أسئلة</span></a></div>
+      </div>
+      <div class="lect">
+        <div class="head"><span class="num">٣</span>
+        <span class="tx"><b>الأدوار والميزة التنافسية</b><span>صفحات ٣١–٥٣ · ٢٥ سؤال في ٣ امتحانات</span></span></div>
+        <div class="papers"><a href="quiz-air-catering.html?w=3&amp;e=1"><b>امتحان ١</b><span>٨ أسئلة</span></a><a href="quiz-air-catering.html?w=3&amp;e=2"><b>امتحان ٢</b><span>٩ أسئلة</span></a><a href="quiz-air-catering.html?w=3&amp;e=3"><b>امتحان ٣</b><span>٨ أسئلة</span></a></div>
+      </div>
+      <div class="lect">
+        <div class="head"><span class="num">٤</span>
+        <span class="tx"><b>نظام التموين الجوي</b><span>صفحات ٥٤–٧١ · ٢٦ سؤال في ٣ امتحانات</span></span></div>
+        <div class="papers"><a href="quiz-air-catering.html?w=4&amp;e=1"><b>امتحان ١</b><span>٩ أسئلة</span></a><a href="quiz-air-catering.html?w=4&amp;e=2"><b>امتحان ٢</b><span>٩ أسئلة</span></a><a href="quiz-air-catering.html?w=4&amp;e=3"><b>امتحان ٣</b><span>٨ أسئلة</span></a></div>
+      </div>
+      <div class="lect">
+        <div class="head"><span class="num">٥</span>
+        <span class="tx"><b>مواصفات التموين والورشة</b><span>صفحات ٧٢–٨٢ · ٢٥ سؤال في ٣ امتحانات</span></span></div>
+        <div class="papers"><a href="quiz-air-catering.html?w=5&amp;e=1"><b>امتحان ١</b><span>٨ أسئلة</span></a><a href="quiz-air-catering.html?w=5&amp;e=2"><b>امتحان ٢</b><span>٩ أسئلة</span></a><a href="quiz-air-catering.html?w=5&amp;e=3"><b>امتحان ٣</b><span>٨ أسئلة</span></a></div>
+      </div>
+      <div class="lect">
+        <div class="head"><span class="num">٦</span>
+        <span class="tx"><b>عمليات الجالي</b><span>صفحات ٨٣–١٠٠ · ٢٦ سؤال في ٣ امتحانات</span></span></div>
+        <div class="papers"><a href="quiz-air-catering.html?w=6&amp;e=1"><b>امتحان ١</b><span>١٠ أسئلة</span></a><a href="quiz-air-catering.html?w=6&amp;e=2"><b>امتحان ٢</b><span>٨ أسئلة</span></a><a href="quiz-air-catering.html?w=6&amp;e=3"><b>امتحان ٣</b><span>٨ أسئلة</span></a></div>
+      </div>
+      <div class="lect">
+        <div class="head"><span class="num">٧</span>
+        <span class="tx"><b>تخطيط المنيو</b><span>صفحات ١٠١–١١٩ · ٢٦ سؤال في ٣ امتحانات</span></span></div>
+        <div class="papers"><a href="quiz-air-catering.html?w=7&amp;e=1"><b>امتحان ١</b><span>١٠ أسئلة</span></a><a href="quiz-air-catering.html?w=7&amp;e=2"><b>امتحان ٢</b><span>٨ أسئلة</span></a><a href="quiz-air-catering.html?w=7&amp;e=3"><b>امتحان ٣</b><span>٨ أسئلة</span></a></div>
+      </div>
+      <div class="lect">
+        <div class="head"><span class="num">٨</span>
+        <span class="tx"><b>سلامة الغذاء</b><span>صفحات ١٢٠–١٣٥ · ٢٥ سؤال في ٣ امتحانات</span></span></div>
+        <div class="papers"><a href="quiz-air-catering.html?w=8&amp;e=1"><b>امتحان ١</b><span>١٠ أسئلة</span></a><a href="quiz-air-catering.html?w=8&amp;e=2"><b>امتحان ٢</b><span>٨ أسئلة</span></a><a href="quiz-air-catering.html?w=8&amp;e=3"><b>امتحان ٣</b><span>٧ أسئلة</span></a></div>
+      </div>
+      <div class="lect">
+        <div class="head"><span class="num">٩</span>
+        <span class="tx"><b>سلاسل الإمداد واللوجستيات</b><span>صفحات ١٣٦–١٥٠ · ٢٥ سؤال في ٢ امتحانات</span></span></div>
+        <div class="papers"><a href="quiz-air-catering.html?w=9&amp;e=1"><b>امتحان ١</b><span>١٢ أسئلة</span></a><a href="quiz-air-catering.html?w=9&amp;e=2"><b>امتحان ٢</b><span>١٣ أسئلة</span></a></div>
+      </div>
+      <div class="lect">
+        <div class="head"><span class="num">١٠</span>
+        <span class="tx"><b>التكلفة والهدر</b><span>صفحات ١٥١–١٦٧ · ٢٤ سؤال في ٢ امتحانات</span></span></div>
+        <div class="papers"><a href="quiz-air-catering.html?w=10&amp;e=1"><b>امتحان ١</b><span>١٨ أسئلة</span></a><a href="quiz-air-catering.html?w=10&amp;e=2"><b>امتحان ٢</b><span>٦ أسئلة</span></a></div>
+      </div>
     </div>
   </div>
 
