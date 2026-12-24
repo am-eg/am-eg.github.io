@@ -118,7 +118,7 @@ body.lang-bar .themebtn{bottom:calc(144px + env(safe-area-inset-bottom))}
 
 /* comprehensive-exam chips: five long English labels must wrap, not run off the card */
 @media (max-width:560px){
-  .all .papers{flex-wrap:wrap}
-  .all .papers a{flex:1 1 calc(33.33% - 6px);min-width:0}
-  .all .papers a b{white-space:normal;text-align:center;line-height:1.2}
+  html[data-lang="en"] .all .papers{flex-wrap:wrap}
+  html[data-lang="en"] .all .papers a{flex:1 1 calc(33.33% - 6px);min-width:0}
+  html[data-lang="en"] .all .papers a b{white-space:normal;text-align:center;line-height:1.2}
 }
