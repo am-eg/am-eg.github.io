@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>شيت الإنقاذ ٩ — سلاسل الإمداد واللوجستيات | سطر</title>
+<title>Rescue Sheet 9 — Supply chains and logistics | Satr</title>
 <meta name="theme-color" content="#0b1526">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -15,37 +15,42 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b1526;--surface:#122036;--surface2:#17273f;--ink:#e9eef8;--ink2:#a9b8ce;--meta:#8b9ab2;
---accent:#8fb2f7;--accent-soft:rgba(143,178,247,.16);--ok:#7ad3a6;
---sh:inset 0 1px 0 rgba(200,218,242,.07),0 14px 34px -20px rgba(3,8,20,.85);--r:16px}
+--accent:#8fb2f7;--accent-soft:rgba(143,178,247,.16);
+--sh:inset 0 1px 0 rgba(200,218,242,.07),0 14px 34px -20px rgba(3,8,20,.85)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{overflow-x:hidden}
 body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;justify-content:center}
-.app{width:100%;max-width:440px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.app{width:100%;max-width:440px;padding-bottom:calc(34px + env(safe-area-inset-bottom))}
 .bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 20px 12px;background:rgba(11,21,38,.88);backdrop-filter:blur(14px)}
 .bar a{color:var(--meta);text-decoration:none;font-size:18px;line-height:1}
 .mark{font-size:15px;font-weight:800;line-height:1}
 .bar .ttl{margin-inline-start:auto;font-size:11.5px;font-weight:600;color:var(--ink2);background:#16233a;border-radius:999px;padding:7px 12px;box-shadow:inset 0 1px 0 rgba(200,218,242,.075)}
 .pad{padding:0 20px}
-.intro{background:var(--surface);border-radius:20px;padding:20px;box-shadow:var(--sh);margin-top:8px}
-.intro h1{font-size:18px;font-weight:800;line-height:1.6}
-.intro .sub{font-size:12.5px;font-weight:600;color:var(--ink2);margin-top:4px}
-.intro ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:8px}
-.intro li{font-size:12.5px;font-weight:600;color:var(--ink2);padding-inline-start:16px;position:relative;line-height:1.8}
-.intro li::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
-.dl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:16px;border:0;border-radius:13px;background:var(--accent-soft);color:var(--accent);font-family:inherit;font-size:13px;font-weight:800;text-decoration:none}
-.dl svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sech{margin:22px 4px 10px;font-size:12px;font-weight:700;color:#8794ab;display:flex;align-items:center;gap:8px}
-.sech span{font-size:10px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:7px;padding:2px 8px;line-height:1.6}
-.it{background:var(--surface);border-radius:14px;padding:12px 14px;box-shadow:var(--sh);margin-bottom:8px;background-image:linear-gradient(180deg,rgba(200,218,242,.055),rgba(200,218,242,0))}
-.it .en{font-size:13px;font-weight:600;line-height:1.7;color:#dbe4f3;direction:ltr;text-align:left}
-.it .ar{font-size:12.5px;font-weight:600;line-height:1.85;color:#9fb0c9;margin-top:6px;padding-top:6px;border-top:1px solid rgba(200,218,242,.07)}
-.lect{display:block;background:var(--surface);border-radius:16px;padding:15px;box-shadow:var(--sh);margin-bottom:10px;text-decoration:none;color:inherit;background-image:linear-gradient(180deg,rgba(200,218,242,.055),rgba(200,218,242,0))}
-.lect .head{display:flex;align-items:center;gap:12px}
-.lect .num{flex:none;width:34px;height:34px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:13px;font-weight:800}
-.lect b{font-size:14px;font-weight:800;line-height:1.6;display:block}
-.lect .meta{font-size:11px;font-weight:600;color:var(--meta);margin-top:2px}
-.lect .go{margin-inline-start:auto;color:var(--accent);font-size:16px;font-weight:800}
-.foot{margin:26px 0 8px;text-align:center;font-size:11px;font-weight:600;color:#5d6b83}
+.intro{background:var(--surface);border-radius:20px;padding:18px;box-shadow:var(--sh);margin-top:8px}
+.intro h1{font-size:17px;font-weight:800;line-height:1.45}
+.intro .sub{font-size:12px;font-weight:600;color:var(--ink2);margin-top:6px}
+.dl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;margin-top:14px;border:0;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-family:inherit;font-size:12.5px;font-weight:800;text-decoration:none}
+.dl svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.box{background:var(--surface);border-radius:16px;padding:14px;box-shadow:var(--sh);margin-top:12px;background-image:linear-gradient(180deg,rgba(200,218,242,.05),rgba(200,218,242,0))}
+.box h3{font-size:11.5px;font-weight:800;color:#8fb2f7;letter-spacing:.2px;margin-bottom:11px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.step{background:var(--accent-soft);border:1px solid rgba(143,178,247,.22);color:#dbe7ff;border-radius:9px;padding:6px 8px;font-size:11px;font-weight:700;line-height:1.25}
+.arw{width:12px;height:12px;flex:none;stroke:#5b7096;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body[data-lang="ar"] .arw{transform:scaleX(-1)}
+.tbl{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:1px;background:rgba(200,218,242,.09);border-radius:10px;overflow:hidden}
+.tbl div{background:var(--surface2);padding:8px 9px;font-size:11.5px;font-weight:600;color:#c8d4e6;line-height:1.5}
+.tbl div.h{background:#16233a;color:#8fb2f7;font-weight:800;font-size:10.5px}
+.figs .row{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid rgba(200,218,242,.07);align-items:baseline}
+.figs .row:last-child{border-bottom:0}
+.figs .k{flex:none;min-width:78px;color:#8fb2f7;font-weight:800;font-size:12px}
+.figs .v{color:#c8d4e6;font-size:11.5px;font-weight:600}
+.it{background:var(--surface2);border-radius:11px;padding:9px 11px;margin-bottom:6px}
+.it .t{font-size:13px;font-weight:800;line-height:1.4;color:#eaf0fa;direction:ltr;text-align:left}
+.it .m{font-size:12px;font-weight:600;line-height:1.55;color:#b7c5da;direction:ltr;text-align:left;margin-top:2px}
+.it .ar{display:none;font-size:13px;font-weight:700;line-height:1.8;color:#d6e0ee}
+body[data-lang="ar"] .it .t,body[data-lang="ar"] .it .m{display:none}
+body[data-lang="ar"] .it .ar{display:block}
+.foot{margin:24px 0 8px;text-align:center;font-size:11px;font-weight:600;color:#5d6b83}
 @media(min-width:680px){.app{max-width:620px}}
 @media print{
  @page{size:A4;margin:12mm}
@@ -53,55 +58,31 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
  .app{max-width:none;width:100%;padding:0}
  .bar,.dl,.foot{display:none}
  .intro{margin-top:0;break-inside:avoid}
- .it{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
- .sech{margin-top:16px}
+ .box,.it{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
 }
 </style>
 </head>
-<body>
+<body data-lang="en">
 <div class="app">
   <div class="bar">
-    <a href="rescue-sheets.html" aria-label="رجوع">&#8249;</a>
-    <span class="mark">سطر</span>
-    <span class="ttl">شيتات الإنقاذ</span>
+    <a href="rescue-sheets.html" aria-label="back">&#8249;</a>
+    <span class="mark">Satr</span>
+    <span class="ttl">Rescue sheets</span>
   </div>
   <div class="pad">
     <div class="intro">
-      <h1>شيت الإنقاذ ٩ — سلاسل الإمداد واللوجستيات</h1>
-      <div class="sub">المحاضرة ٩ من ١٠ · صفحات ١٣٦–١٥٠ · ٢٦ نقطة · إنجليزي وعربي</div>
-      <a class="dl" href="files/rescue-09.pdf" download="rescue-09.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg> نزّل الشيت PDF</a>
+      <h1>Rescue Sheet 9 — Supply chains and logistics</h1>
+      <div class="sub">Lecture 9 of 10 · pages ١٣٦–١٥٠ · 43 points</div>
+      <a class="dl" href="files/rescue-09.pdf" download="rescue-09.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg> Download PDF</a>
     </div>
-    <div class="sech">سلسلة الإمداد <span>٧</span></div>
-    <div class="it"><div class="en">A supply chain is the network of organisations, people, activities, information and resources involved in moving a product or service from its original source to the final consumer.</div><div class="ar">سلسلة الإمداد هي شبكة المنظمات والناس والأنشطة والمعلومات والموارد اللي بتتحرك بيها منتج أو خدمة من مصدرها الأصلي للمستهلك النهائي.</div></div>
-    <div class="it"><div class="en">Three flows, and they do not all travel the same way: the product flow (materials, goods and equipment downstream, and in this industry also backwards as reusable equipment and waste).</div><div class="ar">تلات تدفقات ومش كلها في نفس الاتجاه: تدفق المنتج (مواد وسلع ومعدات للأسفل، وفي الصناعة دي كذلك للخلف كمعدات قابلة لإعادة الاستخدام وهدر).</div></div>
-    <div class="it"><div class="en">The information flow: forecasts, orders, specifications, delivery notes and complaints, mostly moving upstream from the customer back towards the source.</div><div class="ar">تدفق المعلومات: تنبؤات وطلبات ومواصفات وإذون تسليم وشكاوى، وأغلبها طالع لفوق من العميل ناحية المصدر.</div></div>
-    <div class="it"><div class="en">The financial flow: credit, invoices, payment terms and money, moving upstream as the product moves down.</div><div class="ar">التدفق المالي: ائتمان وفواتير وشروط سداد وفلوس، بيطلع لفوق زي ما المنتج بينزل تحت.</div></div>
-    <div class="it"><div class="en">Tier 1 supplier: one you buy from directly and hold a contract with. Tier 2 supplier: your supplier's supplier — no contract with you, but their failure still stops your line.</div><div class="ar">مورد الطبقة الأولى: اللي بتشتري منه مباشرة وبينك وبينه عقد. ومورد الطبقة التانية: مورد موردك — مفيش عقد معاك، لكن فشله بيوقف خطك.</div></div>
-    <div class="it"><div class="en">Lead time: time from placing an order to having usable goods on your shelf — not just delivery time.</div><div class="ar">زمن التوريد (lead time): الوقت من الطلب لحد وجود البضاعة الصالحة على الرف — مش وقت التسليم بس.</div></div>
-    <div class="it"><div class="en">Approved supplier list: the register a unit is permitted to buy from; buying outside it is a food-safety failure.</div><div class="ar">قائمة الموردين المعتمدين: السجل اللي الوحدة مسموح لها تشتري منه؛ والشراء من بره فشل في سلامة الغذاء.</div></div>
-    <div class="sech">مصطلحات الشراء <span>٧</span></div>
-    <div class="it"><div class="en">Purchasing is the transactional act — raising an order, receiving goods, matching the invoice, paying — measured in orders processed.</div><div class="ar">الشراء (purchasing) هو الفعل التنفيذي: إصدار طلب، استلام بضاعة، مطابقة فاتورة، سداد — وبيتقاس بعدد الطلبات.</div></div>
-    <div class="it"><div class="en">Procurement is the whole management process around that act — identifying the need, specifying it, approving suppliers, tendering, evaluating, negotiating, contracting and managing performance — measured in cost, risk and continuity.</div><div class="ar">التوريد (procurement) هو العملية الإدارية الكاملة حول الفعل ده: تحديد الاحتياج، وتوصيفه، واعتماد الموردين، والمناقصة، والتقييم، والتفاوض، والتعاقد، وإدارة الأداء — وبيتقاس بالتكلفة والمخاطرة والاستمرارية.</div></div>
-    <div class="it"><div class="en">Sourcing is the strategic sub-set: deciding where a category should come from at all — which country, which type of supplier, how many, and whether to make it yourself.</div><div class="ar">الاستقطاع (sourcing) هو الجزء الاستراتيجي: تقرر فئة معينة تيجي منين أصلاً — أنهي بلد، وأنهي نوع موردين، وكام واحد، وهل تصنعها بنفسك.</div></div>
-    <div class="it"><div class="en">Category management groups everything bought into families — protein, dairy, bakery, beverages, disposables — and manages each with one strategy; it is how gategroup, in over 60 countries and serving around 640 million passengers a year, buys as one organisation rather than hundreds of kitchens.</div><div class="ar">إدارة الفئات بتجمع كل المشتريات في عائلات — بروتين وألبان ومخبوزات ومشروبات ومستهلكات — وتدير كل عائلة باستراتيجية واحدة؛ وكده جيت جروب، في أكثر من ٦٠ دولة وتخدم حوالي ٦٤٠ مليون مسافر سنوياً، بتشتري كمنظمة واحدة مش مئات المطابخ.</div></div>
-    <div class="it"><div class="en">A purchase specification is a written statement of every characteristic a delivered item must have to be accepted — the technical heart of the contract.</div><div class="ar">مواصفة الشراء بيان مكتوب بكل خصيصة لازم تكون في الصنف المسلّم عشان يتقبل — القلب التقني للعقد.</div></div>
-    <div class="it"><div class="en">The test: could two different people in two different companies measure the same item and reach the same accept-or-reject decision? If not, it is a description, not a specification.</div><div class="ar">الاختبار: هل اتنين مختلفين في شركتين مختلفتين يقيسوا نفس الصنف ويوصلوا لنفس قرار القبول أو الرفض؟ لو لأ، يبقى ده وصف مش مواصفة.</div></div>
-    <div class="it"><div class="en">Jones lists eight delivery variables: consistency of food product, accuracy of uplift, on-time delivery, value for money, service relationships, health and hygiene, innovation, overall operational performance. Contracts are won by tender for one station or a whole region and run about three years.</div><div class="ar">جونز بيذكر ٨ متغيرات تسليم: ثبات المنتج، ودقة التحميل، والتسليم في الوقت، والقيمة مقابل الفلوس، وعلاقات الخدمة، والصحة والنظافة، والابتكار، والأداء التشغيلي العام. والعقود بتتكسب بمناقصة لمحطة أو منطقة كاملة ومدةها حوالي ٣ سنين.</div></div>
-    <div class="sech">اللوجستيك <span>١٢</span></div>
-    <div class="it"><div class="en">Peter Jones opens with the President of KLM Catering: flight catering is 70 per cent logistics and 30 per cent cooking.</div><div class="ar">بيتر جونز بيفتتح باقتباس رئيس كاترينج KLM: التموين الجوي ٧٠٪ لوجيستيك و٣٠٪ طبخ.</div></div>
-    <div class="it"><div class="en">One long-haul Boeing 747 is loaded with over 40,000 individual items, weighing about 6 tonnes and occupying about 60 cubic metres — not 40,000 meals: trays, cups, cutlery packs, bottles, blankets, headsets, sachets, napkins, ovenware and the food itself.</div><div class="ar">طائرة جامبو ٧٤٧ طويلة المدى بتتحمل بأكثر من ٤٠ ألف صنف، وزنها حوالي ٦ طن وحجمها حوالي ٦٠ متر مكعب — مش ٤٠ ألف وجبة: صواني وأكواب وأطقم شوك وبرطمانات وبطاطين وهيدفونات وأكياس ومناديل وأواني فرن والأكل نفسه.</div></div>
-    <div class="it"><div class="en">The building says the same: the hot kitchen is often no more than 10 per cent of floor area; the rest is bonded stores, tray and trolley assembly and flight wash-up; storage resembles a freight warehouse, and there are far more loaders and drivers than chefs.</div><div class="ar">المبنى بيقول نفس الكلام: المطبخ الساخن غالباً ما يزيدش عن ١٠٪ من المساحة؛ والباقي مخازن جمركية وتجميع صواني وتروليات وغسيل؛ والتخزين شبه مخزن شحن، وعدد العمال والسواقين أكتر بكتير من الطباخين.</div></div>
-    <div class="it"><div class="en">Even the vocabulary is borrowed: transport in flight catering has a close affinity to military-style logistics and distribution systems.</div><div class="ar">حتى المفردات مستعارة: النقل في التموين الجوي قريب جداً من أنظمة اللوجيستيك والتوزيع العسكرية.</div></div>
-    <div class="it"><div class="en">The industry is moving further this way: some catering companies now subcontract meal production entirely and remain as the logistics service provider — the seventy per cent has begun to swallow the thirty.</div><div class="ar">والصناعة بتتحرك أكتر في الاتجاه ده: بعض شركات التموين بقت تبرّد إنتاج الوجبات بالكامل وتفضل هي مزوّد الخدمة اللوجيستية — السبعين بدأت تبلع التلاتين.</div></div>
-    <div class="it"><div class="en">Logistics management is that part of SCM that plans, implements and controls the efficient, effective forward and reverse flow and storage of goods, services and related information between origin and consumption, to meet customer requirements.</div><div class="ar">إدارة اللوجيستيك هي الجزء من إدارة سلسلة الإمداد اللي بيخطط وينفذ ويتحكم في التدفق الأمامي والعكسي والتخزين للسلع والخدمات والمعلومات بكفاءة وفاعلية بين المصدر والاستهلاك، لتلبية متطلبات العميل.</div></div>
-    <div class="it"><div class="en">It contains five commitments — plan, implement, control, forward and reverse, and storage as well as movement. Drop any one and you are not doing logistics.</div><div class="ar">فيها خمس التزامات: تخطيط، وتنفيذ، وتحكم، وأمامي وعكسي، وتخزين مع الحركة. تسيب واحد منهم تبقى مش بتعمل لوجيستيك.</div></div>
-    <div class="it"><div class="en">It is not SCM: SCM designs the network — who supplies whom, on what terms, at what risk; logistics executes movement and storage inside it. SCM decides Cairo buys chicken from an approved Egyptian processor; logistics gets it from the processor's chill store to seat 42K.</div><div class="ar">وهي مش إدارة سلسلة الإمداد: السلسلة بتصمم الشبكة — مين بيورد لمين، بأي شروط، وبأي مخاطرة؛ واللوجيستيك بتنفذ الحركة والتخزين جواها. السلسلة تقرر إن القاهرة تشتري الفراخ من مجزر مصري معتمد؛ واللوجيستيك توصلها من مخزن التبريد لكرسي ٤٢K.</div></div>
-    <div class="it"><div class="en">It is not transport: transport is one activity inside logistics, alongside warehousing, inventory holding, materials handling, protective packaging, order processing and the information binding them.</div><div class="ar">وهي مش النقل: النقل نشاط واحد جوه اللوجيستيك، مع التخزين وحفظ المخزون والمناولة والتغليف الواقي ومعالجة الطلبات والمعلومات اللي بتربطهم.</div></div>
-    <div class="it"><div class="en">Reverse logistics is the flow the other way — returned equipment, reusable containers, packaging and waste. In most industries an afterthought; in flight catering roughly half the work, because every trolley, oven rack and drawer that goes out has to come back.</div><div class="ar">اللوجيستيك العكسي هو التدفق في الاتجاه التاني: معدات راجعة وحاويات قابلة لإعادة الاستخدام وتغليف وهدر. في معظم الصناعات حاجة ثانوية؛ وفي التموين الجوي حوالي نص الشغل، لأن كل ترولي ورف فرن ودرج بيخرج لازم يرجع.</div></div>
-    <div class="it"><div class="en">The ten things logistics does: material demand forecasting; equipment shelf life; sourcing and contracting suppliers; managing purchase contracts; transportation; warehousing including the bonded store; inventory management and dwell time; stock balancing across the network; galley and trolley planning.</div><div class="ar">عشر مهام للوجيستيك: التنبؤ باحتياج المواد؛ وعمر صلاحية المعدات؛ واستقطاع الموردين والتعاقد؛ وإدارة عقود الشراء؛ والنقل؛ والتخزين بما فيه المخزن الجمركي؛ وإدارة المخزون وزمن التوقف (dwell time)؛ وموازنة الستوك بين المحطات؛ وتخطيط الجالي والتروليات.</div></div>
-    <div class="it"><div class="en">The objective in one line: the right products, in the right place, at the right time, at least cost.</div><div class="ar">الهدف في سطر: المنتجات الصح، في المكان الصح، في الوقت الصح، بأقل تكلفة.</div></div>
+    <div class="box"><h3>Three flows, two directions</h3><div class="flow"><span class="step">Product down</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14"/><path d="M12 6l6 6-6 6"/></svg><span class="step">Information up</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14"/><path d="M12 6l6 6-6 6"/></svg><span class="step">Money up</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14"/><path d="M12 6l6 6-6 6"/></svg><span class="step">Equipment back</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14"/><path d="M12 6l6 6-6 6"/></svg><span class="step">Waste out</span></div></div>
+    <div class="box"><h3>Words buyers use</h3><div class="tbl"><div class="h">Word</div><div class="h">What it means</div><div>Purchasing</div><div>the transaction</div><div>Procurement</div><div>the whole management</div><div>Sourcing</div><div>where it comes from</div><div>Logistics</div><div>execution of movement</div><div>SCM</div><div>design of the network</div></div></div>
+    <div class="box figs"><h3>Numbers</h3><div class="row"><span class="k">70%</span><span class="v">logistics, 30% cooking</span></div><div class="row"><span class="k">40,000</span><span class="v">items on one 747</span></div><div class="row"><span class="k">6 t</span><span class="v">weight of that load</span></div><div class="row"><span class="k">3 years</span><span class="v">a catering contract</span></div></div>
+    <div class="box"><h3>Logistics</h3><div class="it"><div class="t">The 70/30 line</div><div class="m">70% logistics, 30% cooking</div><div class="ar">٧٠٪ لوجيستيك و٣٠٪ طبخ</div></div><div class="it"><div class="t">Who said it</div><div class="m">The President of KLM Catering</div><div class="ar">رئيس كاترينج KLM</div></div><div class="it"><div class="t">One 747 departure</div><div class="m">Over 40,000 items, 6 tonnes, 60 m³</div><div class="ar">أكثر من ٤٠ ألف صنف، ٦ طن، ٦٠ متر مكعب</div></div><div class="it"><div class="t">Not 40,000 meals</div><div class="m">Items: trays, cups, cutlery, blankets</div><div class="ar">أصناف: صواني وأكواب وشوك وبطاطين</div></div><div class="it"><div class="t">The hot kitchen</div><div class="m">Often 10% of the floor area</div><div class="ar">غالباً ١٠٪ من المساحة</div></div><div class="it"><div class="t">The rest is</div><div class="m">Stores, assembly, wash-up</div><div class="ar">مخازن وتجميع وغسيل</div></div><div class="it"><div class="t">The people</div><div class="m">More loaders and drivers than chefs</div><div class="ar">عمال وسواقين أكتر من الطباخين</div></div><div class="it"><div class="t">The vocabulary</div><div class="m">Borrowed from military logistics</div><div class="ar">مستعار من اللوجيستيك العسكري</div></div><div class="it"><div class="t">The trend</div><div class="m">Some caterers now only do the logistics</div><div class="ar">بعض الكاتررز بقوا لوجيستيك بس</div></div><div class="it"><div class="t">Logistics management</div><div class="m">Plans, implements, controls flow and storage</div><div class="ar">بيخطط وينفذ ويتحكم في التدفق والتخزين</div></div><div class="it"><div class="t">Its five commitments</div><div class="m">Plan, implement, control, both directions, storage</div><div class="ar">تخطيط، وتنفيذ، وتحكم، والاتجاهين، وتخزين</div></div><div class="it"><div class="t">Not SCM</div><div class="m">SCM designs the network</div><div class="ar">السلسلة بتصمم الشبكة</div></div><div class="it"><div class="t">Not transport</div><div class="m">Transport is one activity inside it</div><div class="ar">النقل نشاط واحد جواها</div></div><div class="it"><div class="t">The Cairo example</div><div class="m">SCM picks the processor, logistics reaches seat 42K</div><div class="ar">السلسلة تختار المجزر، واللوجيستيك توصل لكرسي ٤٢K</div></div><div class="it"><div class="t">Reverse logistics</div><div class="m">Returned equipment, containers, waste</div><div class="ar">معدات راجعة وحاويات وهدر</div></div><div class="it"><div class="t">How big here</div><div class="m">Roughly half the work</div><div class="ar">حوالي نص الشغل</div></div><div class="it"><div class="t">Why</div><div class="m">Every trolley, rack and drawer must come back</div><div class="ar">كل ترولي ورف ودرج لازم يرجع</div></div><div class="it"><div class="t">The ten tasks</div><div class="m">Forecast, shelf life, sourcing, contracts</div><div class="ar">تنبؤ، وصلاحية، واستقطاع، وعقود</div></div><div class="it"><div class="t">And five more</div><div class="m">Transport, warehousing, inventory, stock balancing, galley planning</div><div class="ar">نقل، وتخزين، ومخزون، وموازنة ستوك، وتخطيط جالي</div></div><div class="it"><div class="t">The objective</div><div class="m">Right product, place, time, least cost</div><div class="ar">المنتج الصح، في المكان والوقت الصح، بأقل تكلفة</div></div></div>
   </div>
-  <div class="foot">سطر · التموين الجوي · شيتات الإنقاذ</div>
+  <div class="foot">Satr · Air catering · Rescue sheets</div>
 </div>
+<script>window.SATR_LANG={page:"en",map:{"Rescue sheets": "شيتات الإنقاذ", "Rescue Sheet 9 — Supply chains and logistics": "شيت الإنقاذ ٩ — سلاسل الإمداد واللوجستيات", "Lecture 9 of 10 · pages ١٣٦–١٥٠ · 43 points": "المحاضرة ٩ من ١٠ · صفحات ١٣٦–١٥٠ · ٤٣ نقطة", "Download PDF": "نزّل الشيت PDF", "Satr · Air catering · Rescue sheets": "سطر · التموين الجوي · شيتات الإنقاذ", "The product is four parts": "المنتج أربع حاجات", "The three separations": "الفروق التلاتة", "Figures to remember": "أرقام تحفظها", "Five stakeholders, one strategy": "خمس جهات واستراتيجية واحدة", "Who decides what": "مين بيقرر إيه", "The airline's five variable sets": "متغيرات الشركة الخمسة", "Porter's five forces": "قوى بورتر الخمس", "The six roles": "الأدوار الستة", "Market figures": "أرقام السوق", "The seven stages": "المراحل السبع", "Three terms that carry the system": "تلات مصطلحات بتحمل النظام", "Numbers": "أرقام", "How the specification travels": "المواصفة بتمشي إزاي", "The five drivers": "المحرّكات الخمسة", "Thresholds": "الحدود الزمنية", "From kitchen to seat": "من المطبخ للكرسي", "The two trolley standards": "معياري الترولي", "Six dish decisions": "قرارات الطبق الستة", "Menu structure": "تركيب المنيو", "Codes to know": "أكواد تحفظها", "HACCP: twelve steps": "HACCP: ١٢ خطوة", "The 1975 case": "قضية ١٩٧٥", "Rules it created": "قواعد طلعت منها", "Three flows, two directions": "تلات تدفقات واتجاهين", "Words buyers use": "كلمات الشراء", "The waste hierarchy": "سلّم الهدر", "The six cost components": "مكوّنات التكلفة الستة", "Cost control in four words": "ضبط التكلفة في أربع كلمات", "Separation": "الفصل", "What it causes": "بيسبب إيه", "Party": "الجهة", "Responsible for": "مسؤول عن", "Role": "الدور", "One-line job": "شغله في سطر", "Term": "المصطلح", "Meaning": "المعنى", "Driver": "المحرك", "What it decides": "بيحدد إيه", "Standard": "المعيار", "Size and capacity": "المقاس والسعة", "Question": "السؤال", "Answer": "الإجابة", "Word": "الكلمة", "What it means": "معناها", "Component": "البند", "Note": "ملاحظة", "Product down": "المنتج للأسفل", "Information up": "المعلومات لفوق", "Money up": "الفلوس لفوق", "Equipment back": "المعدات للخلف", "Waste out": "الهدر للخارج", "Purchasing": "شراء", "the transaction": "المعاملة", "Procurement": "توريد", "the whole management": "الإدارة الكاملة", "Sourcing": "استقطاع", "where it comes from": "منين تيجي", "Logistics": "اللوجستيك", "execution of movement": "تنفيذ الحركة", "SCM": "إدارة السلسلة", "design of the network": "تصميم الشبكة", "70%": "٧٠٪", "logistics, 30% cooking": "لوجيستيك و٣٠٪ طبخ", "40,000": "٤٠ ألف", "items on one 747": "صنف على جامبو واحدة", "6 t": "٦ طن", "weight of that load": "وزن الحمولة", "3 years": "٣ سنين", "a catering contract": "عقد التموين"}};</script>
+<script src="lang.js" defer></script>
 </body>
 </html>

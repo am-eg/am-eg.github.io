@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>شيت الإنقاذ ١٠ — التكلفة والهدر | سطر</title>
+<title>Rescue Sheet 10 — Cost and waste | Satr</title>
 <meta name="theme-color" content="#0b1526">
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -15,37 +15,42 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b1526;--surface:#122036;--surface2:#17273f;--ink:#e9eef8;--ink2:#a9b8ce;--meta:#8b9ab2;
---accent:#8fb2f7;--accent-soft:rgba(143,178,247,.16);--ok:#7ad3a6;
---sh:inset 0 1px 0 rgba(200,218,242,.07),0 14px 34px -20px rgba(3,8,20,.85);--r:16px}
+--accent:#8fb2f7;--accent-soft:rgba(143,178,247,.16);
+--sh:inset 0 1px 0 rgba(200,218,242,.07),0 14px 34px -20px rgba(3,8,20,.85)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{overflow-x:hidden}
 body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;justify-content:center}
-.app{width:100%;max-width:440px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.app{width:100%;max-width:440px;padding-bottom:calc(34px + env(safe-area-inset-bottom))}
 .bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 20px 12px;background:rgba(11,21,38,.88);backdrop-filter:blur(14px)}
 .bar a{color:var(--meta);text-decoration:none;font-size:18px;line-height:1}
 .mark{font-size:15px;font-weight:800;line-height:1}
 .bar .ttl{margin-inline-start:auto;font-size:11.5px;font-weight:600;color:var(--ink2);background:#16233a;border-radius:999px;padding:7px 12px;box-shadow:inset 0 1px 0 rgba(200,218,242,.075)}
 .pad{padding:0 20px}
-.intro{background:var(--surface);border-radius:20px;padding:20px;box-shadow:var(--sh);margin-top:8px}
-.intro h1{font-size:18px;font-weight:800;line-height:1.6}
-.intro .sub{font-size:12.5px;font-weight:600;color:var(--ink2);margin-top:4px}
-.intro ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:8px}
-.intro li{font-size:12.5px;font-weight:600;color:var(--ink2);padding-inline-start:16px;position:relative;line-height:1.8}
-.intro li::before{content:"";position:absolute;inset-inline-start:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
-.dl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:16px;border:0;border-radius:13px;background:var(--accent-soft);color:var(--accent);font-family:inherit;font-size:13px;font-weight:800;text-decoration:none}
-.dl svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sech{margin:22px 4px 10px;font-size:12px;font-weight:700;color:#8794ab;display:flex;align-items:center;gap:8px}
-.sech span{font-size:10px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:7px;padding:2px 8px;line-height:1.6}
-.it{background:var(--surface);border-radius:14px;padding:12px 14px;box-shadow:var(--sh);margin-bottom:8px;background-image:linear-gradient(180deg,rgba(200,218,242,.055),rgba(200,218,242,0))}
-.it .en{font-size:13px;font-weight:600;line-height:1.7;color:#dbe4f3;direction:ltr;text-align:left}
-.it .ar{font-size:12.5px;font-weight:600;line-height:1.85;color:#9fb0c9;margin-top:6px;padding-top:6px;border-top:1px solid rgba(200,218,242,.07)}
-.lect{display:block;background:var(--surface);border-radius:16px;padding:15px;box-shadow:var(--sh);margin-bottom:10px;text-decoration:none;color:inherit;background-image:linear-gradient(180deg,rgba(200,218,242,.055),rgba(200,218,242,0))}
-.lect .head{display:flex;align-items:center;gap:12px}
-.lect .num{flex:none;width:34px;height:34px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:13px;font-weight:800}
-.lect b{font-size:14px;font-weight:800;line-height:1.6;display:block}
-.lect .meta{font-size:11px;font-weight:600;color:var(--meta);margin-top:2px}
-.lect .go{margin-inline-start:auto;color:var(--accent);font-size:16px;font-weight:800}
-.foot{margin:26px 0 8px;text-align:center;font-size:11px;font-weight:600;color:#5d6b83}
+.intro{background:var(--surface);border-radius:20px;padding:18px;box-shadow:var(--sh);margin-top:8px}
+.intro h1{font-size:17px;font-weight:800;line-height:1.45}
+.intro .sub{font-size:12px;font-weight:600;color:var(--ink2);margin-top:6px}
+.dl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;margin-top:14px;border:0;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-family:inherit;font-size:12.5px;font-weight:800;text-decoration:none}
+.dl svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.box{background:var(--surface);border-radius:16px;padding:14px;box-shadow:var(--sh);margin-top:12px;background-image:linear-gradient(180deg,rgba(200,218,242,.05),rgba(200,218,242,0))}
+.box h3{font-size:11.5px;font-weight:800;color:#8fb2f7;letter-spacing:.2px;margin-bottom:11px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.step{background:var(--accent-soft);border:1px solid rgba(143,178,247,.22);color:#dbe7ff;border-radius:9px;padding:6px 8px;font-size:11px;font-weight:700;line-height:1.25}
+.arw{width:12px;height:12px;flex:none;stroke:#5b7096;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body[data-lang="ar"] .arw{transform:scaleX(-1)}
+.tbl{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:1px;background:rgba(200,218,242,.09);border-radius:10px;overflow:hidden}
+.tbl div{background:var(--surface2);padding:8px 9px;font-size:11.5px;font-weight:600;color:#c8d4e6;line-height:1.5}
+.tbl div.h{background:#16233a;color:#8fb2f7;font-weight:800;font-size:10.5px}
+.figs .row{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid rgba(200,218,242,.07);align-items:baseline}
+.figs .row:last-child{border-bottom:0}
+.figs .k{flex:none;min-width:78px;color:#8fb2f7;font-weight:800;font-size:12px}
+.figs .v{color:#c8d4e6;font-size:11.5px;font-weight:600}
+.it{background:var(--surface2);border-radius:11px;padding:9px 11px;margin-bottom:6px}
+.it .t{font-size:13px;font-weight:800;line-height:1.4;color:#eaf0fa;direction:ltr;text-align:left}
+.it .m{font-size:12px;font-weight:600;line-height:1.55;color:#b7c5da;direction:ltr;text-align:left;margin-top:2px}
+.it .ar{display:none;font-size:13px;font-weight:700;line-height:1.8;color:#d6e0ee}
+body[data-lang="ar"] .it .t,body[data-lang="ar"] .it .m{display:none}
+body[data-lang="ar"] .it .ar{display:block}
+.foot{margin:24px 0 8px;text-align:center;font-size:11px;font-weight:600;color:#5d6b83}
 @media(min-width:680px){.app{max-width:620px}}
 @media print{
  @page{size:A4;margin:12mm}
@@ -53,58 +58,32 @@ body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-se
  .app{max-width:none;width:100%;padding:0}
  .bar,.dl,.foot{display:none}
  .intro{margin-top:0;break-inside:avoid}
- .it{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
- .sech{margin-top:16px}
+ .box,.it{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
 }
 </style>
 </head>
-<body>
+<body data-lang="en">
 <div class="app">
   <div class="bar">
-    <a href="rescue-sheets.html" aria-label="رجوع">&#8249;</a>
-    <span class="mark">سطر</span>
-    <span class="ttl">شيتات الإنقاذ</span>
+    <a href="rescue-sheets.html" aria-label="back">&#8249;</a>
+    <span class="mark">Satr</span>
+    <span class="ttl">Rescue sheets</span>
   </div>
   <div class="pad">
     <div class="intro">
-      <h1>شيت الإنقاذ ١٠ — التكلفة والهدر</h1>
-      <div class="sub">المحاضرة ١٠ من ١٠ · صفحات ١٥١–١٦٧ · ٢٧ نقطة · إنجليزي وعربي</div>
-      <a class="dl" href="files/rescue-10.pdf" download="rescue-10.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg> نزّل الشيت PDF</a>
+      <h1>Rescue Sheet 10 — Cost and waste</h1>
+      <div class="sub">Lecture 10 of 10 · pages ١٥١–١٦٧ · 58 points</div>
+      <a class="dl" href="files/rescue-10.pdf" download="rescue-10.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg> Download PDF</a>
     </div>
-    <div class="sech">ضبط التكلفة <span>٤</span></div>
-    <div class="it"><div class="en">Cost control is not cost cutting: it is the systematic process of setting a standard for what something should cost, measuring what it actually cost, explaining the difference, and acting on the explanation.</div><div class="ar">ضبط التكلفة مش تقليل التكلفة: هو عملية منظمة تحط معيار للتكلفة المفروضة، وتقيس التكلفة الفعلية، وتفسر الفرق، وتتصرف على أساس التفسير.</div></div>
-    <div class="it"><div class="en">Four words define the discipline: standard (what it ought to cost), actual (what it did cost), variance (the gap), action (what you change as a result).</div><div class="ar">أربع كلمات بتعرّف الموضوع: المعيار (المفروض يكلف كام)، والفعلي (كلف كام)، والفرق (الفرق)، والإجراء (هتغير إيه نتيجة كده).</div></div>
-    <div class="it"><div class="en">A variance is information, not a verdict: a favourable variance can be as alarming as an adverse one — if food cost came in 8% under standard, either you bought better or someone is underportioning and the passenger gets less than the specification promises.</div><div class="ar">الفرق معلومة مش حكم: الفرق في صالحك ممكن يقلق زي الفرق ضدك — لو تكلفة الأكل جت ٨٪ أقل من المعيار، يا إما اشتريت أحسن، يا إما حد بيقلل الحصة والراكب بياخد أقل من المواصفة.</div></div>
-    <div class="it"><div class="en">The unit of control is the standard recipe: without a written recipe with stated quantities and a stated yield there is no standard, so no variance, so no control — only a bill at the end of the month.</div><div class="ar">وحدة التحكم هي الوصفة القياسية: من غير وصفة مكتوبة بكميات ومردود محدد مفيش معيار، يعني مفيش فرق، يعني مفيش تحكم — بس فاتورة آخر الشهر.</div></div>
-    <div class="sech">مكوّنات التكلفة الستة بالترتيب <span>٦</span></div>
-    <div class="it"><div class="en">1. Food — the raw ingredients at purchase price: the biggest single line, but not the majority.</div><div class="ar">١. الأكل: المكونات الخام بسعر الشراء — أكبر بند لوحده، لكنه مش الأغلبية.</div></div>
-    <div class="it"><div class="en">2. Labour — preparation, tray-setting, loading, and washing the equipment when it comes back.</div><div class="ar">٢. العمالة: التحضير، وتجميع الصواني، والتحميل، وغسيل المعدات لما ترجع.</div></div>
-    <div class="it"><div class="en">3. Packaging and equipment — the casserole, lid, film, cutlery pack, napkin, and the amortised cost of the rotable trolleys.</div><div class="ar">٣. التغليف والمعدات: الطبق والغطا والفيلم وطقم الشوك والمناديل، والتكلفة الموزعة للتروليات الدوارة.</div></div>
-    <div class="it"><div class="en">4. Transport — the high-loader, its fuel, its driver, and the time it spends on the apron.</div><div class="ar">٤. النقل: اللودر العالي ووقوده وسائقه والوقت اللي بيقضيه على الساحة.</div></div>
-    <div class="it"><div class="en">5. Overhead — the building, the chillers running 24 hours a day, utilities, quality staff, management.</div><div class="ar">٥. المصاريف العامة: المبنى والمبردات الشغالة ٢٤ ساعة والمرافق وفريق الجودة والإدارة.</div></div>
-    <div class="it"><div class="en">6. Waste — food produced and never eaten; this line is paid for twice, once to make it and once to dispose of it.</div><div class="ar">٦. الهدر: أكل اتعمل وعمره ما اتاكل؛ والبند ده بيتدفع مرتين، مرة عشان تعمله ومرة عشان تتخلص منه.</div></div>
-    <div class="sech">الاستدامة <span>٤</span></div>
-    <div class="it"><div class="en">Sustainable development: development that meets the needs of the present generation without jeopardising the needs of future generations.</div><div class="ar">التنمية المستدامة: تنمية تلبي احتياجات الجيل الحالي من غير ما تعرّض احتياجات الأجيال الجاية للخطر.</div></div>
-    <div class="it"><div class="en">Three dimensions of a sustainable caterer: environmental, social and economic.</div><div class="ar">الأبعاد التلاتة للكاترر المستدام: بيئي، واجتماعي، واقتصادي.</div></div>
-    <div class="it"><div class="en">The circular economy replaces the 'end-of-life' (make, use, dispose) linear model, promoting reduction, reuse, recycling and recovery of materials.</div><div class="ar">الاقتصاد الدائري بيلغي نموذج «الآخر» (اصنع، استخدم، ارمي) وبيشجع تقليل وإعادة استخدام وتدوير واسترجاع المواد.</div></div>
-    <div class="it"><div class="en">Sustainability in the menu: precise portion control and eco-friendly packaging save cost; plant-forward meals or smaller red-meat portions cut resource use; smaller biodegradable packaging cuts plastic; recycling needs collaboration with airport facilities.</div><div class="ar">الاستدامة في المنيو: ضبط الحصص والتغليف الصديق للبيئة بيوفروا تكلفة؛ والوجبات النباتية أو تقليل اللحوم الحمراء بيقلل استخدام الموارد؛ والتغليف الأصغر القابل للتحلل بيقلل البلاستيك؛ والتدوير محتاج تعاون مع مرافق المطار.</div></div>
-    <div class="sech">مخلفات الكابينة <span>٧</span></div>
-    <div class="it"><div class="en">Waste: any substance or object which the producer or the person in possession of it discards, or intends or is required to discard.</div><div class="ar">الهدر: أي مادة أو شيء يتخلص منه المنتج أو صاحبه، أو ينوي أو يُلزم بالتخلص منه.</div></div>
-    <div class="it"><div class="en">Cabin waste is all waste generated within the aircraft cabin: it includes cleaning and catering/galley waste, and may include items brought on board by passengers.</div><div class="ar">مخلفات الكابينة هي كل الهدر اللي بيتولد جوه الكابينة: بتشمل مخلفات النظافة ومخلفات التموين/الجالي، وممكن تشمل حاجات الركاب نفسهم.</div></div>
-    <div class="it"><div class="en">Catering/galley waste is all waste generated as a result of in-flight food and drinks service.</div><div class="ar">مخلفات التموين/الجالي هي كل الهدر الناتج عن خدمة الأكل والشرب في الرحلة.</div></div>
-    <div class="it"><div class="en">Cleaning waste is all waste collected as a result of cleaning operations in the aircraft — including waste collected by dedicated cleaning teams and by cabin crew during reset of the cabin.</div><div class="ar">مخلفات النظافة هي كل الهدر اللي بيتجمع من عمليات التنظيف في الطيارة — بما فيه اللي بتجمعه فرق التنظيف واللي بيجمعه الطاقم وقت إعادة ترتيب الكابينة.</div></div>
-    <div class="it"><div class="en">Prevention: the meal is never loaded, so nothing is bought, trimmed, cooked, chilled, driven, flown, returned, sorted or destroyed.</div><div class="ar">المنع: الوجبة ما تتحملش من الأساس، فمفيش شراء ولا تقطيع ولا طبخ ولا تبريد ولا نقل ولا طيران ولا رجوع ولا فرز ولا إتلاف.</div></div>
-    <div class="it"><div class="en">Reinjection (salvage): the transfer of packaged, safe-to-eat food and drink back into in-flight service.</div><div class="ar">إعادة الحقن (الإنقاذ): إرجاع أكل وشرب معلّب وآمن للأكل لخدمة الطيارة تاني.</div></div>
-    <div class="it"><div class="en">Reduction: decreasing the amount of waste generated by airline operations. Re-use: using an item again without treatment or processing, e.g. cups, trays and plates.</div><div class="ar">التقليل: تقليل كمية الهدر اللي بتولده عمليات الشركة. وإعادة الاستخدام: استخدام الصنف تاني من غير معالجة أو تصنيع، زي الأكواب والصواني والأطباق.</div></div>
-    <div class="sech">قوائم دليل إياتا: إيه اللي المفروض الشركات تعمله <span>٦</span></div>
-    <div class="it"><div class="en">Strategy and corporate (S&amp;C): cabin waste compliance and characteristics assessment; shared understanding between airlines and regulators; waste resource efficiency strategy guidance; develop a waste resource efficiency strategy; know and own the cost of cabin waste; work with caterers to reduce over-ordering and food waste; set objectives, targets and pledges.</div><div class="ar">الاستراتيجية والشركة: تقييم الالتزام وخصائص مخلفات الكابينة؛ فهم مشترك بين الشركات والجهات التنظيمية؛ إرشادات استراتيجية كفاءة الموارد؛ تطوير الاستراتيجية؛ معرفة وامتلاك تكلفة الهدر؛ العمل مع الكاتررز لتقليل الطلب الزائد وهدر الأكل؛ وضع أهداف وتعهدات.</div></div>
-    <div class="it"><div class="en">Monitoring and measuring (M&amp;M): establish a baseline of cabin waste arisings and composition; periodic reporting of KPIs; a standard cabin waste composition analysis (WCA) methodology.</div><div class="ar">المراقبة والقياس: وضع خط أساس لكميات وتركيب مخلفات الكابينة؛ تقارير دورية لمؤشرات الأداء؛ منهجية قياسية لتحليل تركيب المخلفات (WCA).</div></div>
-    <div class="it"><div class="en">Reduction: pre-flight food ordering; reduce on-board paper use; improve the passenger experience to minimise cabin waste.</div><div class="ar">التقليل: الطلب المسبق للأكل قبل الرحلة؛ تقليل الورق على الطيارة؛ تحسين تجربة الراكب لتقليل الهدر.</div></div>
-    <div class="it"><div class="en">Re-use and reinjection (R&amp;R): food reinjection; food donation.</div><div class="ar">إعادة الاستخدام والحقن: إعادة حقن الأكل؛ والتبرع بالأكل.</div></div>
-    <div class="it"><div class="en">Recycling: SOPs for segregation of cabin waste; recycling trolley carts; airport material reclamation facilities (MRFs) for cleaning waste; cabin design that includes waste handling; passenger participation; recyclable material colour coding.</div><div class="ar">التدوير: إجراءات تشغيل قياسية لفرز المخلفات؛ تدوير التروليات؛ مرافق استرجاع المواد في المطار لمخلفات النظافة؛ تصميم كابينة يشمل مناولة المخلفات؛ مشاركة الركاب؛ ترميز لوني للمواد القابلة للتدوير.</div></div>
-    <div class="it"><div class="en">Disposal: alternative cabin waste treatment and disposal options; safe disposal of sharps.</div><div class="ar">التخلص: بدائل معالجة وتخلص لمخلفات الكابينة؛ والتخلص الآمن من الأدوات الحادة.</div></div>
+    <div class="box"><h3>The waste hierarchy</h3><div class="flow"><span class="step">Prevent</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14"/><path d="M12 6l6 6-6 6"/></svg><span class="step">Reinject</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14"/><path d="M12 6l6 6-6 6"/></svg><span class="step">Reduce</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14"/><path d="M12 6l6 6-6 6"/></svg><span class="step">Re-use</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14"/><path d="M12 6l6 6-6 6"/></svg><span class="step">Recycle</span><svg class="arw" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14"/><path d="M12 6l6 6-6 6"/></svg><span class="step">Dispose</span></div></div>
+    <div class="box"><h3>The six cost components</h3><div class="tbl"><div class="h">Component</div><div class="h">Note</div><div>1 Food</div><div>biggest single line</div><div>2 Labour</div><div>prep, assembly, wash</div><div>3 Packaging</div><div>casserole, film, cutlery</div><div>4 Transport</div><div>loader, fuel, driver</div><div>5 Overhead</div><div>building, chillers, staff</div><div>6 Waste</div><div>paid for twice</div></div></div>
+    <div class="box figs"><h3>Cost control in four words</h3><div class="row"><span class="k">Standard</span><span class="v">what it should cost</span></div><div class="row"><span class="k">Actual</span><span class="v">what it did cost</span></div><div class="row"><span class="k">Variance</span><span class="v">the gap</span></div><div class="row"><span class="k">Action</span><span class="v">what you change</span></div></div>
+    <div class="box"><h3>Cabin waste</h3><div class="it"><div class="t">Waste</div><div class="m">Anything the holder discards or must discard</div><div class="ar">أي حاجة صاحبها يتخلص منها أو يُلزم بها</div></div><div class="it"><div class="t">Cabin waste</div><div class="m">All waste generated inside the cabin</div><div class="ar">كل الهدر اللي بيتولد جوه الكابينة</div></div><div class="it"><div class="t">Two kinds</div><div class="m">Catering/galley waste, and cleaning waste</div><div class="ar">مخلفات التموين/الجالي، ومخلفات النظافة</div></div><div class="it"><div class="t">And also</div><div class="m">Items passengers bring on board</div><div class="ar">وحاجات الركاب نفسهم</div></div><div class="it"><div class="t">Galley waste comes from</div><div class="m">The food and drink service</div><div class="ar">خدمة الأكل والشرب</div></div><div class="it"><div class="t">Cleaning waste comes from</div><div class="m">Cleaning teams and cabin reset</div><div class="ar">فرق التنظيف وإعادة ترتيب الكابينة</div></div></div>
+    <div class="box"><h3>The IATA action lists</h3><div class="it"><div class="t">S&amp;C</div><div class="m">Strategy and corporate</div><div class="ar">الاستراتيجية والشركة</div></div><div class="it"><div class="t">S&amp;C 1</div><div class="m">Assess compliance and characteristics</div><div class="ar">تقييم الالتزام والخصائص</div></div><div class="it"><div class="t">S&amp;C 2</div><div class="m">Shared understanding with regulators</div><div class="ar">فهم مشترك مع الجهات التنظيمية</div></div><div class="it"><div class="t">S&amp;C 3</div><div class="m">Resource efficiency guidance</div><div class="ar">إرشادات كفاءة الموارد</div></div><div class="it"><div class="t">S&amp;C 4</div><div class="m">Develop the strategy</div><div class="ar">تطوير الاستراتيجية</div></div><div class="it"><div class="t">S&amp;C 5</div><div class="m">Know and own the cost of waste</div><div class="ar">اعرف وامتلك تكلفة الهدر</div></div><div class="it"><div class="t">S&amp;C 6</div><div class="m">Work with caterers on over-ordering</div><div class="ar">العمل مع الكاتررز على الطلب الزائد</div></div><div class="it"><div class="t">S&amp;C 7</div><div class="m">Objectives, targets, pledges</div><div class="ar">أهداف وتعهدات</div></div><div class="it"><div class="t">M&amp;M 1</div><div class="m">Baseline of waste arisings and composition</div><div class="ar">خط أساس للكميات والتركيب</div></div><div class="it"><div class="t">M&amp;M 2</div><div class="m">Periodic KPI reporting</div><div class="ar">تقارير دورية للمؤشرات</div></div><div class="it"><div class="t">M&amp;M 3</div><div class="m">Standard composition analysis (WCA)</div><div class="ar">تحليل تركيب قياسي</div></div><div class="it"><div class="t">Reduction 1</div><div class="m">Pre-flight food ordering</div><div class="ar">الطلب المسبق للأكل</div></div><div class="it"><div class="t">Reduction 2</div><div class="m">Less on-board paper</div><div class="ar">ورق أقل على الطيارة</div></div><div class="it"><div class="t">Reduction 3</div><div class="m">Passenger experience that wastes less</div><div class="ar">تجربة راكب تهدر أقل</div></div><div class="it"><div class="t">R&amp;R 1</div><div class="m">Food reinjection</div><div class="ar">إعادة حقن الأكل</div></div><div class="it"><div class="t">R&amp;R 2</div><div class="m">Food donation</div><div class="ar">التبرع بالأكل</div></div><div class="it"><div class="t">Recycling 1</div><div class="m">SOPs for segregation</div><div class="ar">إجراءات للفرز</div></div><div class="it"><div class="t">Recycling 2</div><div class="m">Recycling trolley carts</div><div class="ar">تدوير التروليات</div></div><div class="it"><div class="t">Recycling 3</div><div class="m">Airport MRFs for cleaning waste</div><div class="ar">مرافق استرجاع لمخلفات النظافة</div></div><div class="it"><div class="t">Recycling 4</div><div class="m">Cabin design for waste handling</div><div class="ar">تصميم كابينة لمناولة المخلفات</div></div><div class="it"><div class="t">Recycling 5</div><div class="m">Passenger participation</div><div class="ar">مشاركة الركاب</div></div><div class="it"><div class="t">Recycling 6</div><div class="m">Colour coding for segregation</div><div class="ar">ترميز لوني للفرز</div></div><div class="it"><div class="t">Disposal 1</div><div class="m">Alternative treatment options</div><div class="ar">بدائل المعالجة</div></div><div class="it"><div class="t">Disposal 2</div><div class="m">Safe disposal of sharps</div><div class="ar">تخلص آمن من الأدوات الحادة</div></div></div>
   </div>
-  <div class="foot">سطر · التموين الجوي · شيتات الإنقاذ</div>
+  <div class="foot">Satr · Air catering · Rescue sheets</div>
 </div>
+<script>window.SATR_LANG={page:"en",map:{"Rescue sheets": "شيتات الإنقاذ", "Rescue Sheet 10 — Cost and waste": "شيت الإنقاذ ١٠ — التكلفة والهدر", "Lecture 10 of 10 · pages ١٥١–١٦٧ · 58 points": "المحاضرة ١٠ من ١٠ · صفحات ١٥١–١٦٧ · ٥٨ نقطة", "Download PDF": "نزّل الشيت PDF", "Satr · Air catering · Rescue sheets": "سطر · التموين الجوي · شيتات الإنقاذ", "The product is four parts": "المنتج أربع حاجات", "The three separations": "الفروق التلاتة", "Figures to remember": "أرقام تحفظها", "Five stakeholders, one strategy": "خمس جهات واستراتيجية واحدة", "Who decides what": "مين بيقرر إيه", "The airline's five variable sets": "متغيرات الشركة الخمسة", "Porter's five forces": "قوى بورتر الخمس", "The six roles": "الأدوار الستة", "Market figures": "أرقام السوق", "The seven stages": "المراحل السبع", "Three terms that carry the system": "تلات مصطلحات بتحمل النظام", "Numbers": "أرقام", "How the specification travels": "المواصفة بتمشي إزاي", "The five drivers": "المحرّكات الخمسة", "Thresholds": "الحدود الزمنية", "From kitchen to seat": "من المطبخ للكرسي", "The two trolley standards": "معياري الترولي", "Six dish decisions": "قرارات الطبق الستة", "Menu structure": "تركيب المنيو", "Codes to know": "أكواد تحفظها", "HACCP: twelve steps": "HACCP: ١٢ خطوة", "The 1975 case": "قضية ١٩٧٥", "Rules it created": "قواعد طلعت منها", "Three flows, two directions": "تلات تدفقات واتجاهين", "Words buyers use": "كلمات الشراء", "The waste hierarchy": "سلّم الهدر", "The six cost components": "مكوّنات التكلفة الستة", "Cost control in four words": "ضبط التكلفة في أربع كلمات", "Separation": "الفصل", "What it causes": "بيسبب إيه", "Party": "الجهة", "Responsible for": "مسؤول عن", "Role": "الدور", "One-line job": "شغله في سطر", "Term": "المصطلح", "Meaning": "المعنى", "Driver": "المحرك", "What it decides": "بيحدد إيه", "Standard": "المعيار", "Size and capacity": "المقاس والسعة", "Question": "السؤال", "Answer": "الإجابة", "Word": "الكلمة", "What it means": "معناها", "Component": "البند", "Note": "ملاحظة", "Prevent": "امنع", "Reinject": "أعد الحقن", "Reduce": "قلل", "Re-use": "أعد الاستخدام", "Recycle": "دوّر", "Dispose": "تخلص", "1 Food": "١ الأكل", "biggest single line": "أكبر بند لوحده", "2 Labour": "٢ العمالة", "prep, assembly, wash": "تحضير وتجميع وغسيل", "3 Packaging": "٣ التغليف", "casserole, film, cutlery": "طبق وفيلم وشوك", "4 Transport": "٤ النقل", "loader, fuel, driver": "لودر ووقود وسواق", "5 Overhead": "٥ المصاريف", "building, chillers, staff": "مبنى ومبردات وموظفين", "6 Waste": "٦ الهدر", "paid for twice": "بيتدفع مرتين", "what it should cost": "المفروض يكلف كام", "Actual": "الفعلي", "what it did cost": "كلف كام", "Variance": "الفرق", "the gap": "الفرق", "Action": "الإجراء", "what you change": "هتغير إيه", "Cabin waste": "مخلفات الكابينة", "The IATA action lists": "قوائم إياتا"}};</script>
+<script src="lang.js" defer></script>
 </body>
 </html>
