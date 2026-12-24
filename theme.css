@@ -132,3 +132,33 @@ body.lang-bar .themebtn{bottom:calc(144px + env(safe-area-inset-bottom))}
 /* rescue sheets: real explanation + the line that says how it gets asked */
 .box > .m{color:var(--ink2);font-size:14px;line-height:1.75;margin-top:8px}
 .xa{margin-top:10px;padding:9px 12px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:700;line-height:1.65}
+
+/* rescue sheets, restructured: headline, one big sentence, three bullets,
+   one example box, the exam line, and the full paragraphs behind a tap.
+   Page-level Quick/Full control defaults to Quick. */
+.modebar{display:flex;gap:5px;margin-top:14px;background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:4px}
+.modebar .mb{flex:1;min-height:36px;border:0;border-radius:10px;background:transparent;color:var(--ink2);font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;padding:0 6px;line-height:1.2}
+.modebar .mb.on{background:var(--accent);color:var(--btn-ink)}
+.box > .lead{font-size:17.5px;font-weight:800;line-height:1.55;color:var(--ink);margin-top:2px;letter-spacing:-.1px}
+.box > .bl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.box > .bl li{position:relative;padding-inline-start:16px;font-size:13px;font-weight:600;line-height:1.6;color:var(--ink2)}
+.box > .bl li::before{content:'';position:absolute;inset-inline-start:1px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.8}
+.box > .ex{margin-top:13px;background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:10px 12px}
+.box > .ex .exl{display:block;font-size:9.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.box > .ex div{font-size:12.5px;font-weight:600;line-height:1.6;color:var(--ink2)}
+.box > details.more{margin-top:13px;border-top:1px solid var(--line);padding-top:11px}
+.box > details.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--meta);line-height:1.4}
+.box > details.more summary::-webkit-details-marker{display:none}
+.box > details.more summary::after{content:'+';margin-inline-start:auto;font-size:15px;font-weight:700;color:var(--accent)}
+.box > details.more[open] summary::after{content:'–'}
+.box > details.more .m p{font-size:13.5px;font-weight:600;line-height:1.85;color:var(--ink2);margin-top:9px}
+.box > details.more .tbl{margin-top:11px}
+body[data-mode="quick"] .box > .bl,
+body[data-mode="quick"] .box > .ex,
+body[data-mode="quick"] .box > .xa,
+body[data-mode="quick"] .box > details.more{display:none}
+body[data-mode="quick"] .box{padding:12px 15px 13px;margin-top:9px}
+body[data-mode="quick"] .box > h3{font-size:11px;margin-bottom:5px;line-height:1.3}
+body[data-mode="quick"] .box > .lead{font-size:15px;line-height:1.5;margin-top:0}
+body[data-mode="full"] .box{margin-top:16px}
+@media print{body[data-mode="quick"] .box > .bl,body[data-mode="quick"] .box > .ex,body[data-mode="quick"] .box > .xa,body[data-mode="quick"] .box > details.more{display:block}.modebar{display:none}}
