@@ -173,5 +173,19 @@ set('quick');
 [].forEach.call(document.querySelectorAll('.mb'),function(el){el.addEventListener('click',function(){set(el.getAttribute('data-mode'))})});
 window.addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('details.pq'),function(d){if(!d.open){d.setAttribute('data-autoclose','1');d.open=true;}})});
 window.addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('details.pq[data-autoclose]'),function(d){d.open=false;d.removeAttribute('data-autoclose');})});})();</script>
+<script>
+(function(){
+  var K='satr:sheets', n='05';
+  function load(){ try{ return JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){ return {}; } }
+  function save(s){ try{ localStorage.setItem(K, JSON.stringify(s)); }catch(e){} }
+  var st=load(), s=st[n]||{};
+  if(!s.o){ s.o=1; st[n]=s; save(st); }
+  function fin(){ if(s.f) return; s.f=1; st[n]=s; save(st); }
+  function chk(){ if(window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 160) fin(); }
+  window.addEventListener('scroll', chk, {passive:true});
+  window.addEventListener('load', chk);
+  setTimeout(chk, 500);
+})();
+</script>
 </body>
 </html>
