@@ -257,3 +257,8 @@ body[data-mode="quick"] .box > .xa{display:block;margin-top:10px}
 
 /* numbers and ranges inside Arabic lines: keep their own order */
 .nl{unicode-bidi:isolate-override;direction:ltr}
+
+/* Floating translate button: keep the end of the page clear of it. */
+@media(max-width:679px){
+  .app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
