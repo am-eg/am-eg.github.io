@@ -14,13 +14,14 @@
     var b = document.getElementById('themeBtn');
     if (!b) return;
     b.innerHTML = current() === 'dark' ? SUN : MOON;
+    if (b.classList.contains('inbar')) { var s2=b.querySelector('svg'); if (s2) { s2.style.width='16px'; s2.style.height='16px'; } }
     b.setAttribute('aria-label', current() === 'dark' ? 'الوضع النهاري' : 'الوضع الليلي');
   }
   /* Sit just to the side of the translate button, at whatever height that
      button ends up (the exam page lifts it above its score bar). */
   function place() {
     var b = document.getElementById('themeBtn');
-    if (!b) return;
+    if (!b || b.classList.contains('inbar')) return;
     var l = document.getElementById('langBtn');
     var right = 14, bottom = 76;
     if (l) {
@@ -48,12 +49,20 @@
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'themebtn'; b.id = 'themeBtn';
     b.innerHTML = current() === 'dark' ? SUN : MOON;
+    if (b.classList.contains('inbar')) { var s2=b.querySelector('svg'); if (s2) { s2.style.width='16px'; s2.style.height='16px'; } }
     b.addEventListener('click', function () {
       var next = current() === 'dark' ? 'light' : 'dark';
       set(next);
       try { localStorage.setItem(KEY, next); } catch (e) {}
     });
-    document.body.appendChild(b);
+    var bar = document.querySelector('.bar');
+    if (bar) {
+      b.classList.add('inbar');
+      b.style.position='static'; b.style.right='auto'; b.style.bottom='auto';
+      b.style.width='30px'; b.style.height='30px'; b.style.borderRadius='999px';
+      b.style.boxShadow='none'; b.style.flex='none';
+      bar.appendChild(b);
+    } else document.body.appendChild(b);
     paint();
     meta();
     place();

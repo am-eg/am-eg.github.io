@@ -12,6 +12,7 @@
 
   var CSS = '.langbtn{position:fixed;right:14px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid rgba(143,178,247,.5);background:rgba(22,35,58,.95);color:#8fb2f7;font-family:inherit;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;line-height:1;box-shadow:0 10px 24px -12px rgba(0,0,0,.95);backdrop-filter:blur(10px)}'
     + 'body.lang-bar .langbtn{bottom:calc(88px + env(safe-area-inset-bottom))}'
+    + '.langbtn.inbar{position:static;right:auto;bottom:auto;width:auto;min-width:44px;height:30px;padding:0 10px;border-radius:999px;margin-inline-start:auto;box-shadow:none;backdrop-filter:none;font-size:11px}'
     + 'html[data-lang="ar"] .en{display:none}'
     + 'html[data-lang="en"] .ar{display:none}';
 
@@ -47,7 +48,9 @@
       apply();                                   /* label + class in the same frame */
       try { localStorage.setItem(KEY, cur); } catch (e) {}
     });
-    document.body.appendChild(b);
+    var bar = document.querySelector('.bar');
+    if (bar) { b.classList.add('inbar'); bar.appendChild(b); }
+    else document.body.appendChild(b);
     if (document.querySelector('.finish')) document.body.classList.add('lang-bar');
   }
 
