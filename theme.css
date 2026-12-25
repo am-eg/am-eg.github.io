@@ -254,3 +254,6 @@ body[data-mode="quick"] .box > .xa{display:block;margin-top:10px}
   .map .mstep{background:#f1e7dd!important;color:#111!important}
   .foot{color:#666!important}
 }
+
+/* numbers and ranges inside Arabic lines: keep their own order */
+.nl{unicode-bidi:isolate-override;direction:ltr}
