@@ -77,13 +77,13 @@ body[data-lang="ar"] .it .ar{display:block}
 <style>
 .vcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh);margin-top:12px;overflow:hidden}
 .vhead{display:flex;align-items:center;gap:11px;padding:13px 14px;cursor:pointer;width:100%;background:none;border:0;font-family:inherit;text-align:start}
-.vhead .num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800}
+.vhead .num{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:800}
 .vhead .tt{flex:1;min-width:0}
 .vhead b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.4}
 .vhead span.meta{font-size:11px;font-weight:600;color:var(--meta)}
-.vhead .tick{flex:none;display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:var(--accent-soft);color:var(--accent)}
+.vhead .tick{position:absolute;top:-6px;inset-inline-start:-6px;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--accent);color:var(--btn-ink);box-shadow:0 0 0 2px var(--surface)}
 .vhead .tick[hidden]{display:none}
-.vhead .tick svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.vhead .tick svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .vhead .play{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--btn-ink);display:flex;align-items:center;justify-content:center}
 .vhead .play svg{width:14px;height:14px;fill:currentColor}
 .vcard.soon{opacity:.55}
@@ -110,8 +110,7 @@ body[data-lang="ar"] .it .ar{display:block}
     </div>
     <div class="vcard" data-n="1">
   <button class="vhead" type="button">
-    <span class="num">١</span>
-    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+    <span class="num">١<span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></span>
     <span class="tt"><b><span class="en">Introduction and the onboard product</span><span class="ar">المقدمة والمنتج الجوي</span></b><span class="meta"><span class="en">Video · 6:16</span><span class="ar">فيديو · 6:16</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
@@ -120,8 +119,7 @@ body[data-lang="ar"] .it .ar{display:block}
   
 </div><div class="vcard" data-n="2">
   <button class="vhead" type="button">
-    <span class="num">٢</span>
-    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+    <span class="num">٢<span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></span>
     <span class="tt"><b><span class="en">Stakeholders in flight catering</span><span class="ar">أصحاب المصلحة في التموين الجوي</span></b><span class="meta"><span class="en">Video · 6:25</span><span class="ar">فيديو · 6:25</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
@@ -130,8 +128,7 @@ body[data-lang="ar"] .it .ar{display:block}
   
 </div><div class="vcard" data-n="3">
   <button class="vhead" type="button">
-    <span class="num">٣</span>
-    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+    <span class="num">٣<span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></span>
     <span class="tt"><b><span class="en">Roles and competitive structure</span><span class="ar">الوظايف والتركيب التنافسي</span></b><span class="meta"><span class="en">Video · 5:51</span><span class="ar">فيديو · 5:51</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
@@ -140,8 +137,7 @@ body[data-lang="ar"] .it .ar{display:block}
   
 </div><div class="vcard" data-n="4">
   <button class="vhead" type="button">
-    <span class="num">٤</span>
-    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+    <span class="num">٤<span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></span>
     <span class="tt"><b><span class="en">The flight catering system</span><span class="ar">نظام تموين الطيران</span></b><span class="meta"><span class="en">Video · 6:56</span><span class="ar">فيديو · 6:56</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
@@ -150,8 +146,7 @@ body[data-lang="ar"] .it .ar{display:block}
   
 </div><div class="vcard" data-n="5">
   <button class="vhead" type="button">
-    <span class="num">٥</span>
-    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+    <span class="num">٥<span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></span>
     <span class="tt"><b><span class="en">The catering specification</span><span class="ar">مواصفة التموين</span></b><span class="meta"><span class="en">Video · 5:37</span><span class="ar">فيديو · 5:37</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
@@ -160,8 +155,7 @@ body[data-lang="ar"] .it .ar{display:block}
   
 </div><div class="vcard" data-n="6">
   <button class="vhead" type="button">
-    <span class="num">٦</span>
-    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+    <span class="num">٦<span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></span>
     <span class="tt"><b><span class="en">Galley operations</span><span class="ar">تشغيل الجالي</span></b><span class="meta"><span class="en">Video · 7:17</span><span class="ar">فيديو · 7:17</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
@@ -170,8 +164,7 @@ body[data-lang="ar"] .it .ar{display:block}
   
 </div><div class="vcard" data-n="7">
   <button class="vhead" type="button">
-    <span class="num">٧</span>
-    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+    <span class="num">٧<span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></span>
     <span class="tt"><b><span class="en">Menu planning</span><span class="ar">تخطيط المنيو</span></b><span class="meta"><span class="en">Video · 7:58</span><span class="ar">فيديو · 7:58</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
@@ -180,8 +173,7 @@ body[data-lang="ar"] .it .ar{display:block}
   
 </div><div class="vcard soon" data-n="8">
   <button class="vhead" type="button">
-    <span class="num">٨</span>
-    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+    <span class="num">٨<span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></span>
     <span class="tt"><b><span class="en">Food safety</span><span class="ar">سلامة الغذاء</span></b><span class="meta"><span class="en">Coming soon</span><span class="ar">قريبًا</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
@@ -190,8 +182,7 @@ body[data-lang="ar"] .it .ar{display:block}
   <div class="soonnote"><span class="en">Will be added soon</span><span class="ar">هيتضاف قريب</span></div>
 </div><div class="vcard soon" data-n="9">
   <button class="vhead" type="button">
-    <span class="num">٩</span>
-    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+    <span class="num">٩<span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></span>
     <span class="tt"><b><span class="en">Supply chains and logistics</span><span class="ar">سلاسل التوريد واللوجيستيك</span></b><span class="meta"><span class="en">Coming soon</span><span class="ar">قريبًا</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
@@ -200,8 +191,7 @@ body[data-lang="ar"] .it .ar{display:block}
   <div class="soonnote"><span class="en">Will be added soon</span><span class="ar">هيتضاف قريب</span></div>
 </div><div class="vcard soon" data-n="10">
   <button class="vhead" type="button">
-    <span class="num">١٠</span>
-    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
+    <span class="num">١٠<span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span></span>
     <span class="tt"><b><span class="en">Cost control and cabin waste</span><span class="ar">التحكم في التكلفة وزبالة الكابينة</span></b><span class="meta"><span class="en">Coming soon</span><span class="ar">قريبًا</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
