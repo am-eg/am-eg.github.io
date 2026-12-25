@@ -144,10 +144,10 @@ body.lang-bar .themebtn{bottom:calc(144px + env(safe-area-inset-bottom))}
 .box > .bl li{position:relative;padding-inline-start:16px;font-size:13px;font-weight:600;line-height:1.6;color:var(--ink2)}
 .box > .bl li::before{content:'';position:absolute;inset-inline-start:1px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.8}
 /* definitions strip: readable in both Quick and Full */
-.box > .dl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;background:none;border-radius:0;box-shadow:none}
-.box > .dl li{position:relative;padding-inline-start:16px;font-size:13px;font-weight:600;line-height:1.6;color:var(--ink2)}
-.box > .dl li::before{content:'';position:absolute;inset-inline-start:1px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.8}
-.box > .dl li b{font-weight:800}
+.box > .defs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;background:none;border-radius:0;box-shadow:none}
+.box > .defs li{position:relative;padding-inline-start:16px;font-size:13px;font-weight:600;line-height:1.6;color:var(--ink2)}
+.box > .defs li::before{content:'';position:absolute;inset-inline-start:1px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.8}
+.box > .defs li b{font-weight:800}
 .box > .ex{margin-top:13px;background:var(--surface2);border:1px solid var(--line);border-radius:13px;padding:10px 12px}
 .box > .ex .exl{display:block;font-size:9.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
 .box > .ex div{font-size:12.5px;font-weight:600;line-height:1.6;color:var(--ink2)}
@@ -239,6 +239,7 @@ body[data-mode="quick"] .box > .xa{display:block;margin-top:10px}
   body[data-mode] .box > details.why{display:block!important}
   .box > .lead{font-size:15pt!important;line-height:1.35!important;color:#111!important}
   .box > .bl li{color:#222!important;font-size:10pt!important}
+.box > .defs li{color:#222!important;font-size:10pt!important}
   .box > .ex,.box > .xa{background:#f6f2ea!important;color:#222!important;font-size:9.5pt!important}
   .box > details.pq summary,.box > details.why summary{display:none!important}
   details.pq .pq-q{display:block!important;font-size:10.5pt!important;color:#111!important}
