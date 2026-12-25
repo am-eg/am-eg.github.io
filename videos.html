@@ -81,14 +81,23 @@ body[data-lang="ar"] .it .ar{display:block}
 .vhead .tt{flex:1;min-width:0}
 .vhead b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.4}
 .vhead span.meta{font-size:11px;font-weight:600;color:var(--meta)}
+.vhead .tick{flex:none;display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:var(--accent-soft);color:var(--accent)}
+.vhead .tick[hidden]{display:none}
+.vhead .tick svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .vhead .play{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--btn-ink);display:flex;align-items:center;justify-content:center}
 .vhead .play svg{width:14px;height:14px;fill:currentColor}
 .vcard.soon{opacity:.55}
 .vcard.soon .play{background:var(--chip);color:var(--meta)}
+.vbar{display:none;height:3px;background:var(--chip);margin:0 14px 12px;border-radius:2px;overflow:hidden}
+.vbar.on{display:block}
+.vbar i{display:block;height:100%;width:0;background:var(--accent);border-radius:2px;transition:width .25s}
+.soonnote{display:none;margin:0 14px 13px;padding:8px 11px;border-radius:10px;background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:700;line-height:1.5}
+.soonnote.on{display:block}
 .vthumb{display:none}
 .vthumb img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
 .vcard.open .vthumb{display:block}
 .vcard video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+.ready{display:inline-flex;align-items:center;gap:6px;margin-top:11px;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:800}
 </style>
 <body data-lang="ar">
 <div class="app">
@@ -97,100 +106,204 @@ body[data-lang="ar"] .it .ar{display:block}
     <div class="intro">
       <h1><span class="en">Video — Air catering</span><span class="ar">شرح فيديو — التموين الجوي</span></h1>
       <div class="sub"><span class="en">One video per lecture, in the same order as the sheets. Tap a lecture to load it here.</span><span class="ar">فيديو لكل محاضرة، بنفس ترتيب الشيتات. دوس على المحاضرة تتحمل هنا.</span></div>
+      <div class="ready"><span class="en">7 of 10 ready</span><span class="ar">٧ من ١٠ جاهزين</span></div>
     </div>
     <div class="vcard" data-n="1">
-  <button class="vhead" type="button" >
+  <button class="vhead" type="button">
     <span class="num">١</span>
+    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
     <span class="tt"><b><span class="en">Introduction and the onboard product</span><span class="ar">المقدمة والمنتج الجوي</span></b><span class="meta"><span class="en">Video · 6:16</span><span class="ar">فيديو · 6:16</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
+  <span class="vbar" aria-hidden="true"><i></i></span>
   <div class="vthumb"><img loading="lazy" src="files/videos/lecture-01.jpg" alt=""></div>
+  
 </div><div class="vcard" data-n="2">
-  <button class="vhead" type="button" >
+  <button class="vhead" type="button">
     <span class="num">٢</span>
+    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
     <span class="tt"><b><span class="en">Stakeholders in flight catering</span><span class="ar">أصحاب المصلحة في التموين الجوي</span></b><span class="meta"><span class="en">Video · 6:25</span><span class="ar">فيديو · 6:25</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
+  <span class="vbar" aria-hidden="true"><i></i></span>
   <div class="vthumb"><img loading="lazy" src="files/videos/lecture-02.jpg" alt=""></div>
+  
 </div><div class="vcard" data-n="3">
-  <button class="vhead" type="button" >
+  <button class="vhead" type="button">
     <span class="num">٣</span>
+    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
     <span class="tt"><b><span class="en">Roles and competitive structure</span><span class="ar">الوظايف والتركيب التنافسي</span></b><span class="meta"><span class="en">Video · 5:51</span><span class="ar">فيديو · 5:51</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
+  <span class="vbar" aria-hidden="true"><i></i></span>
   <div class="vthumb"><img loading="lazy" src="files/videos/lecture-03.jpg" alt=""></div>
+  
 </div><div class="vcard" data-n="4">
-  <button class="vhead" type="button" >
+  <button class="vhead" type="button">
     <span class="num">٤</span>
+    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
     <span class="tt"><b><span class="en">The flight catering system</span><span class="ar">نظام تموين الطيران</span></b><span class="meta"><span class="en">Video · 6:56</span><span class="ar">فيديو · 6:56</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
+  <span class="vbar" aria-hidden="true"><i></i></span>
   <div class="vthumb"><img loading="lazy" src="files/videos/lecture-04.jpg" alt=""></div>
+  
 </div><div class="vcard" data-n="5">
-  <button class="vhead" type="button" >
+  <button class="vhead" type="button">
     <span class="num">٥</span>
+    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
     <span class="tt"><b><span class="en">The catering specification</span><span class="ar">مواصفة التموين</span></b><span class="meta"><span class="en">Video · 5:37</span><span class="ar">فيديو · 5:37</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
+  <span class="vbar" aria-hidden="true"><i></i></span>
   <div class="vthumb"><img loading="lazy" src="files/videos/lecture-05.jpg" alt=""></div>
+  
 </div><div class="vcard" data-n="6">
-  <button class="vhead" type="button" >
+  <button class="vhead" type="button">
     <span class="num">٦</span>
+    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
     <span class="tt"><b><span class="en">Galley operations</span><span class="ar">تشغيل الجالي</span></b><span class="meta"><span class="en">Video · 7:17</span><span class="ar">فيديو · 7:17</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
+  <span class="vbar" aria-hidden="true"><i></i></span>
   <div class="vthumb"><img loading="lazy" src="files/videos/lecture-06.jpg" alt=""></div>
+  
 </div><div class="vcard" data-n="7">
-  <button class="vhead" type="button" >
+  <button class="vhead" type="button">
     <span class="num">٧</span>
+    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
     <span class="tt"><b><span class="en">Menu planning</span><span class="ar">تخطيط المنيو</span></b><span class="meta"><span class="en">Video · 7:58</span><span class="ar">فيديو · 7:58</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
+  <span class="vbar" aria-hidden="true"><i></i></span>
   <div class="vthumb"><img loading="lazy" src="files/videos/lecture-07.jpg" alt=""></div>
+  
 </div><div class="vcard soon" data-n="8">
-  <button class="vhead" type="button" disabled>
+  <button class="vhead" type="button">
     <span class="num">٨</span>
+    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
     <span class="tt"><b><span class="en">Food safety</span><span class="ar">سلامة الغذاء</span></b><span class="meta"><span class="en">Coming soon</span><span class="ar">قريبًا</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
-  <div class="vthumb"></div>
+  
+  
+  <div class="soonnote"><span class="en">Will be added soon</span><span class="ar">هيتضاف قريب</span></div>
 </div><div class="vcard soon" data-n="9">
-  <button class="vhead" type="button" disabled>
+  <button class="vhead" type="button">
     <span class="num">٩</span>
+    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
     <span class="tt"><b><span class="en">Supply chains and logistics</span><span class="ar">سلاسل التوريد واللوجيستيك</span></b><span class="meta"><span class="en">Coming soon</span><span class="ar">قريبًا</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
-  <div class="vthumb"></div>
+  
+  
+  <div class="soonnote"><span class="en">Will be added soon</span><span class="ar">هيتضاف قريب</span></div>
 </div><div class="vcard soon" data-n="10">
-  <button class="vhead" type="button" disabled>
+  <button class="vhead" type="button">
     <span class="num">١٠</span>
+    <span class="tick" hidden aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>
     <span class="tt"><b><span class="en">Cost control and cabin waste</span><span class="ar">التحكم في التكلفة وزبالة الكابينة</span></b><span class="meta"><span class="en">Coming soon</span><span class="ar">قريبًا</span></span></span>
     <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
   </button>
-  <div class="vthumb"></div>
+  
+  
+  <div class="soonnote"><span class="en">Will be added soon</span><span class="ar">هيتضاف قريب</span></div>
 </div>
     <div class="foot"><span class="en">Satr · Air catering</span><span class="ar">سطر · التموين الجوي</span></div>
   </div>
 </div>
 <script>
-document.querySelectorAll('.vcard').forEach(function(card){
-  var btn = card.querySelector('.vhead');
-  if(btn.disabled) return;
-  btn.addEventListener('click', function(){
-    if(card.classList.contains('open')) return;
+(function(){
+  var KEY = 'satr:vid';
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  var state = load();
+  var cards = [].slice.call(document.querySelectorAll('.vcard'));
+  var openCard = null;
+
+  function paint(card){
+    var n = card.getAttribute('data-n'), s = state[n] || {};
+    var fill = card.querySelector('.vbar i'), tick = card.querySelector('.tick');
+    if (fill) {
+      var pct = s.d ? 100 : (s.p ? Math.min(100, s.p * 100) : 0);
+      fill.style.width = pct.toFixed(1) + '%';
+      fill.parentElement.classList.toggle('on', pct > 0.5);
+    }
+    if (tick) tick.hidden = !s.d;
+  }
+  cards.forEach(paint);
+
+  function stopVideo(card){
+    if (!card) return;
+    var v = card.querySelector('video');
+    if (v) {
+      try { v.pause(); } catch (e) {}
+      var n = card.getAttribute('data-n');
+      if (v.duration) {
+        var p = v.currentTime / v.duration;
+        var done = v.ended || (v.duration - v.currentTime <= 4);
+        state[n] = { t: done ? 0 : v.currentTime, p: done ? 1 : p, d: (done || (state[n] && state[n].d)) ? 1 : 0 };
+        save(); paint(card);
+      }
+      v.remove();
+    }
+    var img = card.querySelector('.vthumb img');
+    if (img) img.style.display = '';
+    card.classList.remove('open');
+    if (openCard === card) openCard = null;
+  }
+
+  function bind(card, v){
+    var n = card.getAttribute('data-n'), last = 0;
+    function persist(){
+      if (!v.duration) return;
+      var p = v.currentTime / v.duration;
+      var done = v.ended || (v.duration - v.currentTime <= 4);
+      state[n] = { t: done ? 0 : v.currentTime, p: done ? 1 : p, d: done ? 1 : (state[n] && state[n].d ? 1 : 0) };
+      save(); paint(card);
+    }
+    v.addEventListener('timeupdate', function(){ var now = Date.now(); if (now - last > 1200) { last = now; persist(); } });
+    v.addEventListener('pause', persist);
+    v.addEventListener('ended', persist);
+    v.addEventListener('loadedmetadata', function(){
+      var s = state[n];
+      if (s && !s.d && s.t > 1 && s.t < v.duration - 4) { try { v.currentTime = s.t; } catch (e) {} }
+      v.play().catch(function(){});
+    });
+  }
+
+  function openCardFn(card){
+    var n = card.getAttribute('data-n'), num = String(n).padStart(2, '0');
     card.classList.add('open');
-    var n = card.getAttribute('data-n');
-    var num = String(n).padStart(2,'0');
+    var thumb = card.querySelector('.vthumb');
+    var img = thumb.querySelector('img');
+    if (img) img.style.display = 'none';
     var v = document.createElement('video');
-    v.controls = true; v.playsInline = true; v.preload = 'none';
+    v.controls = true; v.playsInline = true; v.preload = 'auto';
     v.poster = 'files/videos/lecture-' + num + '.jpg';
     v.src = 'files/videos/lecture-' + num + '.mp4';
-    card.querySelector('.vthumb').appendChild(v);
-    card.querySelector('.vthumb img') && (card.querySelector('.vthumb img').style.display='none');
-    v.play().catch(function(){});
-    setTimeout(function(){ v.scrollIntoView({behavior:'smooth', block:'center'}); }, 120);
+    bind(card, v);
+    thumb.appendChild(v);
+    openCard = card;
+    setTimeout(function(){ v.scrollIntoView({behavior:'smooth', block:'center'}); }, 140);
+  }
+
+  cards.forEach(function(card){
+    var btn = card.querySelector('.vhead');
+    btn.addEventListener('click', function(){
+      if (card.classList.contains('soon')) {
+        var note = card.querySelector('.soonnote');
+        if (note) note.classList.toggle('on');
+        return;
+      }
+      if (card.classList.contains('open')) { stopVideo(card); return; }
+      if (openCard) stopVideo(openCard);
+      openCardFn(card);
+    });
   });
-});
+
+  window.addEventListener('pagehide', function(){ if (openCard) stopVideo(openCard); });
+})();
 </script>
 <script src="lang.js" defer></script>
 <script src="theme.js" defer></script>
