@@ -60,6 +60,12 @@ body[data-lang="ar"] .it .ar{display:block}
  .intro{margin-top:0;break-inside:avoid}
  .box,.it{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
 }
+.lect{display:block;background:var(--surface);border-radius:16px;padding:15px;box-shadow:var(--sh);margin-bottom:10px;text-decoration:none;color:inherit;background-image:linear-gradient(180deg,rgba(200,218,242,.055),rgba(200,218,242,0))}
+.lect .head{display:flex;align-items:center;gap:12px}
+.lect .num{flex:none;width:34px;height:34px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:13px;font-weight:800}
+.lect b{font-size:14px;font-weight:800;line-height:1.5;display:block}
+.lect .meta{font-size:11px;font-weight:600;color:var(--meta);margin-top:2px}
+.lect .go{margin-inline-start:auto;color:var(--accent);font-size:16px;font-weight:800}
 </style>
 <script id="langEarly">try{document.documentElement.setAttribute('data-lang',(localStorage.getItem('satr:lang')==='ar')?'ar':'en')}catch(e){document.documentElement.setAttribute('data-lang','en')}</script>
 <link rel="stylesheet" href="theme.css">
