@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rescue Sheet 2 — Flight preparation and pre-flight operations | Satr</title>
+<meta name="theme-color" content="#0b1526">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://satr-eg.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1526;--surface:#122036;--surface2:#17273f;--ink:#e9eef8;--ink2:#a9b8ce;--meta:#8b9ab2;
+--accent:#8fb2f7;--accent-soft:rgba(143,178,247,.16);
+--sh:inset 0 1px 0 rgba(200,218,242,.07),0 14px 34px -20px rgba(3,8,20,.85)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:440px;padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+.bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 20px 12px;background:rgba(11,21,38,.88);backdrop-filter:blur(14px)}
+.bar a{color:var(--meta);text-decoration:none;font-size:18px;line-height:1}
+.mark{font-size:15px;font-weight:800;line-height:1}
+.bar .ttl{margin-inline-start:auto;font-size:11.5px;font-weight:600;color:var(--ink2);background:#16233a;border-radius:999px;padding:7px 12px;box-shadow:inset 0 1px 0 rgba(200,218,242,.075)}
+.pad{padding:0 20px}
+.intro{background:var(--surface);border-radius:20px;padding:18px;box-shadow:var(--sh);margin-top:8px}
+.intro h1{font-size:17px;font-weight:800;line-height:1.45}
+.intro .sub{font-size:12px;font-weight:600;color:var(--ink2);margin-top:6px}
+.dl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;margin-top:14px;border:0;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-family:inherit;font-size:12.5px;font-weight:800;text-decoration:none}
+.dl svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.box{background:var(--surface);border-radius:16px;padding:14px;box-shadow:var(--sh);margin-top:12px;background-image:linear-gradient(180deg,rgba(200,218,242,.05),rgba(200,218,242,0))}
+.box h3{font-size:11.5px;font-weight:800;color:#8fb2f7;letter-spacing:.2px;margin-bottom:11px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.step{background:var(--accent-soft);border:1px solid rgba(143,178,247,.22);color:#dbe7ff;border-radius:9px;padding:6px 8px;font-size:11px;font-weight:700;line-height:1.25}
+.arw{width:12px;height:12px;flex:none;stroke:#5b7096;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body[data-lang="ar"] .arw{transform:scaleX(-1)}
+.tbl{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:1px;background:rgba(200,218,242,.09);border-radius:10px;overflow:hidden}
+.tbl div{background:var(--surface2);padding:8px 9px;font-size:11.5px;font-weight:600;color:#c8d4e6;line-height:1.5}
+.tbl div.h{background:#16233a;color:#8fb2f7;font-weight:800;font-size:10.5px}
+.figs .row{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid rgba(200,218,242,.07);align-items:baseline}
+.figs .row:last-child{border-bottom:0}
+.figs .k{flex:none;min-width:78px;color:#8fb2f7;font-weight:800;font-size:12px}
+.figs .v{color:#c8d4e6;font-size:11.5px;font-weight:600}
+.it{background:var(--surface2);border-radius:11px;padding:9px 11px;margin-bottom:6px}
+.it .t{font-size:13px;font-weight:800;line-height:1.4;color:#eaf0fa;direction:ltr;text-align:left}
+.it .m{font-size:12px;font-weight:600;line-height:1.55;color:#b7c5da;direction:ltr;text-align:left;margin-top:2px}
+.it .ar{display:none;font-size:13px;font-weight:700;line-height:1.8;color:#d6e0ee}
+body[data-lang="ar"] .it .t,body[data-lang="ar"] .it .m{display:none}
+body[data-lang="ar"] .it .ar{display:block}
+.foot{margin:24px 0 8px;text-align:center;font-size:11px;font-weight:600;color:#5d6b83}
+@media(min-width:680px){.app{max-width:620px}}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{display:block;background:#0b1526}
+ .app{max-width:none;width:100%;padding:0}
+ .bar,.dl,.foot{display:none}
+ .intro{margin-top:0;break-inside:avoid}
+ .box,.it{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+}
+</style>
+<script id="langEarly">try{document.documentElement.setAttribute('data-lang',(localStorage.getItem('satr:lang')==='ar')?'ar':'en')}catch(e){document.documentElement.setAttribute('data-lang','en')}</script>
+<link rel="stylesheet" href="theme.css">
+<script id="themeEarly">(function(){var t="light";try{var v=localStorage.getItem("satr:theme");if(v==="light"||v==="dark"){t=v}else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){t="dark"}}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+</head>
+<body data-lang="ar" data-mode="quick">
+<div class="app">
+  <div class="bar">
+    <a href="rescue-hospitality.html" aria-label="back">&#8250;</a>
+    <span class="mark">Satr</span>
+    <span class="ttl"><span class="en">Rescue sheets</span><span class="ar">شيتات الإنقاذ</span></span>
+  </div>
+  <div class="pad">
+    <div class="intro">
+      <h1><span class="en">Rescue Sheet 2 — Flight preparation and pre-flight operations</span><span class="ar">شيت الإنقاذ ٢ — الإعداد والعمليات قبل الرحلة</span></h1>
+      <div class="sub"><span class="en">Lecture 2 of 9 · 6 ideas · briefing, catering, galley, inventory, profiling</span><span class="ar">المحاضرة ٢ من ٩ · ٦ أفكار · البريفينج والتموين والجالي والجرد والتصنيف</span></div>
+      <div class="map"><span class="mstep"><span class="en">5 briefing items</span><span class="ar">٥ بنود للبريفينج</span></span><span class="marw"><span class="en">&rarr;</span><span class="ar">&larr;</span></span><span class="mstep"><span class="en">4 profiling types</span><span class="ar">٤ فئات للتصنيف</span></span><span class="marw"><span class="en">&rarr;</span><span class="ar">&larr;</span></span><span class="mstep"><span class="en">1 safety rule</span><span class="ar">قاعدة سلامة واحدة</span></span></div>
+      <div class="modebar" role="group"><button class="mb on en" data-mode="quick">Quick</button><button class="mb ar" data-mode="quick">سريع</button><button class="mb en" data-mode="full">Full</button><button class="mb ar" data-mode="full">كامل</button></div>
+      <a class="dl" href="files/rescue-h02.pdf" download="rescue-h02.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg> <span class="en">Download PDF</span><span class="ar">نزّل الشيت PDF</span></a>
+    </div>
+    <div class="box"><h3><b class="num"><span class="en">1</span><span class="ar">١</span></b><span class="en">The pre-flight briefing: five contents, one objective</span><span class="ar">البريفينج: خمسة بنود وهدف واحد</span></h3>
+    <div class="lead"><span class="en">A briefing is a meeting before the flight so that the crew knows its responsibilities, the safety procedures and the service requirements.</span><span class="ar">البريفينج اجتماع قبل الرحلة عشان الطاقم يعرف مسؤولياته وإجراءات السلامة ومتطلبات الخدمة. الهدف واحد: فريق منسّق.</span></div>
+    <ul class="bl">
+    <li><span class="en">Contents: safety procedures, service flow, special requests, crew responsibilities, flight information.</span><span class="ar">المحتوى: إجراءات السلامة، وتتابع الخدمة، والطلبات الخاصة، ومسؤوليات الطاقم، ومعلومات الرحلة.</span></li>
+    <li><span class="en">Objective: one coordinated team giving safe, efficient and consistent service.</span><span class="ar">الهدف: فريق واحد منسّق بيقدم خدمة آمنة وفعالة ومتسقة.</span></li>
+    </ul>
+    <div class="xa"><span class="en">Asked as: Which is NOT one of the five things covered by the pre-flight briefing?</span><span class="ar">بيتسأل: أي مما يلي مش من الخمسة اللي بيغطيها البريفينج؟</span></div>
+    <details class="pq" data-a="0"><summary><span class="en">Test yourself</span><span class="ar">اختبر نفسك</span></summary>
+    <div class="pq-q"><span class="en">Which is NOT one of the five things covered by the pre-flight briefing?</span><span class="ar">أي مما يلي مش من الخمسة اللي بيغطيها البريفينج؟</span></div>
+    <div class="pq-o">
+    <button type="button" data-k="0" data-ok="1"><span class="en">Pricing and revenue management</span><span class="ar">التسعير وإدارة الإيراد</span></button>
+    <button type="button" data-k="1"><span class="en">Service flow</span><span class="ar">تتابع الخدمة</span></button>
+    <button type="button" data-k="2"><span class="en">Special requests</span><span class="ar">الطلبات الخاصة</span></button>
+    </div>
+    <div class="pq-w"><b><span class="en">Answer</span><span class="ar">الإجابة</span></b> <span class="en">Pricing and revenue management</span><span class="ar">التسعير شغل تجاري مش كابينة. البريفينج بيغطي السلامة والخدمة والطلبات الخاصة والمسؤوليات ومعلومات الرحلة.</span></div>
+    </details></div>
+    <div class="box"><h3><b class="num"><span class="en">2</span><span class="ar">٢</span></b><span class="en">Three checks, three different jobs</span><span class="ar">تلاتة فحوص، تلات شغلانات مختلفة</span></h3>
+    <div class="lead"><span class="en">Catering logistics, galley loading and the inventory check are three separate steps, and the exam asks which is which.</span><span class="ar">لوجستيات التموين وتحميل الجالي وجرد المخزون تلات خطوات منفصلة، والسؤال بيسأل مين فيهم إيه.</span></div>
+    <ul class="bl">
+    <li><span class="en">Logistics = coordinating delivery to the aircraft: counts, types, special meals, equipment.</span><span class="ar">اللوجستيات = تنسيق التوصيل للطيارة: الأعداد والأنواع والوجبات الخاصة والمعدات.</span></li>
+    <li><span class="en">Loading = putting it in place in the galley; inventory = verifying everything is there before take-off.</span><span class="ar">التحميل = تحط الحاجة في مكانها في الجالي؛ والجرد = تتأكد إن كل حاجة موجودة قبل الإقلاع.</span></li>
+    </ul>
+    <div class="xa"><span class="en">Asked as: The coordination of the delivery of food, beverages and service supplies to the aircraft is called:</span><span class="ar">بيتسأل: تنسيق توصيل الأكل والمشروبات ومستلزمات الخدمة للطيارة اسمه:</span></div>
+    <details class="pq" data-a="0"><summary><span class="en">Test yourself</span><span class="ar">اختبر نفسك</span></summary>
+    <div class="pq-q"><span class="en">The coordination of the delivery of food, beverages and service supplies to the aircraft is called:</span><span class="ar">تنسيق توصيل الأكل والمشروبات ومستلزمات الخدمة للطيارة اسمه:</span></div>
+    <div class="pq-o">
+    <button type="button" data-k="0" data-ok="1"><span class="en">Catering logistics</span><span class="ar">لوجستيات التموين</span></button>
+    <button type="button" data-k="1"><span class="en">Galley loading</span><span class="ar">تحميل الجالي</span></button>
+    <button type="button" data-k="2"><span class="en">Inventory check</span><span class="ar">جرد المخزون</span></button>
+    </div>
+    <div class="pq-w"><b><span class="en">Answer</span><span class="ar">الإجابة</span></b> <span class="en">Catering logistics</span><span class="ar">اللوجستيات هي التنسيق. التحميل خطوة بعدها، والجرد خطوة تالتة قبل الإقلاع.</span></div>
+    </details></div>
+    <div class="box"><h3><b class="num"><span class="en">3</span><span class="ar">٣</span></b><span class="en">Securing the galley is a safety rule</span><span class="ar">تأمين الجالي قاعدة سلامة</span></h3>
+    <div class="lead"><span class="en">An unsecured cart or a loose item becomes a projectile in turbulence or an evacuation.</span><span class="ar">عربية مش مربوطة أو أداة سايبة بتبقى مقذوف في مطبّة أو إخلاء. عشان كده التأمين سلامة قبل ما يكون ترتيب.</span></div>
+    <ul class="bl">
+    <li><span class="en">Special meals are separated and clearly identified so the right tray reaches the right passenger.</span><span class="ar">الوجبات الخاصة بتتفصل وتتعلّم، عشان الصينية الصح توصل للراكب الصح.</span></li>
+    <li><span class="en">The galley is where food, beverages and service equipment are stored and prepared.</span><span class="ar">الجالي هو المكان اللي بيتخزن فيه الأكل والشرب والمعدات وبتتجهز فيه للخدمة.</span></li>
+    </ul>
+    <div class="xa"><span class="en">Asked as: Why must galley equipment be secured before departure?</span><span class="ar">بيتسأل: ليه معدات الجالي لازم تتثبت قبل الإقلاع؟</span></div>
+    <details class="pq" data-a="0"><summary><span class="en">Test yourself</span><span class="ar">اختبر نفسك</span></summary>
+    <div class="pq-q"><span class="en">Why must galley equipment be secured before departure?</span><span class="ar">ليه معدات الجالي لازم تتثبت قبل الإقلاع؟</span></div>
+    <div class="pq-o">
+    <button type="button" data-k="0" data-ok="1"><span class="en">Because loose items become projectiles in turbulence or an evacuation</span><span class="ar">لأن الحاجات السايبة بتبقى مقذوفات في المطبّات أو الإخلاء</span></button>
+    <button type="button" data-k="1"><span class="en">Because it looks tidy</span><span class="ar">عشان الشكل يبقى مرتب</span></button>
+    <button type="button" data-k="2"><span class="en">Because it saves fuel</span><span class="ar">عشان يوفر وقود</span></button>
+    </div>
+    <div class="pq-w"><b><span class="en">Answer</span><span class="ar">الإجابة</span></b> <span class="en">Because loose items become projectiles in turbulence or an evacuation</span><span class="ar">السبب سلامة: أي حاجة مش مربوطة في مطبّة أو إخلاء بتبقى خطر على الركاب والطاقم.</span></div>
+    </details></div>
+    <div class="box"><h3><b class="num"><span class="en">4</span><span class="ar">٤</span></b><span class="en">Passenger profiling: four categories</span><span class="ar">تصنيف الركاب: أربع فئات</span></h3>
+    <div class="lead"><span class="en">Profiling means reviewing passenger information before departure to find who may need special attention.</span><span class="ar">التصنيف إنك تبص في معلومات الركاب قبل الإقلاع وتعرف مين ممكن يحتاج اهتمام أو مساعدة، فتجهز له بدل ما تتفاجئ.</span></div>
+    <ul class="bl">
+    <li><span class="en">PRM (reduced mobility), VIP, dietary needs, and other passengers needing assistance.</span><span class="ar">ذوو الحركة المحدودة، والـVIP، والاحتياجات الغذائية، وركاب آخرون محتاجين مساعدة.</span></li>
+    <li><span class="en">Infants, unaccompanied children, the elderly and sensory impairments go in the fourth group.</span><span class="ar">الرضّع والأطفال غير المصحوبين وكبار السن والإعاقات الحسية في الفئة الرابعة.</span></li>
+    </ul>
+    <div class="xa"><span class="en">Asked as: Infants, unaccompanied children, elderly passengers and passengers with visual or hearing impairments fall under:</span><span class="ar">بيتسأل: الرضّع والأطفال غير المصحوبين وكبار السن والمصابون بإعاقات بصرية أو سمعية يندرجون تحت:</span></div>
+    <details class="pq" data-a="0"><summary><span class="en">Test yourself</span><span class="ar">اختبر نفسك</span></summary>
+    <div class="pq-q"><span class="en">Infants, unaccompanied children, elderly passengers and passengers with visual or hearing impairments fall under:</span><span class="ar">الرضّع والأطفال غير المصحوبين وكبار السن والمصابون بإعاقات بصرية أو سمعية يندرجون تحت:</span></div>
+    <div class="pq-o">
+    <button type="button" data-k="0" data-ok="1"><span class="en">Other passengers needing assistance</span><span class="ar">ركاب آخرون يحتاجون مساعدة</span></button>
+    <button type="button" data-k="1"><span class="en">PRM</span><span class="ar">ذوو الحركة المحدودة</span></button>
+    <button type="button" data-k="2"><span class="en">Dietary needs</span><span class="ar">الاحتياجات الغذائية</span></button>
+    </div>
+    <div class="pq-w"><b><span class="en">Answer</span><span class="ar">الإجابة</span></b> <span class="en">Other passengers needing assistance</span><span class="ar">دي الفئة الرابعة. PRM للحركة المحدودة تحديدًا، والغذائية للوجبات الخاصة.</span></div>
+    </details></div>
+    <div class="box"><h3><b class="num"><span class="en">5</span><span class="ar">٥</span></b><span class="en">VIP handling and privacy</span><span class="ar">معاملة الـVIP والخصوصية</span></h3>
+    <div class="lead"><span class="en">The crew knows the VIP is on board, follows airline policy, and keeps it professional and private.</span><span class="ar">الطاقم عارف إن في VIP على الطيارة، وبيخدم حسب سياسة الشركة، وبيسيب الشغل احترافي وخصوص.</span></div>
+    <ul class="bl">
+    <li><span class="en">Special handling per policy; awareness without intrusion.</span><span class="ar">معاملة خاصة حسب السياسة، وإدراك من غير تدخل.</span></li>
+    <li><span class="en">Dietary needs are the fourth profiling category: vegetarian, vegan, halal, medical.</span><span class="ar">الاحتياجات الغذائية هي الفئة الرابعة: نباتي، وفريجان، وحلال، ووجبة طبية.</span></li>
+    </ul>
+    <div class="xa"><span class="en">Asked as: In handling VIP passengers the crew should:</span><span class="ar">بيتسأل: في التعامل مع ركاب VIP الطاقم لازم:</span></div>
+    <details class="pq" data-a="0"><summary><span class="en">Test yourself</span><span class="ar">اختبر نفسك</span></summary>
+    <div class="pq-q"><span class="en">In handling VIP passengers the crew should:</span><span class="ar">في التعامل مع ركاب VIP الطاقم لازم:</span></div>
+    <div class="pq-o">
+    <button type="button" data-k="0" data-ok="1"><span class="en">Be aware, follow airline policy, and keep professionalism and privacy</span><span class="ar">يكون مدرك ويلتزم بالسياسة ويحافظ على الاحترافية والخصوصية</span></button>
+    <button type="button" data-k="1"><span class="en">Announce their names over the PA</span><span class="ar">يعلن أسماءهم في مكبر الصوت</span></button>
+    <button type="button" data-k="2"><span class="en">Ask personal questions</span><span class="ar">يسأل أسئلة شخصية</span></button>
+    </div>
+    <div class="pq-w"><b><span class="en">Answer</span><span class="ar">الإجابة</span></b> <span class="en">Be aware, follow airline policy, and keep professionalism and privacy</span><span class="ar">الخصوصية جزء من الخدمة نفسها مش زيادة عليها.</span></div>
+    </details></div>
+    <div class="box"><h3><b class="num"><span class="en">6</span><span class="ar">٦</span></b><span class="en">The chain in one line</span><span class="ar">السلسلة في سطر</span></h3>
+    <div class="lead"><span class="en">Briefing, then logistics, then loading, then inventory, then profiling — and the flight starts.</span><span class="ar">بريفينج، ثم لوجستيات، ثم تحميل، ثم جرد، ثم تصنيف — وبعدها الرحلة بتبدأ. الترتيب نفسه بيتسأل.</span></div>
+    <ul class="bl">
+    <li><span class="en">Each step hands the next one a known state: counts, positions, identities.</span><span class="ar">كل خطوة بتسلّم اللي بعدها حالة معروفة: أعداد، ومواقع، وهويات.</span></li>
+    <li><span class="en">A miss at any step shows up in the cabin, in front of the passenger.</span><span class="ar">أي خطأ في أي خطوة بيظهر في الكابينة قصاد الراكب.</span></li>
+    </ul>
+    <div class="xa"><span class="en">Asked as: Verifying that all required supplies are available before take-off is:</span><span class="ar">بيتسأل: التأكد إن كل المستلزمات موجودة قبل الإقلاع اسمه:</span></div>
+    <details class="pq" data-a="0"><summary><span class="en">Test yourself</span><span class="ar">اختبر نفسك</span></summary>
+    <div class="pq-q"><span class="en">Verifying that all required supplies are available before take-off is:</span><span class="ar">التأكد إن كل المستلزمات موجودة قبل الإقلاع اسمه:</span></div>
+    <div class="pq-o">
+    <button type="button" data-k="0" data-ok="1"><span class="en">The inventory check</span><span class="ar">جرد المخزون</span></button>
+    <button type="button" data-k="1"><span class="en">Catering logistics</span><span class="ar">لوجستيات التموين</span></button>
+    <button type="button" data-k="2"><span class="en">Passenger profiling</span><span class="ar">تصنيف الركاب</span></button>
+    </div>
+    <div class="pq-w"><b><span class="en">Answer</span><span class="ar">الإجابة</span></b> <span class="en">The inventory check</span><span class="ar">الجرد تحقق قبل الإقلاع: وجبات ومشروبات وأكواب وسكاكين ومناديل وبطاطين ومواد تنظيف.</span></div>
+    </details></div>
+    <div class="box"><h3><b class="num"><span class="en">?</span><span class="ar">؟</span></b><span class="en">Definitions the sheet asks for</span><span class="ar">تعريفات بيتسأل عليها</span></h3>
+    <ul class="defs">
+    <li><span class="en"><b>Pre-flight briefing</b> &mdash; the meeting before the flight that aligns the crew on safety, service, special requests, duties and flight information.</span><span class="ar"><b>بريفينج ما قبل الرحلة</b> — الاجتماع اللي قبل الرحلة وبيوحّد الطاقم على السلامة والخدمة والطلبات الخاصة والواجبات ومعلومات الرحلة.</span></li>
+    <li><span class="en"><b>Passenger profiling</b> &mdash; reviewing passenger information before departure to identify those who may need special attention.</span><span class="ar"><b>تصنيف الركاب</b> — مراجعة معلومات الركاب قبل الإقلاع لتحديد اللي ممكن يحتاج اهتمامًا خاصًا.</span></li>
+    </ul></div>
+    <div class="conf"><h2><span class="en">Do not mix these up</span><span class="ar">متتلخبطش</span></h2><ul>
+    <li><span class="en">Logistics coordinates, loading places, inventory verifies.</span><span class="ar">اللوجستيات بتنسّق، والتحميل بيحط في المكان، والجرد بيتأكد.</span></li>
+    <li><span class="en">Securing the galley is safety, not tidiness.</span><span class="ar">تأمين الجالي سلامة، مش ترتيب.</span></li>
+    <li><span class="en">PRM is one category, not the whole of profiling.</span><span class="ar">PRM فئة واحدة، مش التصنيف كله.</span></li>
+    </ul></div>
+    <div class="examcard"><h2><span class="en">The lecture exam</span><span class="ar">امتحان المحاضرة</span></h2><p><span class="en">This sheet is the summary. The full paper is on the site, scored as you go.</span><span class="ar">الشيت ده الملخص. الامتحان الكامل على الموقع، وبيتصحح وإنت بتحل.</span></p><div class="papers"><a href="random-test.html"><span class="en">Random test</span><span class="ar">امتحان عشوائي</span></a><a href="quiz-air-catering.html?w=1&amp;e=1"><span class="en">Paper 1</span><span class="ar">امتحان ١</span></a><a href="quiz-air-catering.html?w=1&amp;e=2"><span class="en">Paper 2</span><span class="ar">امتحان ٢</span></a><a href="quiz-air-catering.html?w=1&amp;e=3"><span class="en">Paper 3</span><span class="ar">امتحان ٣</span></a></div></div>
+    <div class="foot"><span class="en">Satr · Air catering</span><span class="ar">سطر · التموين الجوي</span></div>
+  </div>
+</div>
+<script src="lang.js" defer></script>
+<script src="theme.js" defer></script>
+<script>(function(){var b=document.body;
+function set(x){b.setAttribute('data-mode',x);[].forEach.call(document.querySelectorAll('.mb'),function(el){var on=el.getAttribute('data-mode')===x;el.classList.toggle('on',on);el.setAttribute('aria-pressed',on?'true':'false')});}
+set('quick');
+[].forEach.call(document.querySelectorAll('.pq'),function(d){
+  var opts=[].slice.call(d.querySelectorAll('.pq-o button'));
+  opts.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(d.getAttribute('data-done')) return;
+      d.setAttribute('data-done','1');
+      var ok=btn.getAttribute('data-k')===d.getAttribute('data-a');
+      btn.classList.add(ok?'ok':'no');
+      if(!ok){ var c=d.querySelector('.pq-o button[data-k="'+d.getAttribute('data-a')+'"]'); if(c) c.classList.add('ok'); }
+      var w=d.querySelector('.pq-w'); w.classList.add('on'); w.classList.add(ok?'good':'bad');
+    });
+  });
+});
+[].forEach.call(document.querySelectorAll('.mb'),function(el){el.addEventListener('click',function(){set(el.getAttribute('data-mode'))})});
+window.addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('details.pq'),function(d){if(!d.open){d.setAttribute('data-autoclose','1');d.open=true;}})});
+window.addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('details.pq[data-autoclose]'),function(d){d.open=false;d.removeAttribute('data-autoclose');})});})();</script>
+<script>
+(function(){
+  var K='satr:sheets:h', n='h02';
+  function load(){ try{ return JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){ return {}; } }
+  function save(s){ try{ localStorage.setItem(K, JSON.stringify(s)); }catch(e){} }
+  var st=load(), s=st[n]||{};
+  if(!s.o){ s.o=1; st[n]=s; save(st); }
+  function fin(){ if(s.f) return; s.f=1; st[n]=s; save(st); }
+  function chk(){ if(window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 160) fin(); }
+  window.addEventListener('scroll', chk, {passive:true});
+  window.addEventListener('load', chk);
+  setTimeout(chk, 500);
+})();
+</script>
+</body>
+</html>

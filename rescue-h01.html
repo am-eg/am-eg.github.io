@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rescue Sheet 1 — Introduction to Airline In-flight Services | Satr</title>
+<meta name="theme-color" content="#0b1526">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://satr-eg.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1526;--surface:#122036;--surface2:#17273f;--ink:#e9eef8;--ink2:#a9b8ce;--meta:#8b9ab2;
+--accent:#8fb2f7;--accent-soft:rgba(143,178,247,.16);
+--sh:inset 0 1px 0 rgba(200,218,242,.07),0 14px 34px -20px rgba(3,8,20,.85)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:440px;padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+.bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:10px;padding:calc(14px + env(safe-area-inset-top)) 20px 12px;background:rgba(11,21,38,.88);backdrop-filter:blur(14px)}
+.bar a{color:var(--meta);text-decoration:none;font-size:18px;line-height:1}
+.mark{font-size:15px;font-weight:800;line-height:1}
+.bar .ttl{margin-inline-start:auto;font-size:11.5px;font-weight:600;color:var(--ink2);background:#16233a;border-radius:999px;padding:7px 12px;box-shadow:inset 0 1px 0 rgba(200,218,242,.075)}
+.pad{padding:0 20px}
+.intro{background:var(--surface);border-radius:20px;padding:18px;box-shadow:var(--sh);margin-top:8px}
+.intro h1{font-size:17px;font-weight:800;line-height:1.45}
+.intro .sub{font-size:12px;font-weight:600;color:var(--ink2);margin-top:6px}
+.dl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:42px;margin-top:14px;border:0;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-family:inherit;font-size:12.5px;font-weight:800;text-decoration:none}
+.dl svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.box{background:var(--surface);border-radius:16px;padding:14px;box-shadow:var(--sh);margin-top:12px;background-image:linear-gradient(180deg,rgba(200,218,242,.05),rgba(200,218,242,0))}
+.box h3{font-size:11.5px;font-weight:800;color:#8fb2f7;letter-spacing:.2px;margin-bottom:11px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.step{background:var(--accent-soft);border:1px solid rgba(143,178,247,.22);color:#dbe7ff;border-radius:9px;padding:6px 8px;font-size:11px;font-weight:700;line-height:1.25}
+.arw{width:12px;height:12px;flex:none;stroke:#5b7096;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+body[data-lang="ar"] .arw{transform:scaleX(-1)}
+.tbl{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:1px;background:rgba(200,218,242,.09);border-radius:10px;overflow:hidden}
+.tbl div{background:var(--surface2);padding:8px 9px;font-size:11.5px;font-weight:600;color:#c8d4e6;line-height:1.5}
+.tbl div.h{background:#16233a;color:#8fb2f7;font-weight:800;font-size:10.5px}
+.figs .row{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid rgba(200,218,242,.07);align-items:baseline}
+.figs .row:last-child{border-bottom:0}
+.figs .k{flex:none;min-width:78px;color:#8fb2f7;font-weight:800;font-size:12px}
+.figs .v{color:#c8d4e6;font-size:11.5px;font-weight:600}
+.it{background:var(--surface2);border-radius:11px;padding:9px 11px;margin-bottom:6px}
+.it .t{font-size:13px;font-weight:800;line-height:1.4;color:#eaf0fa;direction:ltr;text-align:left}
+.it .m{font-size:12px;font-weight:600;line-height:1.55;color:#b7c5da;direction:ltr;text-align:left;margin-top:2px}
+.it .ar{display:none;font-size:13px;font-weight:700;line-height:1.8;color:#d6e0ee}
+body[data-lang="ar"] .it .t,body[data-lang="ar"] .it .m{display:none}
+body[data-lang="ar"] .it .ar{display:block}
+.foot{margin:24px 0 8px;text-align:center;font-size:11px;font-weight:600;color:#5d6b83}
+@media(min-width:680px){.app{max-width:620px}}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{display:block;background:#0b1526}
+ .app{max-width:none;width:100%;padding:0}
+ .bar,.dl,.foot{display:none}
+ .intro{margin-top:0;break-inside:avoid}
+ .box,.it{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+}
+</style>
+<script id="langEarly">try{document.documentElement.setAttribute('data-lang',(localStorage.getItem('satr:lang')==='ar')?'ar':'en')}catch(e){document.documentElement.setAttribute('data-lang','en')}</script>
+<link rel="stylesheet" href="theme.css">
+<script id="themeEarly">(function(){var t="light";try{var v=localStorage.getItem("satr:theme");if(v==="light"||v==="dark"){t=v}else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches){t="dark"}}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
+</head>
+<body data-lang="ar" data-mode="quick">
+<div class="app">
+  <div class="bar">
+    <a href="rescue-hospitality.html" aria-label="back">&#8250;</a>
+    <span class="mark">Satr</span>
+    <span class="ttl"><span class="en">Rescue sheets</span><span class="ar">شيتات الإنقاذ</span></span>
+  </div>
+  <div class="pad">
+    <div class="intro">
+      <h1><span class="en">Rescue Sheet 1 — Introduction to Airline In-flight Services</span><span class="ar">شيت الإنقاذ ١ — مقدمة خدمات الجو</span></h1>
+      <div class="sub"><span class="en">Lecture 1 of 9 · 6 ideas · the industry, its types, its people and its trends</span><span class="ar">المحاضرة ١ من ٩ · ٦ أفكار · الصناعة وأنواعها وناسها واتجاهاتها</span></div>
+      <div class="map"><span class="mstep"><span class="en">1 industry</span><span class="ar">صناعة واحدة</span></span><span class="marw"><span class="en">&rarr;</span><span class="ar">&larr;</span></span><span class="mstep"><span class="en">4 types</span><span class="ar">٤ أنواع</span></span><span class="marw"><span class="en">&rarr;</span><span class="ar">&larr;</span></span><span class="mstep"><span class="en">7 stakeholders</span><span class="ar">٧ أصحاب مصلحة</span></span><span class="marw"><span class="en">&rarr;</span><span class="ar">&larr;</span></span><span class="mstep"><span class="en">4 trends</span><span class="ar">٤ اتجاهات</span></span></div>
+      <div class="modebar" role="group"><button class="mb on en" data-mode="quick">Quick</button><button class="mb ar" data-mode="quick">سريع</button><button class="mb en" data-mode="full">Full</button><button class="mb ar" data-mode="full">كامل</button></div>
+      <a class="dl" href="files/rescue-h01.pdf" download="rescue-h01.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg> <span class="en">Download PDF</span><span class="ar">نزّل الشيت PDF</span></a>
+    </div>
+    <div class="box"><h3><b class="num"><span class="en">1</span><span class="ar">١</span></b><span class="en">The cabin is one component of seven</span><span class="ar">الكابينة مكوّن من سبعة</span></h3>
+    <div class="lead"><span class="en">Airline operations are seven components, and the cabin is only one of them.</span><span class="ar">عمليات شركة الطيران سبع مكوّنات، والكابينة واحدة منهم بس. السؤال بيطلب تحط الكابينة في مكانها الصح بينهم.</span></div>
+    <ul class="bl">
+    <li><span class="en">Flight ops, ground ops, maintenance, passenger services, cabin services, catering, commercial.</span><span class="ar">سبعة: عمليات الطيران، والعمليات الأرضية، والصيانة، وخدمات الركاب، وخدمات الكابينة، والتموين، والعمليات التجارية.</span></li>
+    <li><span class="en">Cabin services = safety, food and beverage, comfort, communication, in-flight assistance.</span><span class="ar">خدمات الكابينة = السلامة، والأكل والشرب، والراحة، والتواصل، والمساعدة أثناء الرحلة.</span></li>
+    </ul>
+    <div class="xa"><span class="en">Asked as: Passenger safety, food and beverage service, passenger comfort and communication are the content of:</span><span class="ar">بيتسأل: سلامة الركاب وخدمة الأكل والشرب وراحة الركاب والتواصل هي محتوى:</span></div>
+    <details class="pq" data-a="0"><summary><span class="en">Test yourself</span><span class="ar">اختبر نفسك</span></summary>
+    <div class="pq-q"><span class="en">Passenger safety, food and beverage service, passenger comfort and communication are the content of:</span><span class="ar">سلامة الركاب وخدمة الأكل والشرب وراحة الركاب والتواصل هي محتوى:</span></div>
+    <div class="pq-o">
+    <button type="button" data-k="0" data-ok="1"><span class="en">Cabin services</span><span class="ar">خدمات الكابينة</span></button>
+    <button type="button" data-k="1"><span class="en">Airline catering</span><span class="ar">التموين الجوي</span></button>
+    <button type="button" data-k="2"><span class="en">Ground operations</span><span class="ar">العمليات الأرضية</span></button>
+    </div>
+    <div class="pq-w"><b><span class="en">Answer</span><span class="ar">الإجابة</span></b> <span class="en">Cabin services</span><span class="ar">خدمات الكابينة هي الجزء اللي الراكب بيعيشه. التموين بيجهّز، والكابينة بتقدم وتسأل عن السلامة.</span></div>
+    </details></div>
+    <div class="box"><h3><b class="num"><span class="en">2</span><span class="ar">٢</span></b><span class="en">Four types of airline, four different products</span><span class="ar">أربع أنواع شركات، أربع منتجات</span></h3>
+    <div class="lead"><span class="en">The four types differ by what is inside the fare, not by the size of the aircraft.</span><span class="ar">الأنواع الأربعة بتفرق في اللي جوّه السعر، مش في حجم الطيارة. عشان كده سؤال النوع بيتحل من وصف الخدمة.</span></div>
+    <ul class="bl">
+    <li><span class="en">Full-service: classes, baggage, meals, IFE, lounges, loyalty. Low-cost: base fare plus paid extras.</span><span class="ar">الخدمة الكاملة: درجات وشنط وأكل وترفيه وصالات وولاء. التكلفة المنخفضة: سعر أساسي وإضافات مدفوعة.</span></li>
+    <li><span class="en">Regional connects small cities to big airports; charter flies for a group or a programme.</span><span class="ar">الإقليمية بتربط مدن صغيرة بمطارات كبيرة، والشارتر بيطير لمجموعة أو برنامج، مش لجدول منشور.</span></li>
+    </ul>
+    <div class="xa"><span class="en">Asked as: An airline offers low basic fares and charges separately for baggage, food and seat selection. This model is:</span><span class="ar">بيتسأل: شركة بتقدم أسعار أساسية منخفضة وبتاخد فلوس منفصلة على الشنط والأكل واختيار الكرسي. الموديل ده:</span></div>
+    <details class="pq" data-a="0"><summary><span class="en">Test yourself</span><span class="ar">اختبر نفسك</span></summary>
+    <div class="pq-q"><span class="en">An airline offers low basic fares and charges separately for baggage, food and seat selection. This model is:</span><span class="ar">شركة بتقدم أسعار أساسية منخفضة وبتاخد فلوس منفصلة على الشنط والأكل واختيار الكرسي. الموديل ده:</span></div>
+    <div class="pq-o">
+    <button type="button" data-k="0" data-ok="1"><span class="en">Low-cost</span><span class="ar">التكلفة المنخفضة</span></button>
+    <button type="button" data-k="1"><span class="en">Full-service</span><span class="ar">الخدمة الكاملة</span></button>
+    <button type="button" data-k="2"><span class="en">Charter</span><span class="ar">الشارتر</span></button>
+    </div>
+    <div class="pq-w"><b><span class="en">Answer</span><span class="ar">الإجابة</span></b> <span class="en">Low-cost</span><span class="ar">سعر رخيص + إضافات مدفوعة = تكلفة منخفضة. الخدمة الكاملة بتخلي الخدمات جوّه السعر.</span></div>
+    </details></div>
+    <div class="box"><h3><b class="num"><span class="en">3</span><span class="ar">٣</span></b><span class="en">Stakeholders: who affects the airline</span><span class="ar">أصحاب المصلحة: مين بيأثر في الشركة</span></h3>
+    <div class="lead"><span class="en">A stakeholder is anyone who affects or is affected by airline operations — not only the passenger.</span><span class="ar">صاحب المصلحة أي حد بيأثر أو بيتأثر، مش الراكب بس. عشان كده الحكومة والمطار والمصنّع والموردين كلهم جوّه القائمة.</span></div>
+    <ul class="bl">
+    <li><span class="en">Seven: passengers, employees, airports, governments, manufacturers, agencies, suppliers.</span><span class="ar">سبعة: الركاب، والعاملون، والمطارات، والحكومات، ومصنّعو الطائرات، ووكالات السفر، والموردون.</span></li>
+    <li><span class="en">Authorities set rules; agencies distribute and package; suppliers fuel, cater and clean.</span><span class="ar">السلطات بتحط اللوائح، والوكالات بتوزع وتبني الباقات، والموردون بيوفروا الوقود والتموين والنظافة.</span></li>
+    </ul>
+    <div class="xa"><span class="en">Asked as: Which stakeholder sets regulations and standards on safety, licensing and consumer protection?</span><span class="ar">بيتسأل: أي صاحب مصلحة بيحط لوائح ومعايير للسلامة والتراخيص وحماية المستهلك؟</span></div>
+    <details class="pq" data-a="0"><summary><span class="en">Test yourself</span><span class="ar">اختبر نفسك</span></summary>
+    <div class="pq-q"><span class="en">Which stakeholder sets regulations and standards on safety, licensing and consumer protection?</span><span class="ar">أي صاحب مصلحة بيحط لوائح ومعايير للسلامة والتراخيص وحماية المستهلك؟</span></div>
+    <div class="pq-o">
+    <button type="button" data-k="0" data-ok="1"><span class="en">Governments and aviation authorities</span><span class="ar">الحكومات وسلطات الطيران</span></button>
+    <button type="button" data-k="1"><span class="en">Aircraft manufacturers</span><span class="ar">مصنّعو الطائرات</span></button>
+    <button type="button" data-k="2"><span class="en">Travel agencies</span><span class="ar">وكالات السفر</span></button>
+    </div>
+    <div class="pq-w"><b><span class="en">Answer</span><span class="ar">الإجابة</span></b> <span class="en">Governments and aviation authorities</span><span class="ar">اللوائح والتراخيص شغل السلطات. المصنّع بيورد طائرات، والوكالة بتوزع تذاكر.</span></div>
+    </details></div>
+    <div class="box"><h3><b class="num"><span class="en">4</span><span class="ar">٤</span></b><span class="en">The product is the experience</span><span class="ar">المنتج هو التجربة</span></h3>
+    <div class="lead"><span class="en">Air transport sells an intangible product: the passenger experience itself is what is sold.</span><span class="ar">النقل الجوي بيبيع منتج غير ملموس: تجربة الراكب نفسها هي اللي بتتباع. من هنا جاية كل خصائص الصناعة.</span></div>
+    <ul class="bl">
+    <li><span class="en">Service-oriented: the experience is the product, not an extra on top of it.</span><span class="ar">موجهة للخدمة: التجربة هي المنتج، مش زيادة عليه.</span></li>
+    <li><span class="en">Also global, cost-heavy, safety-sensitive, time-sensitive and technology-dependent.</span><span class="ar">وكمان عالمية، وتكاليفها عالية، وحساسة للسلامة والوقت، ومعتمدة على التكنولوجيا.</span></li>
+    </ul>
+    <div class="xa"><span class="en">Asked as: Which characteristic means the passenger experience itself is part of what is sold?</span><span class="ar">بيتسأل: أي خاصية معناها إن تجربة الراكب نفسها جزء من اللي بيتباع؟</span></div>
+    <details class="pq" data-a="0"><summary><span class="en">Test yourself</span><span class="ar">اختبر نفسك</span></summary>
+    <div class="pq-q"><span class="en">Which characteristic means the passenger experience itself is part of what is sold?</span><span class="ar">أي خاصية معناها إن تجربة الراكب نفسها جزء من اللي بيتباع؟</span></div>
+    <div class="pq-o">
+    <button type="button" data-k="0" data-ok="1"><span class="en">Service-oriented</span><span class="ar">التوجه نحو الخدمة</span></button>
+    <button type="button" data-k="1"><span class="en">Time-sensitive</span><span class="ar">الحساسية للوقت</span></button>
+    <button type="button" data-k="2"><span class="en">Technology-dependent</span><span class="ar">الاعتماد على التكنولوجيا</span></button>
+    </div>
+    <div class="pq-w"><b><span class="en">Answer</span><span class="ar">الإجابة</span></b> <span class="en">Service-oriented</span><span class="ar">التوجه نحو الخدمة: المنتج غير ملموس، فالتجربة هي اللي بتتباع.</span></div>
+    </details></div>
+    <div class="box"><h3><b class="num"><span class="en">5</span><span class="ar">٥</span></b><span class="en">Four trends, eight challenges</span><span class="ar">٤ اتجاهات و٨ تحديات</span></h3>
+    <div class="lead"><span class="en">Trends are what airlines are adopting; challenges are what is pushing against them.</span><span class="ar">الاتجاهات حاجة الشركات بتبناها، والتحديات حاجة بتضغط عليها. السؤال بيخلط بينهم، فخد بالك من الفرق.</span></div>
+    <ul class="bl">
+    <li><span class="en">Trends: digital transformation, personalization, sustainability, contactless services.</span><span class="ar">الاتجاهات: التحول الرقمي، والتخصيص، والاستدامة، والخدمات اللاتلامسية.</span></li>
+    <li><span class="en">Challenges: fuel prices, competition, costs, delays, environment, expectations, security, maintenance.</span><span class="ar">التحديات: أسعار الوقود، والمنافسة، والتكاليف، والتأخير، والبيئة، وتوقعات الركاب، والأمن، والصيانة.</span></li>
+    </ul>
+    <div class="xa"><span class="en">Asked as: Which of these is a challenge facing airlines rather than a trend they are adopting?</span><span class="ar">بيتسأل: أي من دول تحدٍّ بيواجه الشركات مش اتجاه بتبناه؟</span></div>
+    <details class="pq" data-a="0"><summary><span class="en">Test yourself</span><span class="ar">اختبر نفسك</span></summary>
+    <div class="pq-q"><span class="en">Which of these is a challenge facing airlines rather than a trend they are adopting?</span><span class="ar">أي من دول تحدٍّ بيواجه الشركات مش اتجاه بتبناه؟</span></div>
+    <div class="pq-o">
+    <button type="button" data-k="0" data-ok="1"><span class="en">Security threats</span><span class="ar">التهديدات الأمنية</span></button>
+    <button type="button" data-k="1"><span class="en">Personalization</span><span class="ar">التخصيص</span></button>
+    <button type="button" data-k="2"><span class="en">Sustainability</span><span class="ar">الاستدامة</span></button>
+    </div>
+    <div class="pq-w"><b><span class="en">Answer</span><span class="ar">الإجابة</span></b> <span class="en">Security threats</span><span class="ar">التهديدات الأمنية تحدٍّ. التخصيص والاستدامة واللاتلامس اتجاهات الشركات بتشتغل عليها.</span></div>
+    </details></div>
+    <div class="box"><h3><b class="num"><span class="en">6</span><span class="ar">٦</span></b><span class="en">Say it in one line</span><span class="ar">قولها في سطر</span></h3>
+    <div class="lead"><span class="en">The exam's opening definition wants five characteristics, and the cabin placed inside operations.</span><span class="ar">تعريف أول السؤال عايز خمس خصائص، والكابينة في مكانها بين المكوّنات السبعة.</span></div>
+    <ul class="bl">
+    <li><span class="en">Global, cost-heavy, safety-sensitive, time-sensitive, technology-dependent, service-oriented.</span><span class="ar">عالمية، وتكاليفها عالية، وحساسة للسلامة، وحساسة للوقت، ومعتمدة على التكنولوجيا، وموجهة للخدمة.</span></li>
+    <li><span class="en">The cabin is where the passenger meets the industry — component five of seven.</span><span class="ar">الكابينة هي المكان اللي الراكب بيقابل فيه الصناعة: المكوّن الخامس من السبعة.</span></li>
+    </ul>
+    <div class="xa"><span class="en">Asked as: The airline industry is best described as:</span><span class="ar">بيتسأل: صناعة الطيران أفضل وصف لها إنها:</span></div>
+    <details class="pq" data-a="0"><summary><span class="en">Test yourself</span><span class="ar">اختبر نفسك</span></summary>
+    <div class="pq-q"><span class="en">The airline industry is best described as:</span><span class="ar">صناعة الطيران أفضل وصف لها إنها:</span></div>
+    <div class="pq-o">
+    <button type="button" data-k="0" data-ok="1"><span class="en">A global, cost-heavy, safety- and time-sensitive service industry</span><span class="ar">صناعة خدمية عالمية عالية التكاليف وحساسة للسلامة والوقت</span></button>
+    <button type="button" data-k="1"><span class="en">A manufacturing industry that sells aircraft</span><span class="ar">صناعة تصنيع بتبيع طائرات</span></button>
+    <button type="button" data-k="2"><span class="en">A tourism agency that arranges hotels</span><span class="ar">وكالة سياحة بترتب فنادق</span></button>
+    </div>
+    <div class="pq-w"><b><span class="en">Answer</span><span class="ar">الإجابة</span></b> <span class="en">A global, cost-heavy, safety- and time-sensitive service industry</span><span class="ar">صناعة خدمية عالمية، تكاليفها عالية، وحساسة للسلامة والوقت، ومعتمدة على التكنولوجيا.</span></div>
+    </details></div>
+    <div class="box"><h3><b class="num"><span class="en">?</span><span class="ar">؟</span></b><span class="en">Definitions the sheet asks for</span><span class="ar">تعريفات بيتسأل عليها</span></h3>
+    <ul class="defs">
+    <li><span class="en"><b>In-flight service</b> &mdash; everything that happens inside the cabin between boarding and disembarkation: safety, food and beverage, comfort and assistance.</span><span class="ar"><b>خدمة الجو</b> — كل اللي بيحصل جوّه الكابينة من الركوب للنزول: سلامة، وأكل وشرب، وراحة، ومساعدة.</span></li>
+    <li><span class="en"><b>Stakeholder</b> &mdash; any individual, organisation or group that affects, or is affected by, airline operations.</span><span class="ar"><b>صاحب المصلحة</b> — أي فرد أو جهة بتأثر في عمليات الشركة أو بتتأثر بيها.</span></li>
+    </ul></div>
+    <div class="conf"><h2><span class="en">Do not mix these up</span><span class="ar">متتلخبطش</span></h2><ul>
+    <li><span class="en">A trend is adopted; a challenge is endured.</span><span class="ar">الاتجاه الشركة بتبناه، والتحدي هي بتستحمله.</span></li>
+    <li><span class="en">Low-cost is a model, not a price.</span><span class="ar">التكلفة المنخفضة موديل، مش سعر.</span></li>
+    <li><span class="en">The cabin is one component of seven, not the whole operation.</span><span class="ar">الكابينة مكوّن من سبعة، مش العملية كلها.</span></li>
+    </ul></div>
+    <div class="examcard"><h2><span class="en">The lecture exam</span><span class="ar">امتحان المحاضرة</span></h2><p><span class="en">This sheet is the summary. The full paper is on the site, scored as you go.</span><span class="ar">الشيت ده الملخص. الامتحان الكامل على الموقع، وبيتصحح وإنت بتحل.</span></p><div class="papers"><a href="random-test.html"><span class="en">Random test</span><span class="ar">امتحان عشوائي</span></a><a href="quiz-air-catering.html?w=1&amp;e=1"><span class="en">Paper 1</span><span class="ar">امتحان ١</span></a><a href="quiz-air-catering.html?w=1&amp;e=2"><span class="en">Paper 2</span><span class="ar">امتحان ٢</span></a><a href="quiz-air-catering.html?w=1&amp;e=3"><span class="en">Paper 3</span><span class="ar">امتحان ٣</span></a></div></div>
+    <div class="foot"><span class="en">Satr · Air catering</span><span class="ar">سطر · التموين الجوي</span></div>
+  </div>
+</div>
+<script src="lang.js" defer></script>
+<script src="theme.js" defer></script>
+<script>(function(){var b=document.body;
+function set(x){b.setAttribute('data-mode',x);[].forEach.call(document.querySelectorAll('.mb'),function(el){var on=el.getAttribute('data-mode')===x;el.classList.toggle('on',on);el.setAttribute('aria-pressed',on?'true':'false')});}
+set('quick');
+[].forEach.call(document.querySelectorAll('.pq'),function(d){
+  var opts=[].slice.call(d.querySelectorAll('.pq-o button'));
+  opts.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(d.getAttribute('data-done')) return;
+      d.setAttribute('data-done','1');
+      var ok=btn.getAttribute('data-k')===d.getAttribute('data-a');
+      btn.classList.add(ok?'ok':'no');
+      if(!ok){ var c=d.querySelector('.pq-o button[data-k="'+d.getAttribute('data-a')+'"]'); if(c) c.classList.add('ok'); }
+      var w=d.querySelector('.pq-w'); w.classList.add('on'); w.classList.add(ok?'good':'bad');
+    });
+  });
+});
+[].forEach.call(document.querySelectorAll('.mb'),function(el){el.addEventListener('click',function(){set(el.getAttribute('data-mode'))})});
+window.addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('details.pq'),function(d){if(!d.open){d.setAttribute('data-autoclose','1');d.open=true;}})});
+window.addEventListener('afterprint',function(){[].forEach.call(document.querySelectorAll('details.pq[data-autoclose]'),function(d){d.open=false;d.removeAttribute('data-autoclose');})});})();</script>
+<script>
+(function(){
+  var K='satr:sheets:h', n='h01';
+  function load(){ try{ return JSON.parse(localStorage.getItem(K)||'{}')||{}; }catch(e){ return {}; } }
+  function save(s){ try{ localStorage.setItem(K, JSON.stringify(s)); }catch(e){} }
+  var st=load(), s=st[n]||{};
+  if(!s.o){ s.o=1; st[n]=s; save(st); }
+  function fin(){ if(s.f) return; s.f=1; st[n]=s; save(st); }
+  function chk(){ if(window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 160) fin(); }
+  window.addEventListener('scroll', chk, {passive:true});
+  window.addEventListener('load', chk);
+  setTimeout(chk, 500);
+})();
+</script>
+</body>
+</html>
